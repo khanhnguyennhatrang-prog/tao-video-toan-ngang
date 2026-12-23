@@ -1,0 +1,63 @@
+{
+  "gioi_han": {
+    "tep": "gioi_han.py",
+    "canh": "GioiHan",
+    "latex": true,
+    "loi": "loi_doc_gioi_han.md",
+    "giong": "giong_gh",
+    "bien": "15.98,20.48,29.17,36.48,44.52,56.31,66.47,71.48",
+    "tin": "Ban doc bai gioi han"
+  },
+  "dai": {
+    "tep": "dao_ham_dai.py",
+    "canh": "DaoHamDai",
+    "latex": true,
+    "loi": "loi_doc_dao_ham_dai.md",
+    "giong": "giong_dai",
+    "tin": "Ban doc. Muon dung giong cua ban: gui 1 tin nhan thoai cho bot (nghi 2-3 giay giua cac doan), roi chay lai voi giong = thu_am. Hoac chon ai_nu / ai_nam."
+  },
+  "ngan": {
+    "tep": "dao_ham_socrates_giong.py",
+    "canh": "DaoHam",
+    "loi": "loi_doc_dao_ham.md",
+    "tin": "Ban doc cua video ngan"
+  },
+  "khong_loi": {
+    "tep": "dao_ham_socrates.py",
+    "canh": "DaoHam"
+  },
+  "goc": {
+    "tep": "goc.py",
+    "canh": "Goc",
+    "latex": true,
+    "loi": "loi_doc_goc.md",
+    "giong": "giong_goc",
+    "tin": "Ban doc bai goc giua AB va CD. Bai nay chon giong ai_nu, ai_nam hoac thu_am."
+  },
+  "khao_sat": {
+    "tep": "khao_sat.py",
+    "canh": "KhaoSat",
+    "latex": true,
+    "loi": "loi_doc_khao_sat.md",
+    "giong": "giong_ks",
+    "tin": "Ban doc bai khao sat ham bac ba. Chon giong ai_nu, ai_nam hoac thu_am."
+  },
+  "cau3": {
+    "tep": "gioi_han_cau3.py",
+    "canh": "Cau3",
+    "latex": true,
+    "loi": "loi_doc_cau3_gioi_han.md",
+    "giong": "giong_cau3",
+    "tin": "Ban doc cau 3 (gioi han tong khu lien tiep). Chon giong ai_nu, ai_nam hoac thu_am.",
+    "tags": "#toanhoc #gioihan #onthi #thaykhanhnguyen"
+  },
+  "cau3_hk1": {
+    "tep": "cau3_hk1.py",
+    "canh": "Cau3HK1",
+    "latex": true,
+    "loi": "loi_doc_cau3_hk1_toan10.md",
+    "giong": "giong_cau3_hk1",
+    "tin": "Ban doc cau 3 de HK1 Toan 10 (THPT A Tran Hung Dao). Chon giong ai_nu, ai_nam hoac thu_am.",
+    "tags": "#toanhoc #onthi #hocky1 #toan10 #thaykhanhnguyen"
+  }
+}
