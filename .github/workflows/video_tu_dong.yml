@@ -1,0 +1,85 @@
+name: Video tu dong tu dau_vao
+
+on:
+  push:
+    branches: [main]
+    paths: ["dau_vao/*.txt", "dau_vao/*.tex", "dau_vao/*.pdf"]
+  workflow_dispatch:
+    inputs:
+      tep:
+        description: "Dung lai mot tep, vi du: dau_vao/bai1.txt"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  dung-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Tim tep moi hoac vua sua
+        env:
+          TEP: ${{ inputs.tep }}
+          TRUOC: ${{ github.event.before }}
+        run: |
+          if [ -n "$TEP" ]; then
+            printf '%s\0' "$TEP" > ds.bin
+          else
+            git diff -z --name-only --diff-filter=AMR "$TRUOC" HEAD -- 'dau_vao/*.txt' 'dau_vao/*.tex' 'dau_vao/*.pdf' > ds.bin
+          fi
+          # .txt di kem .pdf la loi doc cua pdf; pdf khong co loi tai cung .tex la hinh chen
+          co_tex=$(grep -zc '\.tex$' ds.bin || true)
+          while IFS= read -r -d '' f; do
+            case "$f" in
+              *.txt) if [ -f "${f%.txt}.pdf" ]; then f="${f%.txt}.pdf"; fi ;;
+              *.pdf) if [ ! -f "${f%.pdf}.txt" ] && [ "$co_tex" != 0 ]; then continue; fi ;;
+            esac
+            printf '%s\0' "$f"
+          done < ds.bin | sort -zu > ds2.bin
+          mv ds2.bin ds.bin
+          tr '\0' '\n' < ds.bin
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Cai thu vien
+        timeout-minutes: 20  # may GitHub doi khi treo khi tai goi
+        run: |
+          APT="sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30"
+          $APT update
+          $APT install -y ffmpeg pkg-config libpango1.0-dev libcairo2-dev fonts-dejavu \
+            texlive-latex-base texlive-latex-extra texlive-fonts-recommended texlive-science dvisvgm cm-super \
+            texlive-lang-other texlive-xetex texlive-pictures poppler-utils
+          pip install manim==0.22.1 edge-tts requests
+      - name: Dung va gui tung video
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+        run: |
+          mkdir -p ket_qua
+          loi=0
+          while IFS= read -r -d '' f; do
+            ten=$(basename "${f%.*}")
+            if python github/video_tu_tep.py "$f" "ket_qua/$ten.mp4" 2>&1 | tee dung.log; then
+              if [ "$(stat -c %s "ket_qua/$ten.mp4")" -le 50000000 ]; then
+                python github/telegram.py gui "ket_qua/$ten.mp4" "Video $ten da san sang" || loi=1
+              else
+                python github/telegram.py tin "Video $ten hon 50 MB, tai o muc Artifacts tren GitHub." || loi=1
+              fi
+            else
+              loi=1
+              python github/telegram.py tin "Khong dung duoc $ten: $(tail -c 500 dung.log)" || true
+            fi
+          done < ds.bin
+          exit $loi
+        shell: bash
+      - name: Luu video trong Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: "ket_qua/*.mp4"
+          retention-days: 14
