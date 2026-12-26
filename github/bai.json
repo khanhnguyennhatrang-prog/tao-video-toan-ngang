@@ -78,5 +78,15 @@
     "giong": "giong_tap_hop",
     "tin": "Ban doc Bai 2 Tap hop, Toan 10 KNTT. Giong ai_nam.",
     "tags": "#toan10 #taphop #ketnoitrithuc #thaykhanhnguyen"
+  },
+  "cau20": {
+    "tep": "cau20_hop_luc.py",
+    "canh": "Cau20",
+    "latex": true,
+    "nhac": true,
+    "loi": "loi_doc_cau20_hop_luc.md",
+    "giong": "giong_cau20",
+    "tin": "Ban doc cau 20 (hop luc ba luc). Giong ai_nam.",
+    "tags": "#toanhoc #vecto #toan10 #toan12 #thaykhanhnguyen"
   }
 }
