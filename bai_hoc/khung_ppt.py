@@ -13,6 +13,8 @@ from manim import *
 from PIL import ImageFont
 
 config.background_color = "#F8FAFC"
+# Bộ đệm của Manim bỏ luôn âm thanh thêm ngay sau một cảnh lấy từ đệm: phải tắt, nếu không mất giọng
+config.disable_caching = True
 
 FONT = "DejaVu Sans"
 BAI = {}  # thông tin của bài, đặt bằng cai_dat()

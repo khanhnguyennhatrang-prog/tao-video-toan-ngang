@@ -68,7 +68,7 @@ def main():
     (dung / "bai.json").write_text(json.dumps({"tieu_de": tieu_de, "doan": doan}), encoding="utf-8")
     (dung / "loi.md").write_text("\n\n".join(d["loi"] for d in doan), encoding="utf-8")
     subprocess.run([sys.executable, GOC / "tao_giong_ai.py", dung / "loi.md", dung / "giong", giong], check=True)
-    subprocess.run(["manim", "-qm", "--media_dir", dung / "manim", "-o", "ket_qua",
+    subprocess.run(["manim", "-qm", "--disable_caching", "--media_dir", dung / "manim", "-o", "ket_qua",
                     GOC / "canh_tu_dong.py", "TuDong"],
                    check=True, env={**os.environ, "THU_MUC_DUNG": str(dung)})
     shutil.copy(next((dung / "manim" / "videos").rglob("ket_qua.mp4")), ra)

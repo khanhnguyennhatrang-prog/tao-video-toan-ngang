@@ -95,6 +95,7 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools whee
 - Dùng `Text` đã bọc `_khong_ngat`; không dùng `MarkupText` (tự xuống dòng làm chữ đè).
 
 ## Trên GitHub
+- **Lỗi mất giọng (đã sửa 26/12):** bộ đệm Manim làm rớt âm thanh. Đã tắt bộ đệm. Video dựng trước đó (Tập hợp, Bài 3, câu 20...) có thể cũng bị, dựng lại là hết.
 - Bài 3 (26/12): hai lượt chạy song song, mỗi lượt khoảng 15–20 phút, không lỗi.
 - Phiên Claude không tải được Artifacts (mạng chặn máy chủ lưu tệp), nên không xem lại được video đã dựng.
 - Tạo giọng AI hay lỗi rồi tự thử lại: bài Tập hợp (64 đoạn) mất 37 phút, cả lần chạy khoảng 53 phút.

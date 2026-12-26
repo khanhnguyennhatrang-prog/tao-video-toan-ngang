@@ -127,7 +127,7 @@ jobs:
       - name: Dung video
         run: |
           if [ "$CHAT_LUONG" = "1080p" ]; then Q=-qh; else Q=-qm; fi
-          manim $Q --media_dir media -o ket_qua "$TEP" "$CANH"
+          manim $Q --disable_caching --media_dir media -o ket_qua "$TEP" "$CANH"
           cp "$(find media/videos -name ket_qua.mp4 | head -1)" "video_${VIDEO}.mp4"
           ls -l "video_${VIDEO}.mp4"
       - name: Tron nhac nen (neu bai can)
