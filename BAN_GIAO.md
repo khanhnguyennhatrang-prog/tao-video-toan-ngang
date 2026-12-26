@@ -29,6 +29,8 @@ Chi tiết ở skill `.claude/skills/video-toan-co-giong/`. Những điều skil
 - Bài dài hơn 10 phút (khoảng 9000 ký tự lời đọc) thì đề nghị chia hai video.
 
 ## Làm video từ PPTX
+- Bài có miền nghiệm, đồ thị đường thẳng: xem hàm `mp()` trong `bai_hoc/bpt_hai_an.py` (nhánh `claude/eager-knuth-9ri6hs`). Đổi PPTX sang PDF bằng `soffice` để xem hình slide.
+- Chia một bài thành hai video: hai lớp cùng tệp, lớp sau đặt `trang_dau`; mỗi phần một mục trong `bai.json`.
 - Khung dùng chung: `bai_hoc/khung_ppt.py`. Mẫu bài: `bai_hoc/tap_hop.py`.
 - `scripts/trich_pptx.py` trích chữ gọn; `scripts/xem_thu.py` dựng thử bằng giọng câm và báo tràn chữ.
 - Lệnh cụ thể nằm trong skill.
@@ -91,6 +93,8 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools whee
 - Dùng `Text` đã bọc `_khong_ngat`; không dùng `MarkupText` (tự xuống dòng làm chữ đè).
 
 ## Trên GitHub
+- Bài 3 (26/12): hai lượt chạy song song, mỗi lượt khoảng 15–20 phút, không lỗi.
+- Phiên Claude không tải được Artifacts (mạng chặn máy chủ lưu tệp), nên không xem lại được video đã dựng.
 - Tạo giọng AI hay lỗi rồi tự thử lại: bài Tập hợp (64 đoạn) mất 37 phút, cả lần chạy khoảng 53 phút.
 - Bot Telegram gửi tối đa 50 MB (Premium không nâng được). Video trên 40 MB được nén.
 - Chỉ bước gửi Telegram lỗi thì chạy lại với `gui_lai` = số run cũ, không dựng lại. Video trong Artifacts giữ 14 ngày.
@@ -105,6 +109,7 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools whee
 - Commit và đẩy trước khi kết thúc lượt.
 
 ## Việc đang chờ
+- Bài 3: chờ người dùng xem hai video và quyết định gộp `claude/eager-knuth-9ri6hs` vào `main`. Chưa gộp thì phiên mở trên `main` chưa thấy mã Bài 3.
 - Người dùng xem lại câu 3 HK1 nếu cần; sửa chữ đè, tràn mép khi họ báo.
 - Chưa rõ người dùng thấy âm lượng nhạc nền của bài Tập hợp thế nào.
 
