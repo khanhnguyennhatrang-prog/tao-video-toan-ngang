@@ -155,7 +155,7 @@ class MenhDe(Scene):
         self.xoa()
 
         with self.doan(14):
-            self.hien(VGroup(anh("hinh_menh_de/an_suy_nghi.png", 2.6),
+            self.hien(Group(anh("hinh_menh_de/an_suy_nghi.png", 2.6),
                              anh("hinh_menh_de/mai_suy_nghi.png", 2.6)).arrange(RIGHT, buff=1.0).to_edge(UP, buff=0.9))
             self.hien(khung("Mọi số tự nhiên nhân với 1",
                             'Mệnh đề gốc: "Mọi số tự nhiên nhân với 1 đều bằng chính nó" (đúng)',
