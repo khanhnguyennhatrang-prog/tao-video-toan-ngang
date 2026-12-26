@@ -28,6 +28,7 @@ bien = {
     "LOI": bai.get("loi", ""),
     "TM": bai.get("giong", ""),
     "BIEN": bai.get("bien", ""),
+    "NHAC": "co" if bai.get("nhac") else "",
     "TIN": bai.get("tin", ""),
     "TAG": bai.get("tags", "#toanhoc #thaykhanhnguyen"),
 }
