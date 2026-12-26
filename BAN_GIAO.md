@@ -42,6 +42,8 @@ Chi tiết ở skill `.claude/skills/video-toan-co-giong/`. Những điều skil
 - **Toán 10, Bài 2: Tập hợp** (`tap_hop`, giọng nam, có nhạc nền): video đã gửi Telegram, mã đã gộp vào `main`.
 - **Câu 20, hợp lực ba lực** (`cau20`, đáp số 124 N, giọng nam, có nhạc nền): đã gửi Telegram ngày 26/12 (run 51943073430). Người dùng chưa phản hồi. Mã đã gộp vào `main`.
 - **Toán 10, Bài 3: Bất phương trình bậc nhất hai ẩn** (`bpt_p1`, `bpt_p2`, cùng tệp `bpt_hai_an.py`, giọng nam, có nhạc nền): đã gửi Telegram ngày 26/12, chưa có phản hồi. Mã đã gộp vào `main`. Có hàm `mp()` vẽ miền nghiệm trên mặt phẳng toạ độ; chia nhiều video dùng `trang_dau`.
+- **Toán 10, Bài 5: Giá trị lượng giác 0°–180°** (`gtlg_p1`, `gtlg_p2`, tệp `gtlg.py`, giọng nam, có nhạc nền và âm thanh hiệu ứng): đã chạy workflow ngày 26/12 trên nhánh `claude/happy-pascal-8eqwh6`, chưa gộp `main`, chưa có phản hồi. Slide 7 gốc ghi sai 20°13′7″, video sửa thành 6″.
+- **Âm thanh chuyển cảnh, chuyển câu:** đặt `hieu_ung = True` trong lớp bài (`am_hieu_ung.py`, tự tổng hợp).
 - `dau_vao/Sample.tex` (đề 22 câu): đã gửi vào bot, chạy khoảng 38 phút. Chưa có nhận xét; chưa rà toán trong đề.
 - Mọi tệp bài học nằm trong `bai_hoc/`. Đường dẫn trong `bai.json` tính từ `bai_hoc/`.
 - **Video tự động:** tải tệp vào `dau_vao/` trên `main` thì `video_tu_dong.yml` dựng và gửi Telegram, không tốn token. Cách viết: `dau_vao/HUONG_DAN.md`.
