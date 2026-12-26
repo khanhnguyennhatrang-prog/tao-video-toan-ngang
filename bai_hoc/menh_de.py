@@ -18,6 +18,14 @@ def ct(s, size=44, color=WHITE):
     return MathTex(s, font_size=size, color=color)
 
 
+def anh(duong_dan, cao):
+    """Hình lấy từ file PowerPoint, co theo chiều cao (đơn vị khung hình)."""
+    m = ImageMobject(duong_dan).scale_to_fit_height(cao)
+    if m.width > 12:
+        m.scale_to_fit_width(12)
+    return m
+
+
 def khung(tieu, *dong, size=30):
     """Một tấm thẻ có tiêu đề và các dòng chữ bên dưới."""
     nhom = VGroup(chu(tieu, 40, BLUE), *[chu(d, size) for d in dong])
@@ -76,7 +84,7 @@ class MenhDe(Scene):
         self.xoa()
 
         with self.doan(2):
-            self.hien(chu("Bạn An và bạn Khoa đang nói gì?", 34))
+            self.hien(anh("hinh_menh_de/an_khoa_con_vat.png", 6.5))
         self.xoa()
 
         with self.doan(3):
@@ -147,9 +155,11 @@ class MenhDe(Scene):
         self.xoa()
 
         with self.doan(14):
+            self.hien(VGroup(anh("hinh_menh_de/an_suy_nghi.png", 2.6),
+                             anh("hinh_menh_de/mai_suy_nghi.png", 2.6)).arrange(RIGHT, buff=1.0).to_edge(UP, buff=0.9))
             self.hien(khung("Mọi số tự nhiên nhân với 1",
                             'Mệnh đề gốc: "Mọi số tự nhiên nhân với 1 đều bằng chính nó" (đúng)',
-                            'Phủ định: "Có một số tự nhiên nhân với 1 không bằng chính nó" (sai)'))
+                            'Phủ định: "Có một số tự nhiên nhân với 1 không bằng chính nó" (sai)').scale(0.8).to_edge(DOWN, buff=0.4))
         self.xoa()
 
         with self.doan(15):
@@ -159,8 +169,8 @@ class MenhDe(Scene):
         self.xoa()
 
         with self.doan(16):
-            self.hien(khung("Ví dụ tứ giác",
-                            "Tổng hai góc đối bằng 180 độ ⇒ tứ giác nội tiếp đường tròn (đúng)"))
+            self.hien(anh("hinh_menh_de/tu_giac_noi_tiep.png", 3.4).to_edge(LEFT, buff=0.8))
+            self.hien(chu("Tổng hai góc đối bằng 180 độ ⇒ tứ giác nội tiếp đường tròn (đúng)", 26).to_edge(RIGHT, buff=0.6))
         self.xoa()
 
         with self.doan(17):
