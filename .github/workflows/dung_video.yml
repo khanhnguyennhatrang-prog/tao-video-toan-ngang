@@ -7,7 +7,7 @@ on:
         # Them bai moi: them vao github/bai.json va vao options duoi day
         description: "Video: gioi_han (lop 11), goc (goc AB va CD, chon giong ai hoac thu_am), cau3 (gioi han tong khu lien tiep, lop 11), khao_sat (lop 12, giong ai hoac thu_am), dai (dao ham 6 phut), ngan (dao ham co giong), khong_loi"
         type: choice
-        options: [khao_sat, gioi_han, goc, cau3, cau3_hk1, menh_de, dai, ngan, khong_loi]
+        options: [khao_sat, gioi_han, goc, cau3, cau3_hk1, menh_de, tap_hop, dai, ngan, khong_loi]
         default: gioi_han
       chat_luong:
         description: "Do net"
@@ -30,7 +30,7 @@ permissions:
 jobs:
   dung-video:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     defaults:
       run:
         working-directory: bai_hoc  # moi bai hoc nam trong thu muc nay
@@ -82,6 +82,16 @@ jobs:
       - name: Tron nhac nen (neu bai can)
         if: env.NHAC == 'co'
         run: python ../github/nhac_nen.py "video_${VIDEO}.mp4"
+      - name: Nen lai neu video hon 49 MB (gioi han cua bot Telegram)
+        run: |
+          F="video_${VIDEO}.mp4"
+          if [ "$(stat -c %s "$F")" -gt 49000000 ]; then
+            DAI=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$F")
+            KBPS=$(awk -v d="$DAI" 'BEGIN { printf "%d", 46000000 * 8 / d / 1000 - 96 }')
+            ffmpeg -v error -y -i "$F" -c:v libx264 -b:v "${KBPS}k" -c:a aac -b:a 96k nen.mp4
+            mv nen.mp4 "$F"
+          fi
+          ls -l "$F"
       - name: Luu video trong Artifacts
         uses: actions/upload-artifact@v4
         with:

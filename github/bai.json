@@ -68,5 +68,15 @@
     "giong": "giong_menh_de",
     "tin": "Ban doc Bai 1 Menh de, Toan 10 KNTT. Giong ai_nam.",
     "tags": "#toan10 #menhde #ketnoitrithuc #thaykhanhnguyen"
+    },
+  "tap_hop": {
+    "tep": "tap_hop.py",
+    "canh": "TapHop",
+    "latex": false,
+    "nhac": true,
+    "loi": "loi_doc_tap_hop_toan10.md",
+    "giong": "giong_tap_hop",
+    "tin": "Ban doc Bai 2 Tap hop, Toan 10 KNTT. Giong ai_nam.",
+    "tags": "#toan10 #taphop #ketnoitrithuc #thaykhanhnguyen"
   }
 }
