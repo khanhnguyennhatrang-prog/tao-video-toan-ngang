@@ -108,5 +108,25 @@
       "giong": "giong_bpt_p2",
       "tin": "Ban doc Bai 3 Bat phuong trinh bac nhat hai an, phan 2. Giong ai_nam.",
       "tags": "#toan10 #batphuongtrinh #ketnoitrithuc #thaykhanhnguyen"
+  },
+  "gtlg_p1": {
+    "tep": "gtlg.py",
+    "canh": "GTLG1",
+    "latex": false,
+    "nhac": true,
+    "loi": "loi_doc_gtlg_p1_toan10.md",
+    "giong": "giong_gtlg_p1",
+    "tin": "Ban doc Bai 5 Gia tri luong giac cua goc tu 0 den 180 do, phan 1. Giong ai_nam.",
+    "tags": "#toan10 #luonggiac #ketnoitrithuc #thaykhanhnguyen"
+  },
+  "gtlg_p2": {
+    "tep": "gtlg.py",
+    "canh": "GTLG2",
+    "latex": false,
+    "nhac": true,
+    "loi": "loi_doc_gtlg_p2_toan10.md",
+    "giong": "giong_gtlg_p2",
+    "tin": "Ban doc Bai 5 Gia tri luong giac cua goc tu 0 den 180 do, phan 2. Giong ai_nam.",
+    "tags": "#toan10 #luonggiac #ketnoitrithuc #thaykhanhnguyen"
   }
 }

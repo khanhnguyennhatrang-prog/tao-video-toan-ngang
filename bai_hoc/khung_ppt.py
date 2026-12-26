@@ -314,6 +314,7 @@ class BaiGiang(Scene):
     Mỗi hàm slide trả về [(đoạn trong slide, cụm từ trong lời đọc, phần tử)].
     """
     slide, so_doan, loi_doc, giong = [], [], "", ""
+    hieu_ung = False  # âm thanh khi chuyển cảnh, chuyển câu (am_hieu_ung.py)
     trang_dau = 1  # số trang của slide đầu, dùng khi chia một bài thành nhiều video
 
     def cho_toi(self, giay):
@@ -329,6 +330,10 @@ class BaiGiang(Scene):
         ten = Text("Thầy Khánh Nguyên", font=FONT, font_size=96, color=XANH).scale(13 / 96)
         logo_nhom = Group(logo, ten).set_z_index(10)
         moc_khung, moc_slide = [], {}
+        self.so_tieng = 0
+
+        def nghi_sau(i):
+            return 2.0 if i + 1 < len(loi) and loi[i + 1].startswith(LA_GIAI) else 0.6
         chon = [int(x) for x in os.environ.get("SLIDE", "").split(",") if x]
         dau = 0
         for so, (tao, n) in enumerate(zip(self.slide, self.so_doan), self.trang_dau):
@@ -341,12 +346,29 @@ class BaiGiang(Scene):
             ten.move_to(P(x - (8 if so > 1 else 0), y + 37))
             self.add(logo_nhom)
             su_kien = tao()
+            if self.hieu_ung:
+                import am_hieu_ung as am
+                if moc_khung:
+                    self.add_sound(am.CHUYEN_CANH)
+                    self.wait(0.35)
             for k, i in enumerate(doan):
                 van, tt = loi[i], moc[i]
                 ev = sorted(((vi_tri(van, c), j, m) for j, (d, c, m) in enumerate(su_kien) if d == k),
                             key=lambda e: e[:2])
                 t0 = self.time
                 self.add_sound(f"{self.giong}/{i + 1:02d}.wav")
+                if self.hieu_ung:
+                    if van.startswith(LA_GIAI):
+                        self.add_sound(am.LOI_GIAI, time_offset=-0.45)
+                    truoc = 0.0
+                    for c in tt["cau"][1:]:
+                        if c - truoc >= 2.5 and c < tt["dai"] - 0.8:  # không dồn dập
+                            self.add_sound(am.CHUYEN_CAU[self.so_tieng % len(am.CHUYEN_CAU)],
+                                           time_offset=max(0, c - 0.12))
+                            self.so_tieng += 1
+                            truoc = c
+                    if nghi_sau(i) == 2.0:
+                        self.add_sound(am.TICH_TAC, time_offset=tt["dai"] + 0.1)
                 nhom = {}
                 for pos, _, m in ev:
                     nhom.setdefault(pos, []).append(m)
@@ -357,8 +379,9 @@ class BaiGiang(Scene):
                         t = gan
                     self.cho_toi(t0 + t - 0.15)
                     self.play(*[FadeIn(m) for m in cac], run_time=0.4)
-                nghi = 2.0 if i + 1 < len(loi) and loi[i + 1].startswith(LA_GIAI) else 0.6
-                self.cho_toi(t0 + tt["dai"] + nghi)
+                # có hiệu ứng thì chuông lời giải vang sau đủ 2 giây, không lấn vào khoảng nghỉ
+                them = 0.45 if self.hieu_ung and nghi_sau(i) == 2.0 else 0
+                self.cho_toi(t0 + tt["dai"] + nghi_sau(i) + them)
                 moc_khung.append(round(self.time - 0.1, 2))
                 Path("khung.json").write_text(json.dumps(moc_khung))
             moc_slide[so] = moc_khung[-1]
