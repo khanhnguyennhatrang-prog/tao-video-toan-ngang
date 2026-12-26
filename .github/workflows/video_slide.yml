@@ -1,0 +1,95 @@
+name: Video tu slide PPTX
+
+on:
+  push:
+    branches: [main]
+    paths: ["dau_vao_slide/*.pptx", "dau_vao_slide/*.md", "dau_vao_slide/*.json"]
+  workflow_dispatch:
+    inputs:
+      tep:
+        description: "Dung lai mot tep, vi du: dau_vao_slide/bai1.pptx"
+        required: true
+      giong:
+        description: "Giong doc"
+        type: choice
+        options: [ai_nam, ai_nu]
+        default: ai_nam
+
+permissions:
+  contents: read
+
+jobs:
+  dung-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GUI: ${{ github.ref == 'refs/heads/main' && 'co' || '' }}  # nhanh khac chi dung thu, khong gui Telegram
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Tim bai moi hoac vua sua
+        env:
+          TEP: ${{ inputs.tep }}
+          TRUOC: ${{ github.event.before }}
+        run: |
+          if [ -n "$TEP" ]; then
+            printf '%s\0' "$TEP" > ds.bin
+          else
+            git cat-file -e "$TRUOC^{commit}" 2>/dev/null || TRUOC=HEAD~1
+            git diff -z --name-only --diff-filter=AMR "$TRUOC" HEAD -- 'dau_vao_slide/*.pptx' 'dau_vao_slide/*.md' 'dau_vao_slide/*.json' |
+              while IFS= read -r -d '' f; do
+                p="${f%.*}.pptx"
+                if [ -f "$p" ]; then printf '%s\0' "$p"; fi
+              done | sort -zu > ds.bin
+          fi
+          tr '\0' '\n' < ds.bin
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Cai thu vien
+        timeout-minutes: 20
+        run: |
+          APT="sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30"
+          $APT update
+          $APT install -y ffmpeg libreoffice-impress poppler-utils fonts-dejavu fonts-liberation fonts-inter \
+            fonts-crosextra-carlito fonts-crosextra-caladea
+          pip install python-pptx lxml edge-tts requests
+      - name: Dung va gui video
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          GIONG: ${{ inputs.giong || 'ai_nam' }}
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p ket_qua
+          tg() { if [ -n "$GUI" ]; then python github/telegram.py "$@"; else echo "Khong gui: $1 $2"; fi; }
+          loi=0
+          while IFS= read -r -d '' f; do
+            ten=$(basename "${f%.*}")
+            ma=0
+            python github/slide_tu_dong.py "$f" "ket_qua/$ten.mp4" "$GIONG" 2>&1 | tee dung.log || ma=$?
+            if [ "$ma" = 0 ]; then
+              if [ "$(stat -c %s "ket_qua/$ten.mp4")" -le 50000000 ]; then
+                tg gui "ket_qua/$ten.mp4" "Video $ten da san sang" || loi=1
+              else
+                tg tin "Video $ten hon 50 MB, tai o muc Artifacts tren GitHub." || loi=1
+              fi
+            elif [ "$ma" = 3 ]; then
+              tg gui "ket_qua/$ten.md" "Chua co loi doc. Sua lai tung dong, tai len dau_vao_slide/$ten.md" || loi=1
+            else
+              loi=1
+              tg tin "Khong dung duoc $ten: $(tail -c 500 dung.log)" || true
+            fi
+          done < ds.bin
+          exit $loi
+      - name: Luu ket qua trong Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-slide
+          path: |
+            ket_qua/*.mp4
+            ket_qua/*.md
+          retention-days: 14
