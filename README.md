@@ -22,3 +22,6 @@ Skill `.claude/skills/tao-video-tu-html/` quay thẳng slide thành video, hiệ
 - Claude soạn lời đọc và chờ duyệt.
 - Giọng: tự thu âm, hoặc giọng Vbee nhân bản (mỗi bài đều hỏi phép trước).
 - Cần: python-pptx, LibreOffice, pdftoppm, FFmpeg; file HTML cần thêm Node.js và Playwright.
+
+### Tự động trên GitHub (không cần Claude)
+Tải `TEN.pptx` và lời đọc `TEN.md` vào `dau_vao_slide/` trên `main`: GitHub dựng video bằng giọng AI miễn phí và gửi Telegram. Cách viết: `dau_vao_slide/HUONG_DAN.txt`.

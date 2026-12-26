@@ -1,0 +1,16 @@
+VIDEO TỪ SLIDE POWERPOINT (tự động, không cần Claude)
+
+1. Tải vào thư mục này, trên nhánh main, hai tệp CÙNG TÊN (nên đặt không dấu, không cách):
+     bai1.pptx   slide, hiện từng ý bằng cách bấm chuột
+     bai1.md     lời đọc, mỗi lần bấm một dòng:
+                   - **01_00:** lời khi mở trang 1
+                   - **01_01:** lời khi bấm lần 1
+2. GitHub tự dựng video (giọng AI nam) và gửi vào Telegram.
+
+Chưa có lời đọc? Chỉ tải bai1.pptx: bot gửi lại tệp bai1.md mẫu (chữ lấy từ slide).
+Sửa mỗi dòng thành lời đọc, công thức viết thành chữ, rồi tải lên đây.
+
+Tuỳ chọn bai1.json chỉnh tiếng động: {"05_02": "dung", "05_03": "sai"}  (dung, sai, khong, dapso, y)
+
+Giọng nữ, hoặc dựng lại: Actions > Video tu slide PPTX > Run workflow.
+Lưu ý: kho công khai, tệp tải lên ai cũng xem được.
