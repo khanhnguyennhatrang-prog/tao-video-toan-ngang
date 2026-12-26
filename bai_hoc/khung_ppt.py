@@ -7,6 +7,7 @@ Toạ độ: khung 1280 x 720, bằng điểm (pt) trong PowerPoint nhân 4/3.
 import json
 import os
 import re
+from itertools import count
 from pathlib import Path
 
 from manim import *
@@ -15,6 +16,7 @@ from PIL import ImageFont
 config.background_color = "#F8FAFC"
 
 FONT = "DejaVu Sans"
+_SO_THE = count()
 BAI = {}  # thông tin của bài, đặt bằng cai_dat()
 
 
@@ -195,6 +197,9 @@ def the(o, ten, mau, muc, co=22):
         yy += k.cao + 4
     d, cum, m = ra[0]
     ra[0] = (d, cum, VGroup(khung, m))
+    so_the = next(_SO_THE)
+    for i, e in enumerate(ra):
+        e[2].dong_the = (so_the, i, ten)  # để kiểm tra thứ tự hiện
     return ra
 
 
@@ -304,8 +309,120 @@ def khung(so, nhan_hd, ten, mau):
     return g
 
 
+# ---------- Khối ghép sẵn ----------
+GY = "{o:Gợi ý:} "
+
+
+def hinh(tep, o):
+    """Ảnh hinh/<tep>.png đặt vào ô o (pt)."""
+    return anh(tep + ".png", *pt(*o))
+
+
+def de_giai(d, o_de, ten, de, o_giai, giai, mau=XANH, ten_giai="LỜI GIẢI", co=22):
+    """Thẻ đề (đoạn d) và thẻ lời giải (đoạn d + 1). de, giai = [(cụm, chữ)]."""
+    return (the(o_de, ten, mau, [(d, c, s) for c, s in de], co)
+            + the(o_giai, ten_giai, LUC, [(d + 1, c, s) for c, s in giai], co))
+
+
+def buoc(y, cao, muc, d=0, co=19):
+    """Ba thẻ BƯỚC nằm ngang có mũi tên. muc = [(cụm, chữ)] * 3."""
+    ev = []
+    for i, ((cum, s), mau) in enumerate(zip(muc, [XANH, NGOC, CAM])):
+        x = 40 + i * 303.7
+        ra = the((x, y, 273, cao), f"BƯỚC {i + 1}", mau, [(d, cum, s)], co)
+        if i:
+            a, b = pt(x - 27, y + cao / 2), pt(x - 4, y + cao / 2)
+            ra[0] = (d, cum, VGroup(Arrow(P(*a), P(*b), buff=0, color=XAM, stroke_width=6,
+                                          max_tip_length_to_length_ratio=0.5), ra[0][2]))
+        ev += ra
+    return ev
+
+
+def trac_nghiem(cac):
+    """Hai câu trắc nghiệm. Mỗi câu: (đề, gợi ý, [4 phương án], số thứ tự đáp án 0-3,
+    lời giải, cụm đọc đề, cụm đọc lời giải). Câu 1 dùng đoạn 0, 1; câu 2 dùng đoạn 2, 3.
+
+    Lời đọc: đoạn đề có "Gợi ý" và "A, "; đoạn đáp án mở đầu "Đáp án. Chọn ...".
+    """
+    ev = []
+    for j, (de, gy, lua, dung, giai, cum_de, cum_giai) in enumerate(cac):
+        k, y, mau = 2 * j, [94, 303][j], [XANH, NGOC][j]
+        x, yy, w, h = pt(40, y, 881, 82)
+        ev.append((k, cum_de, VGroup(hop(x, yy, w, h, mau, NEN[mau]),
+                                     dat(khoi(f"{{b:Câu {j + 1}.}} {de}", 21, w - 30), x + 16, yy + 18))))
+        ev.append((k, "Gợi ý", dat(khoi(GY + gy, 19, w - 30), x + 16, yy + 66)))
+        o, vt = VGroup(), []
+        for i, s in enumerate(lua):
+            bx, by, bw, bh = pt(50 + i * 217.7, y + 90, 207, 41)
+            vt.append((bx, by, bw, bh))
+            o.add(hop(bx, by, bw, bh), Dot(P(bx + 28, by + bh / 2), radius=D(15), color=mau),
+                  chu("ABCD"[i], bx + 28, by + bh / 2, 17, WHITE, True),
+                  dat(khoi(s, 23, bw - 60), bx + 54, by + 10))
+        ev.append((k, "A, ", o))
+        bx, by, bw, bh = vt[dung]
+        ev.append((k + 1, "Chọn", VGroup(hop(bx, by, bw, bh, LUC, "#6EE7B7", day=4),
+            Dot(P(bx + 28, by + bh / 2), radius=D(15), color=LUC), chu("✓", bx + 28, by + bh / 2, 20, WHITE, True),
+            dat(khoi(lua[dung], 23, bw - 60), bx + 54, by + 10))))
+        x, yy, w, h = pt(40, y + 141, 881, 50)
+        ev.append((k + 1, cum_giai, VGroup(hop(x, yy, w, h, LUC, NEN[LUC]),
+                                           dat(khoi("{g:Giải.} " + giai, 21, w - 30), x + 16, yy + 17))))
+    return ev
+
+
+def nen_trang(ket=False):
+    """Nền trang bìa (ket=False) hoặc trang cảm ơn (ket=True)."""
+    g = VGroup(Circle(radius=D(345), stroke_width=0, fill_color="#DBEAFE", fill_opacity=0.6).move_to(P(1225, 140)))
+    if ket:
+        g.add(Circle(radius=D(230), stroke_width=0, fill_color="#CCFBF1", fill_opacity=0.6).move_to(P(1250, 690)),
+              Rectangle(width=D(1280), height=D(16), stroke_width=0, fill_color=XANH, fill_opacity=1).move_to(P(640, 8)),
+              Rectangle(width=D(1280), height=D(16), stroke_width=0, fill_color=NGOC, fill_opacity=1).move_to(P(640, 712)))
+    else:
+        g.add(Rectangle(width=D(27), height=D(720), stroke_width=0, fill_color=XANH, fill_opacity=1).move_to(P(13, 360)),
+              Rectangle(width=D(9), height=D(720), stroke_width=0, fill_color=NGOC, fill_opacity=1).move_to(P(31, 360)))
+    return g
+
+
+def trang_bia(chuong, so_bai, ten, nguon, muc_tieu, anh_bia, cum_chuong, cum_bai, cum_mon="môn Toán",
+              bo_sach="Môn Toán 10 – Bộ sách Kết nối tri thức với cuộc sống"):
+    """muc_tieu = 4 chuỗi; anh_bia = tên ảnh trong thư mục hình."""
+    ev = [(0, "Chào các em", nen_trang()),
+          (0, cum_chuong, nhan(chuong, 91, 82, NGOC, 14)),
+          (0, cum_bai, VGroup(dat(khoi(so_bai, 32, 500, CAM, True), 91, 140),
+                              dat(khoi(ten, 40, 690, XANH, True), 91, 200))),
+          (0, cum_mon, VGroup(
+              Rectangle(width=D(115), height=D(5), stroke_width=0, fill_color=VANG, fill_opacity=1).move_to(P(148, 415)),
+              dat(khoi(bo_sach, 18, 700, MUC, True), 91, 428),
+              dat(khoi(nguon, 17, 690, XAM), 91, 466))),
+          (0, cum_mon, Group(khung_hinh((590, 65, 324, 295)), hinh(anh_bia, (592, 67, 320, 291))))]
+    for i, (s, mau, so) in enumerate(zip(muc_tieu, [XANH, NGOC, CAM, LUC], ["một", "hai", "ba", "bốn"])):
+        ev += the((68 + i * 216.3, 392, 203, 118), f"MỤC TIÊU {i + 1}", mau, [(0, f"Mục tiêu {so}", s)], 20)
+    return ev
+
+
+def trang_ket(dan_do, loi_chuc="Chúc các em học tốt môn Toán 10!"):
+    """dan_do = [(cụm, chữ)]. Lời đọc bắt đầu "Dặn dò", có "Cảm ơn" và "Chúc các em"."""
+    ev = [(0, "Dặn dò", nen_trang(True))]
+    ev += the((115, 216, 729, 229), "DẶN DÒ VỀ NHÀ", CAM, [(0, c, s) for c, s in dan_do], 23)
+    ev.append((0, "Cảm ơn", VGroup(hop(*pt(115, 68, 729, 126), XANH),
+                                   chu("CẢM ƠN CÁC EM ĐÃ CHÚ Ý LẮNG NGHE!", 640, 145, 34, XANH, True),
+                                   chu(loi_chuc, 640, 215, 22))))
+    ev.append((0, "Chúc các em", chu("Theo dõi kênh Thầy Khánh Nguyên", 640, 650, 27, CAM, True)))
+    return ev
+
+
 # Đoạn đứng trước lời giải thì nghỉ 2 giây
 LA_GIAI = ("Lời giải", "Đáp án", "Đáp số")
+
+
+def kiem_thu_tu(so, ev):
+    """Trong một thẻ, dòng sau không được hiện trước dòng trước (cụm từ khớp nhầm chỗ)."""
+    truoc = {}
+    for pos, _, m in sorted(ev, key=lambda e: e[1]):
+        if hasattr(m, "dong_the"):
+            the_, i, ten = m.dong_the
+            if the_ in truoc and pos < truoc[the_]:
+                print(f"SAI THỨ TỰ slide {so}, thẻ {ten}: dòng {i + 1} hiện trước dòng trên, xem lại cụm từ")
+            truoc[the_] = pos
 
 
 class BaiGiang(Scene):
@@ -348,6 +465,7 @@ class BaiGiang(Scene):
                             key=lambda e: e[:2])
                 t0 = self.time
                 self.add_sound(f"{self.giong}/{i + 1:02d}.wav")
+                kiem_thu_tu(so, ev)
                 nhom = {}
                 for pos, _, m in ev:
                     nhom.setdefault(pos, []).append(m)

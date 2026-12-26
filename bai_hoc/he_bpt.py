@@ -9,57 +9,14 @@ cai_dat(ten_chay="Toán 10 – Kết nối tri thức  |  Bài 4: Hệ bất ph�
 H2 = "HOẠT ĐỘNG 2: HÌNH THÀNH KIẾN THỨC"
 H3 = "HOẠT ĐỘNG 3: LUYỆN TẬP"
 H4 = "HOẠT ĐỘNG 4: VẬN DỤNG"
-GY = "{o:Gợi ý:} "
-
-
-def hinh(tep, o):
-    return anh(tep + ".png", *pt(*o))
-
-
-def nen_trang(ca_duoi=False):
-    g = VGroup(Circle(radius=D(345), stroke_width=0, fill_color="#DBEAFE", fill_opacity=0.6).move_to(P(1225, 140)))
-    if ca_duoi:
-        g.add(Circle(radius=D(230), stroke_width=0, fill_color="#CCFBF1", fill_opacity=0.6).move_to(P(1250, 690)),
-              Rectangle(width=D(1280), height=D(16), stroke_width=0, fill_color=XANH, fill_opacity=1).move_to(P(640, 8)),
-              Rectangle(width=D(1280), height=D(16), stroke_width=0, fill_color=NGOC, fill_opacity=1).move_to(P(640, 712)))
-    else:
-        g.add(Rectangle(width=D(27), height=D(720), stroke_width=0, fill_color=XANH, fill_opacity=1).move_to(P(13, 360)),
-              Rectangle(width=D(9), height=D(720), stroke_width=0, fill_color=NGOC, fill_opacity=1).move_to(P(31, 360)))
-    return g
-
-
-def buoc(y, cao, muc, d):
-    """Ba thẻ BƯỚC nằm ngang có mũi tên."""
-    ev = []
-    for i, ((cum, s), mau) in enumerate(zip(muc, [XANH, NGOC, CAM])):
-        x = 40 + i * 303.7
-        ra = the((x, y, 273, cao), f"BƯỚC {i + 1}", mau, [(d, cum, s)], 19)
-        if i:
-            a, b = pt(x - 27, y + cao / 2), pt(x - 4, y + cao / 2)
-            ra[0] = (d, cum, VGroup(Arrow(P(*a), P(*b), buff=0, color=XAM, stroke_width=6,
-                                          max_tip_length_to_length_ratio=0.5), ra[0][2]))
-        ev += ra
-    return ev
-
 
 # ---------- Phần 1 ----------
 def s1():
-    ev = [(0, "Chào các em", nen_trang())]
-    ev.append((0, "Chương hai", nhan("CHƯƠNG II: BẤT PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN", 91, 82, NGOC, 14)))
-    ev.append((0, "Bài bốn", VGroup(dat(khoi("BÀI 4 – PHẦN 1", 32, 500, CAM, True), 91, 140),
-                                   dat(khoi("HỆ BẤT PHƯƠNG TRÌNH\nBẬC NHẤT HAI ẨN", 40, 690, XANH, True), 91, 200))))
-    ev.append((0, "môn Toán", VGroup(
-        Rectangle(width=D(115), height=D(5), stroke_width=0, fill_color=VANG, fill_opacity=1).move_to(P(148, 415)),
-        dat(khoi("Môn Toán 10 – Bộ sách Kết nối tri thức với cuộc sống", 18, 700, MUC, True), 91, 428),
-        dat(khoi("Nguồn: SGK Toán 10 Tập 1, trang 26 – 30", 17, 690, XAM), 91, 466))))
-    ev.append((0, "môn Toán", Group(khung_hinh((590, 65, 324, 295)), hinh("bia", (592, 67, 320, 291)))))
-    for i, (s, mau, cum) in enumerate([
-            ("Nhận biết hệ bất phương trình bậc nhất hai ẩn.", XANH, "Mục tiêu một"),
-            ("Biểu diễn miền nghiệm của hệ.", NGOC, "Mục tiêu hai"),
-            ("Tìm giá trị lớn nhất, nhỏ nhất của F = ax + by.", CAM, "Mục tiêu ba"),
-            ("Giải bài toán kinh tế thực tiễn.", LUC, "Mục tiêu bốn")]):
-        ev += the((68 + i * 216.3, 392, 203, 118), f"MỤC TIÊU {i + 1}", mau, [(0, cum, s)], 20)
-    return ev
+    return trang_bia("CHƯƠNG II: BẤT PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN", "BÀI 4 – PHẦN 1",
+                     "HỆ BẤT PHƯƠNG TRÌNH\nBẬC NHẤT HAI ẨN", "Nguồn: SGK Toán 10 Tập 1, trang 26 – 30",
+                     ["Nhận biết hệ bất phương trình bậc nhất hai ẩn.", "Biểu diễn miền nghiệm của hệ.",
+                      "Tìm giá trị lớn nhất, nhỏ nhất của F = ax + by.", "Giải bài toán kinh tế thực tiễn."],
+                     "bia", "Chương hai", "Bài bốn")
 
 
 def s2():
@@ -144,7 +101,7 @@ def s5():
     ev += buoc(94, 135, [
         ("Bước một", "Trên cùng một mặt phẳng toạ độ, xác định miền nghiệm của {b:mỗi} bất phương trình trong hệ."),
         ("Bước hai", "Với mỗi bất phương trình, {n:gạch bỏ} miền không phải là miền nghiệm."),
-        ("Bước ba", "Miền {o:không bị gạch} là miền nghiệm của hệ bất phương trình đã cho.")], 0)
+        ("Bước ba", "Miền {o:không bị gạch} là miền nghiệm của hệ bất phương trình đã cho.")])
     ev += the((40, 242, 477, 128), "VÍ DỤ 2", TIM, [
         (1, "Ví dụ hai", "Biểu diễn miền nghiệm của hệ:"),
         (1, "bảy x", "7x + 4y ≤ 2 400;  x + y ≤ 100;  x ≥ 0."),
@@ -199,7 +156,7 @@ def s7b():
     ev += buoc(285, 216, [
         ("Bước một", "Lập hệ bất phương trình, xác định miền nghiệm và toạ độ các đỉnh."),
         ("Bước hai", "Tính giá trị của F tại các đỉnh."),
-        ("Bước ba", "So sánh, kết luận giá trị lớn nhất (nhỏ nhất).")], 0)
+        ("Bước ba", "So sánh, kết luận giá trị lớn nhất (nhỏ nhất).")])
     return ev
 
 
@@ -296,33 +253,13 @@ def s11():
 
 def s12():
     ev = [(0, "Trắc nghiệm", khung(12, "TRẮC NGHIỆM NHANH", "Trắc nghiệm nhanh", TIM))]
-    for k, cau, y, mau, de, gy, lua, dung, giai, cum_de, cum_giai in [
-            (0, "Câu 1.", 94, XANH, "Điểm nào thuộc miền nghiệm của hệ  x + y > 1;  2x − y ≤ 3?",
-             "thay toạ độ từng điểm vào cả hai bất phương trình.", ["(0; 0)", "(1; 1)", "(3; 1)", "(0; 1)"], 1,
-             "{g:Giải.} 1 + 1 = 2 > 1 và 2·1 − 1 = 1 ≤ 3.", "Câu một", "Vì một"),
-            (2, "Câu 2.", 303, NGOC, "GTLN của F = x + 2y trên miền tam giác có các đỉnh (0; 0), (4; 0), (0; 3) là",
-             "giá trị lớn nhất đạt tại một trong các đỉnh.", ["4", "5", "6", "8"], 2,
-             "{g:Giải.} F(0; 0) = 0;  F(4; 0) = 4;  F(0; 3) = 6.", "Câu hai", "Giá trị của F")]:
-        x, yy, w, h = pt(40, y, 881, 82)
-        ev.append((k, cum_de, VGroup(hop(x, yy, w, h, mau, NEN[mau]),
-                                     dat(khoi(f"{{b:{cau}}} {de}", 21, w - 30), x + 16, yy + 18))))
-        ev.append((k, "Gợi ý", dat(khoi(GY + gy, 19, w - 30), x + 16, yy + 66)))
-        o, vt = VGroup(), []
-        for i, s in enumerate(lua):
-            bx, by, bw, bh = pt(50 + i * 217.7, y + 90, 207, 41)
-            vt.append((bx, by, bw, bh))
-            o.add(hop(bx, by, bw, bh), Dot(P(bx + 28, by + bh / 2), radius=D(15), color=mau),
-                  chu("ABCD"[i], bx + 28, by + bh / 2, 17, WHITE, True),
-                  dat(khoi(s, 23, bw - 60), bx + 54, by + 10))
-        ev.append((k, "A, ", o))
-        bx, by, bw, bh = vt[dung]
-        ev.append((k + 1, "Chọn", VGroup(hop(bx, by, bw, bh, LUC, "#6EE7B7", day=4),
-            Dot(P(bx + 28, by + bh / 2), radius=D(15), color=LUC), chu("✓", bx + 28, by + bh / 2, 20, WHITE, True),
-            dat(khoi(lua[dung], 23, bw - 60), bx + 54, by + 10))))
-        x, yy, w, h = pt(40, y + 141, 881, 50)
-        ev.append((k + 1, cum_giai, VGroup(hop(x, yy, w, h, LUC, NEN[LUC]),
-                                           dat(khoi(giai, 21, w - 30), x + 16, yy + 17))))
-    return ev
+    return ev + trac_nghiem([
+        ("Điểm nào thuộc miền nghiệm của hệ  x + y > 1;  2x − y ≤ 3?",
+         "thay toạ độ từng điểm vào cả hai bất phương trình.", ["(0; 0)", "(1; 1)", "(3; 1)", "(0; 1)"], 1,
+         "1 + 1 = 2 > 1 và 2·1 − 1 = 1 ≤ 3.", "Câu một", "Vì một"),
+        ("GTLN của F = x + 2y trên miền tam giác có các đỉnh (0; 0), (4; 0), (0; 3) là",
+         "giá trị lớn nhất đạt tại một trong các đỉnh.", ["4", "5", "6", "8"], 2,
+         "F(0; 0) = 0;  F(4; 0) = 4;  F(0; 3) = 6.", "Câu hai", "Giá trị của F")])
 
 
 def s13():
@@ -346,17 +283,11 @@ def s13():
 
 
 def s14():
-    ev = [(0, "Dặn dò", nen_trang(True))]
-    ev += the((115, 216, 729, 229), "DẶN DÒ VỀ NHÀ", CAM, [
-        (0, "Một,", "{b:1.} Nắm vững cách xác định miền nghiệm của hệ và ba bước tìm giá trị lớn nhất, nhỏ nhất."),
-        (0, "Hai,", "{b:2.} Hoàn thành các bài tập 2.4 đến 2.6 (SGK trang 30)."),
-        (0, "Ba,", "{b:3.} Đọc trước các bài 2.7 đến 2.16 (SGK trang 31, 32)."),
-        (0, "Chuẩn bị", "{o:Chuẩn bị bài sau:} Ôn tập chương 2 (Bài tập cuối chương II).")], 23)
-    ev.append((0, "Cảm ơn", VGroup(hop(*pt(115, 68, 729, 126), XANH),
-                                   chu("CẢM ƠN CÁC EM ĐÃ CHÚ Ý LẮNG NGHE!", 640, 145, 34, XANH, True),
-                                   chu("Chúc các em học tốt môn Toán 10!", 640, 215, 22))))
-    ev.append((0, "Chúc các em", chu("Theo dõi kênh Thầy Khánh Nguyên", 640, 650, 27, CAM, True)))
-    return ev
+    return trang_ket([
+        ("Một,", "{b:1.} Nắm vững cách xác định miền nghiệm của hệ và ba bước tìm giá trị lớn nhất, nhỏ nhất."),
+        ("Hai,", "{b:2.} Hoàn thành các bài tập 2.4 đến 2.6 (SGK trang 30)."),
+        ("Ba,", "{b:3.} Đọc trước các bài 2.7 đến 2.16 (SGK trang 31, 32)."),
+        ("Chuẩn bị", "{o:Chuẩn bị bài sau:} Ôn tập chương 2 (Bài tập cuối chương II).")])
 
 
 class HeBPT1(BaiGiang):

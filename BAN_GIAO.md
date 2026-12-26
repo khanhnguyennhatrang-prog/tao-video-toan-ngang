@@ -29,7 +29,7 @@ Chi tiết ở skill `.claude/skills/video-toan-co-giong/`. Những điều skil
 - Bài dài hơn 10 phút (khoảng 9000 ký tự lời đọc) thì đề nghị chia hai video.
 
 ## Làm video từ PPTX
-- Khung dùng chung: `bai_hoc/khung_ppt.py`. Mẫu bài: `bai_hoc/tap_hop.py`.
+- Khung dùng chung: `bai_hoc/khung_ppt.py`. Bảng tra: `.claude/skills/video-toan-co-giong/references/khung_ppt.md` (đọc bảng này, không đọc mã). Mẫu bài mới nhất: `bai_hoc/he_bpt.py`.
 - `scripts/trich_pptx.py` trích chữ gọn; `scripts/xem_thu.py` dựng thử bằng giọng câm và báo tràn chữ.
 - Lệnh cụ thể nằm trong skill.
 
@@ -100,7 +100,7 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools whee
 
 ## Tiết kiệm token
 - Mỗi video một phiên mới. Đề dạng chữ đỡ tốn hơn ảnh; bài giảng thì gửi PPTX.
-- Bài theo PPT: không đọc mã `khung_ppt.py` nếu không sửa; chỉ đọc vài phần của `tap_hop.py`.
+- Bài theo PPT: chỉ đọc bảng tra khung; cắt hình bằng `cat_hinh.py`; xem thử đến khi hết `TRÀN` và `SAI THỨ TỰ`.
 - Bài khác: chỉ đọc `goc.py` hoặc `gioi_han.py` làm mẫu. Không đọc các script, chỉ chạy.
 - Ghi nhật ký cài đặt ra tệp, chỉ xem phần cuối. Báo lỗi hình bằng số slide.
 - Commit và đẩy trước khi kết thúc lượt.

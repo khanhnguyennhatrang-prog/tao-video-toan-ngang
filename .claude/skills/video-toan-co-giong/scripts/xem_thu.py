@@ -1,4 +1,4 @@
-"""Dựng thử bằng giọng câm ngắn, ghép khung cuối của từng slide vào ảnh, in cảnh báo tràn.
+"""Dựng thử bằng giọng câm ngắn, ghép khung cuối của từng slide vào ảnh, in cảnh báo tràn và thẻ hiện sai thứ tự.
 
 Chạy trong thư mục bai_hoc:  python xem_thu.py tap_hop.py TapHop loi_doc.md giong_x thu_muc_ra [1,8,14]
 Cần manim trong cùng môi trường Python.
@@ -31,7 +31,7 @@ for i in range(1, len(doan) + 1):
 kq = subprocess.run([sys.executable, "-m", "manim", "-ql", "-v", "WARNING", "--progress_bar", "none", tep, lop],
                     cwd=ra, env={**os.environ, "SLIDE": chon}, capture_output=True, text=True)
 for dong in kq.stdout.splitlines():
-    if "TRÀN" in dong:
+    if "TRÀN" in dong or "SAI THỨ TỰ" in dong:
         print(dong)
 if kq.returncode:
     sys.exit(kq.stderr[-3000:])

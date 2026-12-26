@@ -36,7 +36,7 @@ Video có **nhạc nền nhẹ không vi phạm bản quyền**: thêm `"nhac": 
 
 ## Người dùng gửi PPTX bài giảng (slide có thẻ màu, nhãn hoạt động, bảng, hình)
 
-Dùng khung có sẵn, không viết lại và không đọc mã của khung nếu không sửa nó.
+Dùng khung có sẵn, không viết lại. Đọc `references/khung_ppt.md` thay cho mã khung và bài mẫu.
 
 1. Trích chữ (đừng tự in hết shape, tốn token). Cần xem hình slide thì đổi sang PDF rồi ghép ảnh nhỏ:
 
@@ -45,7 +45,7 @@ python3 <thư mục skill>/scripts/trich_pptx.py bai.pptx <thư mục tạm>/anh
 ```
 
 2. Viết `bai_hoc/loi_doc_<bai>.md`, gửi và **chờ người dùng duyệt** (không bỏ bước này, kể cả khi giọng miễn phí). Bài dài hơn 10 phút (khoảng 9000 ký tự) thì đề nghị chia hai video. Với ví dụ, bài tập: "đề + gợi ý" và "lời giải" là hai đoạn; đoạn giải mở đầu bằng "Lời giải", "Đáp án" hoặc "Đáp số" để khung tự dừng 2 giây.
-3. Viết `bai_hoc/<bai>.py` theo mẫu `bai_hoc/tap_hop.py`: `cai_dat(...)`, các hàm slide, lớp kế thừa `BaiGiang` của `khung_ppt.py`. Chỉ cần đọc phần đầu, một hai hàm slide và phần cuối của mẫu. Hàm có sẵn: `khung`, `the`, `bang`, `khoi`, `chu`, `nhan`, `hop`, `anh`, `ven`, `tron`, `bau_duc`, `truc`.
+3. Cắt hình bằng `scripts/cat_hinh.py`, rồi viết `bai_hoc/<bai>.py` theo `references/khung_ppt.md`, ưu tiên khối ghép sẵn (`trang_bia`, `de_giai`, `buoc`, `trac_nghiem`, `trang_ket`).
 4. Khung slide khác (màu, chân trang, vị trí tiêu đề) thì sửa trong `khung_ppt.py`.
 5. Xem thử (trong `bai_hoc`, bằng Python có manim), rồi mở các ảnh `luoi*.png`; sửa xong chỉ dựng lại slide đó:
 

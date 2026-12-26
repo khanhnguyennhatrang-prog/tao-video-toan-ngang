@@ -1,0 +1,60 @@
+# Bảng tra khung_ppt.py (đọc tệp này, không đọc mã khung)
+
+Toạ độ: ô `o = (x, y, rộng, cao)` tính bằng pt của slide (960 x 540), đúng số `trich_pptx.py` in ra.
+`pt(*o)` đổi sang px 1280 x 720; các hàm ghi "px" nhận số đã đổi.
+
+## Tệp bài
+
+```python
+from khung_ppt import *
+cai_dat(ten_chay="Toán 10 – Kết nối tri thức  |  Bài N: Tên", chan="Bài giảng điện tử Toán 10  •  Chương ...",
+        so_trang=14, hinh="hinh_<bai>")   # chân trang tối đa khoảng 80 ký tự, dài hơn là xuống dòng
+
+def s2():                                   # mỗi màn hình một hàm, trả về [(đoạn, cụm, phần tử)]
+    ev = [(0, "Phần một", khung(2, "HOẠT ĐỘNG ...", "Tiêu đề", XANH))]
+    ev += the((40, 94, 434, 248), "HĐ1", XANH, [(0, "Câu a", "a) ..."), (0, "Gợi ý", GY + "...")], 20)
+    return ev
+
+class TenBai(BaiGiang):
+    slide, so_doan = [s1, s2], [1, 3]       # số đoạn lời của từng màn hình
+    loi_doc, giong = "loi_doc_<bai>.md", "giong_<bai>"
+    bia, ket = True, True                   # chia hai video: phần 1 ket=False, phần 2 bia=False
+```
+
+- `đoạn`: thứ tự đoạn lời trong màn hình (từ 0). `cụm`: chữ có trong đoạn lời, phần tử hiện lúc đọc tới đó.
+- Cụm khớp lần xuất hiện **đầu tiên**, không phân biệt hoa thường: "Hệ b" khớp cả "hệ bất". Dùng cụm dài hơn
+  ("Hệ b:") hoặc `("cụm", vị_trí_bắt_đầu_tìm)`.
+- Phần tử thêm sau vẽ đè lên phần tử thêm trước.
+- Nhiều thẻ quá thì tách hai màn hình, giữ nguyên số trang.
+
+## Khối ghép sẵn
+
+| Hàm | Việc |
+|---|---|
+| `khung(so, nhan_hd, ten, mau)` | khung slide: nhãn hoạt động, tiêu đề, chân trang |
+| `the(o, ten, mau, [(đoạn, cụm, chữ)], co=22)` | thẻ; chữ tự nhỏ lại cho vừa |
+| `de_giai(d, o_de, ten, [(cụm, chữ)], o_giai, [(cụm, chữ)], mau, ten_giai, co)` | thẻ đề (đoạn d) + thẻ giải (đoạn d+1) |
+| `buoc(y, cao, [(cụm, chữ)]*3, d=0, co=19)` | ba thẻ BƯỚC có mũi tên |
+| `trac_nghiem([(đề, gợi ý, [4 p.án], đáp án 0-3, giải, cụm đề, cụm giải)]*2)` | trang 2 câu, đoạn 0-3 |
+| `trang_bia(chuong, so_bai, ten, nguon, [4 mục tiêu], anh_bia, cum_chuong, cum_bai)` | trang bìa, 1 đoạn |
+| `trang_ket([(cụm, chữ)])` | trang dặn dò + cảm ơn, 1 đoạn |
+| `hinh(tep, o)` | ảnh `hinh/<tep>.png` vào ô o |
+| `bang(x, y, cột, đầu, hàng, co=20, cao=None, mau)` | px; trả `(tiêu_đề, [[(nền, chữ)...]...])`, không tự co |
+| `khoi(chữ, co, rộng, mau, dam)` + `dat(khối, x, y)` | px; đoạn chữ tự xuống dòng |
+| `hop(x,y,w,h,vien,nen)`, `nhan(chữ,x,y,mau,co)`, `chu(chữ,x,y,co,mau,dam)`, `khung_hinh(o)` | hình nhỏ |
+| `tron`, `bau_duc`, `ven`, `truc` | hình tròn, elip, biểu đồ Ven, trục số |
+
+Màu: `XANH NGOC CAM TIM LUC DO MUC XAM VANG`. Tô chữ: `{r:..} {g:..} {b:..} {o:..} {n:..} {t:..}`.
+
+Đoạn lời ngay trước đoạn mở đầu bằng "Lời giải", "Đáp án", "Đáp số" được dừng 2 giây.
+
+## Lệnh
+
+```bash
+python3 <skill>/scripts/trich_pptx.py bai.pptx <tạm>/anh          # chữ và ô của từng slide
+python3 <skill>/scripts/cat_hinh.py bai.pptx bai_hoc/hinh_<bai>  # cắt mọi "Khung hình": h4.png, h10a.png
+python <skill>/scripts/xem_thu.py <bai>.py <Lop> loi_doc.md giong_<bai> <tạm>/thu 3,7   # chạy trong bai_hoc
+```
+
+`xem_thu.py` báo `TRÀN` (chữ quá ô) và `SAI THỨ TỰ` (dòng trong thẻ hiện trước dòng trên). Số sau cùng là
+thứ tự hàm trong `slide`, không phải số trang.
