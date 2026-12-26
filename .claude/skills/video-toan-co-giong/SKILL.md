@@ -34,6 +34,25 @@ Cách làm: viết "đề + gợi ý" và "lời giải" thành hai đoạn lờ
 
 Video có **nhạc nền nhẹ không vi phạm bản quyền**: thêm `"nhac": true` vào mục của bài trong `github/bai.json`; workflow trộn nhạc do `github/nhac_nen.py` tự tổng hợp. Dựng tại chỗ thì chạy `python github/nhac_nen.py video.mp4`.
 
+## Người dùng gửi PPTX bài giảng (tương tự bài Mệnh đề)
+
+PPTX cùng kiểu (slide bài giảng có thẻ màu, nhãn hoạt động, bảng, hình) thì **tự lấy mẫu dựng từ nhánh `claude/gracious-archimedes-jjupd5`**, không cần người dùng nhắc và không viết lại từ đầu. Bản `bai_hoc/menh_de.py` trên `main` là bản cũ, đừng dùng.
+
+```bash
+git fetch origin claude/gracious-archimedes-jjupd5
+```
+
+```bash
+git show origin/claude/gracious-archimedes-jjupd5:bai_hoc/menh_de.py > bai_hoc/<bai_moi>.py
+```
+
+- Giữ các hàm dựng (`khoi`, `the`, `bang`, `anh`, `tieu_de`, lớp cảnh); thay các hàm slide, `THU_MUC`, tệp lời đọc.
+- Mỗi phần tử gắn với một cụm từ trong lời đọc, đọc tới đâu hiện tới đó. `SLIDE=2,18` để dựng thử vài slide.
+- Giữ hình của slide: ảnh lấy từ `ppt/media`, hình vẽ (tam giác, đường tròn, sơ đồ) thì vẽ lại.
+- Mẫu đang để mỗi slide một đoạn lời. Với ví dụ, bài tập phải tách thêm đoạn để theo quy ước dừng 2 giây ở trên (sửa vòng lặp trong `construct`).
+- Chữ dùng `Text` đã bọc `_khong_ngat`; không dùng `MarkupText` (tự xuống dòng làm chữ đè).
+- Nếu nhánh đó không còn thì tìm `menh_de.py` trên `main` hoặc hỏi người dùng.
+
 ## 2. Giọng đọc
 
 Người dùng tự tạo (Vbee hoặc thu âm) rồi gửi mp3. Dặn họ nghỉ khoảng 2 giây giữa các đoạn và dưới 1 giây giữa các câu, để khỏi phải dò mốc bằng tay. Không tự gọi công cụ tạo giọng tốn credit khi chưa được đồng ý.
