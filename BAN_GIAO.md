@@ -44,7 +44,7 @@ Chi tiết ở skill `.claude/skills/video-toan-co-giong/`. Những điều skil
 - **Video tự động:** tải tệp vào `dau_vao/` trên `main` thì `video_tu_dong.yml` dựng và gửi Telegram, không tốn token. Cách viết: `dau_vao/HUONG_DAN.md`.
   - `.txt` (chữ, công thức), `.tex` (lời ở dòng `%doc:`), `.pdf` + `.txt` cùng tên, đề `ex_test`.
   - Mã: `github/video_tu_tep.py`, `canh_tu_dong.py`, `doc_tex.py`, `doc_pdf.py`, `doc_ex.py`, `doc_so.py` (đọc công thức thành lời).
-  - Luồng này **chưa** trộn nhạc nền và chưa theo quy ước dừng 2 giây.
+  - Luồng này có nhạc nền và dừng 2 giây trước lời giải (đoạn mở đầu "Lời giải", "Đáp án", "Đáp số"; `ex_test` dừng sẵn). Chưa tự thêm gợi ý cách giải.
 
 ## Nhánh
 - `main`: bản dùng cho phiên mới, đã có khung PPT và bài Tập hợp (commit `3dc4932`).

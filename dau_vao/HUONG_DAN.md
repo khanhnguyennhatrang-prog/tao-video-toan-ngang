@@ -16,6 +16,12 @@
 
 Đoạn không có dòng `>` hay `$` thì màn hình hiện chính lời đọc. Mỗi đoạn nên có tối đa 5–6 dòng hiện.
 
+## Nhạc nền và dừng 2 giây
+
+- Mọi video tự động đều có nhạc nền nhẹ (tự tổng hợp, không vướng bản quyền).
+- Video dừng 2 giây trước lời giải. Đề `ex_test` được dừng sẵn.
+- Với `.txt`, `.pdf`, `.tex` có `%doc:`: để đề và lời giải ở **hai đoạn riêng**, đoạn giải mở đầu bằng "Lời giải", "Đáp án" hoặc "Đáp số".
+
 ## Tệp `.pdf`
 
 Tải **hai tệp cùng tên** vào `dau_vao/` trong một lần: `bai1.pdf` và `bai1.txt` (lời đọc).

@@ -33,8 +33,9 @@ class TuDong(Scene):
         for so, (doan, tt) in enumerate(zip(bai["doan"], moc), 1):
             t0 = self.time
             self.add_sound(str(THU_MUC / "giong" / f"{so:02d}.wav"))
+            nghi = doan.get("nghi", 0.5)  # giây im lặng sau đoạn
             if doan["hien"][0][0] == "anh":
-                self.hien_anh([s for _, s in doan["hien"]], tt["dai"], t0, bool(bai["tieu_de"]))
+                self.hien_anh([s for _, s in doan["hien"]], tt["dai"], t0, bool(bai["tieu_de"]), nghi)
                 continue
             dong = [vua(MathTex(s, font_size=44) if loai == "ct" else chu(s)) for loai, s in doan["hien"]]
             nhom = VGroup(*dong).arrange(DOWN, buff=0.45)
@@ -45,12 +46,12 @@ class TuDong(Scene):
                 if cho > 1 / config.frame_rate:
                     self.wait(cho)
                 self.play(FadeIn(m, shift=UP * 0.2), run_time=0.6)
-            con = t0 + tt["dai"] + 0.5 - self.time
+            con = t0 + tt["dai"] + nghi - self.time
             if con > 1 / config.frame_rate:
                 self.wait(con)
             self.play(FadeOut(nhom), run_time=0.4)
 
-    def hien_anh(self, tep, dai, t0, co_dau):
+    def hien_anh(self, tep, dai, t0, co_dau, nghi):
         """Hiện lần lượt các trang ảnh, chia đều thời gian đoạn đọc."""
         for i, t in enumerate(tep):
             anh = ImageMobject(t)
@@ -59,6 +60,8 @@ class TuDong(Scene):
             if co_dau:
                 anh.move_to(DOWN * 0.4)
             het = t0 + (dai + 0.5) * (i + 1) / len(tep)
+            if i == len(tep) - 1:  # phần nghỉ thêm dồn vào trang cuối
+                het += nghi - 0.5
             # trang dọc dài: phóng theo bề ngang rồi cuộn từ trên xuống
             cuon = not co_dau and anh.height > anh.width * 0.8
             if cuon:

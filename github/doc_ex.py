@@ -12,6 +12,7 @@ from doc_tex import dich
 KHAI = r"""\documentclass[12pt]{article}
 \usepackage[utf8]{vietnam}
 \usepackage{amsmath,amssymb,xcolor,tikz}
+\usetikzlibrary{calc,angles,quotes,intersections,patterns,arrows.meta}
 \usepackage[paperwidth=15cm,paperheight=80cm,margin=1cm]{geometry}
 \definecolor{dung}{RGB}{0,128,55}
 \setlength{\parindent}{0pt}
@@ -125,11 +126,14 @@ def doc_ex(van, thu_muc, noi_tim):
     doan = []
     for i, c in enumerate(tach_cau(van), 1):
         dau = f"{{\\color{{blue!70!black}}\\bfseries {c['phan'] + ' -- ' if c['phan'] else ''}Câu {c['so']}}}"
-        for j, (ma, loi) in enumerate((trang_de(c, dau), trang_giai(c, dau))):
+        de, giai = trang_de(c, dau), trang_giai(c, dau)
+        for j, (ma, loi) in enumerate((de, giai)):
             if not loi:
                 continue
             anh = dich(KHAI, ma, thu_muc, f"cau{i:03d}_{j}", noi_tim)
             doan.append({"loi": loi, "hien": [("anh", a) for a in anh]})
+            if j == 0 and giai[1]:  # đề bài: nghỉ 2 giây rồi mới sang lời giải
+                doan[-1]["nghi"] = 2
     if not doan:
         sys.exit("Không đọc được câu hỏi nào trong các môi trường ex.")
     return "", doan

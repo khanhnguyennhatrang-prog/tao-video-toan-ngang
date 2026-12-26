@@ -44,6 +44,13 @@ def doc_tep(tep):
     return tieu_de, doan
 
 
+def dung_truoc_loi_giai(doan):
+    """Đoạn đứng ngay trước lời giải (đề bài) được nghỉ 2 giây."""
+    for truoc, sau in zip(doan, doan[1:]):
+        if re.match(r"(Lời giải|Đáp án|Đáp số)\b", sau["loi"], re.I):
+            truoc["nghi"] = 2
+
+
 def main():
     tep, ra = sys.argv[1], Path(sys.argv[2]).resolve()
     giong = sys.argv[3] if len(sys.argv) > 3 else "vi-VN-HoaiMyNeural"
@@ -57,6 +64,7 @@ def main():
         tieu_de, doan = doc_pdf(tep, dung)
     else:
         tieu_de, doan = doc_tep(tep)
+    dung_truoc_loi_giai(doan)
     (dung / "bai.json").write_text(json.dumps({"tieu_de": tieu_de, "doan": doan}), encoding="utf-8")
     (dung / "loi.md").write_text("\n\n".join(d["loi"] for d in doan), encoding="utf-8")
     subprocess.run([sys.executable, GOC / "tao_giong_ai.py", dung / "loi.md", dung / "giong", giong], check=True)
@@ -64,6 +72,7 @@ def main():
                     GOC / "canh_tu_dong.py", "TuDong"],
                    check=True, env={**os.environ, "THU_MUC_DUNG": str(dung)})
     shutil.copy(next((dung / "manim" / "videos").rglob("ket_qua.mp4")), ra)
+    subprocess.run([sys.executable, GOC / "nhac_nen.py", ra], check=True)
 
 
 if __name__ == "__main__":
