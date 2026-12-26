@@ -5,6 +5,8 @@ VIDEO TỪ SLIDE POWERPOINT (tự động, không cần Claude)
      bai1.md     lời đọc, mỗi lần bấm một dòng:
                    - **01_00:** lời khi mở trang 1
                    - **01_01:** lời khi bấm lần 1
+   Dừng 2 giây trước lời giải: tự làm với ý mở đầu bằng Lời giải, Giải, Trả lời, Đáp án.
+   Chỗ khác thì ghi [dừng] ở đầu lời:  - **06_02:** [dừng] Góc M O N bằng...
 2. GitHub tự dựng video (giọng AI nam) và gửi vào Telegram.
 
 Chưa có lời đọc? Chỉ tải bai1.pptx: bot gửi lại tệp bai1.md mẫu (chữ lấy từ slide).

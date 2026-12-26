@@ -39,6 +39,9 @@ if not md.is_file():
 
 loi = dict(re.findall(r"^- \*\*(\d\d_\d\d):\*\*[ \t]*(\S.*?)\s*$", md.read_text(encoding="utf-8-sig"), re.M))
 ids = [d["id"] for d in kich_ban]
+# [dừng] ở đầu lời: dừng 2 giây trước khi ý đó hiện
+dung = [i for i, van in loi.items() if van.startswith("[dừng]")]
+loi = {i: van.removeprefix("[dừng]").strip() for i, van in loi.items()}
 thieu, thua = [i for i in ids if i not in loi], [i for i in loi if i not in ids]
 if thieu or thua:
     sys.exit(f"{md.name} không khớp slide. Thiếu {len(thieu)}: {' '.join(thieu[:15])}. Thừa {len(thua)}: {' '.join(thua[:15])}")
@@ -73,7 +76,7 @@ async def doc_het():
 
 asyncio.run(doc_het())
 sua = pptx.with_suffix(".json")
-chay("--audio", "tts", "--out", str(ra), *(["--am-thanh-rieng", str(sua)] if sua.is_file() else []))
+chay("--audio", "tts", "--out", str(ra), "--dung", ",".join(dung), *(["--am-thanh-rieng", str(sua)] if sua.is_file() else []))
 
 # Bot Telegram gửi tối đa 50 MB
 if ra.stat().st_size > 49_000_000:

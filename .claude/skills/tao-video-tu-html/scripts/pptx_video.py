@@ -3,6 +3,7 @@
   python3 pptx_video.py bai.pptx --kich-ban                      -> kich-ban.json
   python3 pptx_video.py bai.pptx --audio tts --out video.mp4     [--khong-tieng-dong] [--trang 1,4] [--am-thanh-rieng sua.json]
   --audio khong : video không lời, thời gian tính theo độ dài chữ
+Tự dừng 2 giây trước ý mở đầu bằng Lời giải/Giải/Trả lời/Đáp án; thêm chỗ khác bằng --dung.
 Giọng: tts/SS_YY.(mp3|wav|m4a). sua.json: {"05_02":"dung","05_03":"sai"} (dung, sai, khong, dapso, y)
 Cần python-pptx, LibreOffice (soffice), pdftoppm, FFmpeg."""
 import argparse, json, os, re, subprocess
@@ -147,6 +148,18 @@ def kind(text):
         return 'y'
     return 'dung' if d else 'sai'
 
+def pauses(info, extra):
+    """Các ý cần dừng trước khi hiện: chữ mở đầu là lời giải (chỉ ý đầu của cụm) và các mã ghi thêm."""
+    res = set(extra)
+    for i, x in enumerate(info, 1):
+        before = False
+        for k, t in enumerate(x['steps'], 1):
+            now = bool(re.match(r'(lời giải|giải\b|trả lời|đáp án|đáp số|✓)', t.strip().lower()))
+            if now and not before:
+                res.add(f'{i:02d}_{k:02d}')
+            before = now
+    return res
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('pptx')
@@ -157,6 +170,8 @@ def main():
     ap.add_argument('--trang')
     ap.add_argument('--khong-tieng-dong', action='store_true')
     ap.add_argument('--am-thanh-rieng')
+    ap.add_argument('--dung', default='', help='mã cần dừng thêm, ví dụ 06_02,06_07')
+    ap.add_argument('--giay-dung', type=float, default=2.0, help='0 = không dừng')
     a = ap.parse_args()
     info = step_texts(a.pptx)
     pages = [int(x) for x in a.trang.split(',')] if a.trang else list(range(1, len(info) + 1))
@@ -183,6 +198,8 @@ def main():
             if os.path.exists(f):
                 return f
         return None
+
+    stop = pauses(info, [x for x in a.dung.split(',') if x]) if a.giay_dung > 0 else set()
 
     keys = [(i, k) for i in pages for k in range(len(info[i - 1]['steps']) + 1)]
     if not silent:
@@ -222,21 +239,22 @@ def main():
         c = clip(i, k)
         lead = .55 if sfx else .4
         want = lead + duration(c) + (1.1 if last else .5) if c else min(7, max(2, 1.2 + len(text) / 18)) + (2 if last else 0)
-        sec = round(max(2.5, want) * FPS) / FPS
+        wait = a.giay_dung if key in stop else 0  # giữ hình cũ, im lặng, rồi mới hiện
+        sec = round((max(2.5, want) + wait) * FPS) / FPS
         f = f'scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:white,setsar=1,format=yuv420p,fps={FPS}'
         ff(['-loop', '1', '-framerate', str(FPS), '-t', str(sec), '-i', before,
             '-loop', '1', '-framerate', str(FPS), '-t', str(sec), '-i', after,
-            '-filter_complex', f'[0:v]{f}[a];[1:v]{f}[b];[a][b]xfade=transition=fade:duration={0.5 if k == 0 else 0.3}:offset=0[v]',
+            '-filter_complex', f'[0:v]{f}[a];[1:v]{f}[b];[a][b]xfade=transition=fade:duration={0.5 if k == 0 else 0.3}:offset={wait}[v]',
             '-map', '[v]', '-t', str(sec), '-c:v', 'libx264', '-preset', 'veryfast', '-tune', 'stillimage', '-crf', '20', f'{seg}/{key}.mp4'])
         inp, flt, mix, n = ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo'], [], ['[0:a]'], 1
         if sfx:
             inp += ['-i', f"{a.work}/sfx_{fix.get(key) or (kind(text) if k else 'trang')}.wav"]
-            flt.append(f'[{n}:a]volume=0.55[s]')
+            flt.append(f'[{n}:a]volume=0.55,adelay={int(wait * 1000)}:all=1[s]')
             mix.append('[s]')
             n += 1
         if c:
             inp += ['-i', c]
-            flt.append(f'[{n}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={int(lead * 1000)}:all=1[v]')
+            flt.append(f'[{n}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={int((wait + lead) * 1000)}:all=1[v]')
             mix.append('[v]')
         flt.append(f"{''.join(mix)}amix=inputs={len(mix)}:duration=longest:normalize=0[o]")
         ff(inp + ['-filter_complex', ';'.join(flt), '-map', '[o]', '-t', str(sec), f'{seg}/{key}.wav'])

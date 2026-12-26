@@ -18,6 +18,8 @@ Làm đúng bốn bước dưới, chỉ thay hai lệnh bằng `scripts/pptx_vi
 - `kich-ban.json` có ghi chú người nói (`notes`), dùng làm gợi ý khi soạn lời.
 - Trước khi soạn lời, xem hình vài trang (`--audio khong --trang 3,16`, ảnh ở `_lam-viec/st`): kiểm tra font, công thức,
   và không ý nào bị lộ trước khi đến lượt.
+- Ví dụ, bài tập: tự dừng 2 giây trước ý mở đầu bằng Lời giải, Giải, Trả lời, Đáp án. Lời giải không có chữ đó
+  thì thêm `--dung 06_02,06_07`. Đoạn đề nên kết bằng gợi ý hoặc "các em hãy suy nghĩ".
 - Tiếng động đoán theo chữ. Ô chỉ có ký hiệu (ví dụ ✕ trong bảng) thì ghi loại đúng vào `sua.json` rồi thêm
   `--am-thanh-rieng sua.json`, ví dụ `{"05_02": "dung", "05_03": "sai", "05_04": "khong"}`.
 - File có hiệu ứng tự chạy (không bấm chuột) hoặc nhúng video, âm thanh: chưa hỗ trợ, báo cho người dùng.
