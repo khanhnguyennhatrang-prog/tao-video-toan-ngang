@@ -7,7 +7,7 @@ on:
         # Them bai moi: them vao github/bai.json va vao options duoi day
         description: "Video: gioi_han (lop 11), goc (goc AB va CD, chon giong ai hoac thu_am), cau3 (gioi han tong khu lien tiep, lop 11), khao_sat (lop 12, giong ai hoac thu_am), dai (dao ham 6 phut), ngan (dao ham co giong), khong_loi"
         type: choice
-        options: [khao_sat, gioi_han, goc, cau3, cau3_hk1, menh_de, tap_hop, cau20, dai, ngan, khong_loi]
+        options: [khao_sat, gioi_han, goc, cau3, cau3_hk1, menh_de, tap_hop, cau20, he_bpt_p1, he_bpt_p2, dai, ngan, khong_loi]
         default: gioi_han
       chat_luong:
         description: "Do net"

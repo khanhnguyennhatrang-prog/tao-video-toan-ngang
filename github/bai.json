@@ -88,5 +88,25 @@
     "giong": "giong_cau20",
     "tin": "Ban doc cau 20 (hop luc ba luc). Giong ai_nam.",
     "tags": "#toanhoc #vecto #toan10 #toan12 #thaykhanhnguyen"
+  },
+  "he_bpt_p1": {
+    "tep": "he_bpt.py",
+    "canh": "HeBPT1",
+    "latex": false,
+    "nhac": true,
+    "loi": "loi_doc_he_bpt_toan10_p1.md",
+    "giong": "giong_he_bpt_p1",
+    "tin": "Ban doc Bai 4 He bat phuong trinh, phan 1, Toan 10 KNTT. Giong ai_nam.",
+    "tags": "#toan10 #batphuongtrinh #ketnoitrithuc #thaykhanhnguyen"
+  },
+  "he_bpt_p2": {
+    "tep": "he_bpt.py",
+    "canh": "HeBPT2",
+    "latex": false,
+    "nhac": true,
+    "loi": "loi_doc_he_bpt_toan10_p2.md",
+    "giong": "giong_he_bpt_p2",
+    "tin": "Ban doc Bai 4 He bat phuong trinh, phan 2, Toan 10 KNTT. Giong ai_nam.",
+    "tags": "#toan10 #batphuongtrinh #ketnoitrithuc #thaykhanhnguyen"
   }
 }

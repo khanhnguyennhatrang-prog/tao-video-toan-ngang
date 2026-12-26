@@ -1,0 +1,31 @@
+Chào các em. Chúng ta tiếp tục bài bốn, phần hai. Ví dụ ba, giải bài toán mở đầu. Một cửa hàng điện lạnh kinh doanh hai loại máy điều hoà với số vốn ban đầu không vượt quá một phẩy hai tỉ đồng. Tổng nhu cầu của thị trường không vượt quá một trăm máy cả hai loại. Máy hai chiều giá mua vào hai mươi triệu đồng, lãi dự kiến ba phẩy năm triệu đồng. Máy một chiều giá mua vào mười triệu đồng, lãi dự kiến hai triệu đồng. Cần nhập mỗi loại bao nhiêu máy để lợi nhuận lớn nhất? Gợi ý: lập hệ bất phương trình theo x và y, tìm các đỉnh của miền nghiệm, rồi tính lợi nhuận tại từng đỉnh.
+
+Lời giải. Ta có hệ: x, y không âm, x cộng y không quá một trăm, và hai x cộng y không quá một trăm hai mươi. Lợi nhuận là F bằng ba phẩy năm x cộng hai y, triệu đồng. Miền nghiệm là tứ giác O A B C. Tại O, F bằng không. Tại A, có toạ độ không và một trăm, F bằng hai trăm. Tại B, có toạ độ hai mươi và tám mươi, F bằng hai trăm ba mươi. Tại C, có toạ độ sáu mươi và không, F bằng hai trăm mười. Vậy cửa hàng cần nhập hai mươi máy hai chiều và tám mươi máy một chiều, để lợi nhuận lớn nhất là hai trăm ba mươi triệu đồng.
+
+Hoạt động vận dụng, kế hoạch nhập máy tính. Một cửa hàng nhập hai loại máy tính. Máy loại A giá mười triệu đồng một máy, lãi hai phẩy năm triệu đồng một máy. Máy loại B giá hai mươi triệu đồng một máy, lãi bốn triệu đồng một máy. Số vốn không quá bốn tỉ đồng, nhu cầu không quá hai trăm năm mươi máy. Cần nhập bao nhiêu máy mỗi loại để tiền lãi lớn nhất? Gợi ý: gọi x, y là số máy A và máy B, đổi bốn tỉ thành bốn nghìn triệu đồng, lập hệ, rồi xét các đỉnh.
+
+Lời giải. Câu a: ta có hệ: x, y không âm, x cộng y không quá hai trăm năm mươi, và x cộng hai y không quá bốn trăm. Câu b: tiền lãi là F bằng hai phẩy năm x cộng bốn y, triệu đồng. Câu c: tại gốc O, F bằng không. Với x bằng hai trăm năm mươi, y bằng không, F bằng sáu trăm hai mươi lăm. Với x bằng một trăm, y bằng một trăm năm mươi, F bằng tám trăm năm mươi. Với x bằng không, y bằng hai trăm, F bằng tám trăm. Vậy cần nhập một trăm máy A và một trăm năm mươi máy B, lãi tám trăm năm mươi triệu đồng.
+
+Hoạt động luyện tập. Bài hai chấm bốn. Trong các hệ sau, hệ nào là hệ bất phương trình bậc nhất hai ẩn? Hệ a: x nhỏ hơn không, và y lớn hơn hoặc bằng không. Hệ b: x cộng y bình phương nhỏ hơn không, và y trừ x lớn hơn một. Hệ c: x cộng y cộng z nhỏ hơn không, và y nhỏ hơn không. Hệ d: trừ hai x cộng y nhỏ hơn ba bình phương, và bốn bình phương x cộng ba y nhỏ hơn một. Gợi ý: xem số ẩn và bậc của các ẩn trong từng bất phương trình.
+
+Đáp án. Hệ a và hệ d là hệ bất phương trình bậc nhất hai ẩn. Hệ b chứa y bình phương, hệ c có ba ẩn, nên không phải.
+
+Bài hai chấm năm. Biểu diễn miền nghiệm của ba hệ sau. Câu a: y trừ x nhỏ hơn trừ một, x lớn hơn không, và y nhỏ hơn không. Câu b: x lớn hơn hoặc bằng không, y lớn hơn hoặc bằng không, và hai x cộng y nhỏ hơn hoặc bằng bốn. Câu c: x lớn hơn hoặc bằng không, x cộng y lớn hơn năm, và x trừ y nhỏ hơn không. Gợi ý: vẽ các đường thẳng bờ, dấu không có bằng thì bỏ bờ, rồi lấy phần chung.
+
+Đáp án. Miền nghiệm của mỗi hệ là phần tô màu xanh trên hình. Câu a: miền nằm dưới trục O x, bên phải trục O y và bên dưới đường thẳng y bằng x trừ một, không kể bờ. Câu b: miền tam giác kể cả cạnh, với ba đỉnh là gốc O, điểm có toạ độ hai và không, điểm có toạ độ không và bốn. Câu c: miền nằm bên phải trục O y, phía trên cả hai đường thẳng x cộng y bằng năm và y bằng x, không kể hai đường thẳng này.
+
+Bài hai chấm sáu, khẩu phần ăn tiết kiệm. Mỗi ngày, một gia đình cần ít nhất chín trăm đơn vị protein và bốn trăm đơn vị lipit. Một ki lô gam thịt bò chứa tám trăm đơn vị protein và hai trăm đơn vị lipit, giá hai trăm năm mươi nghìn đồng. Một ki lô gam thịt lợn chứa sáu trăm đơn vị protein và bốn trăm đơn vị lipit, giá một trăm sáu mươi nghìn đồng. Gia đình chỉ mua tối đa một phẩy sáu ki lô gam thịt bò và một phẩy một ki lô gam thịt lợn. Cần mua mỗi loại bao nhiêu để chi phí ít nhất? Gợi ý: gọi x, y là số ki lô gam thịt bò và thịt lợn, lập hệ, tìm bốn đỉnh của miền nghiệm, rồi so sánh chi phí.
+
+Lời giải. Câu a: ta có hệ: x từ không đến một phẩy sáu, y từ không đến một phẩy một, tám x cộng sáu y lớn hơn hoặc bằng chín, và x cộng hai y lớn hơn hoặc bằng hai. Câu b: chi phí là F bằng hai trăm năm mươi x cộng một trăm sáu mươi y, nghìn đồng. Câu c: tại A, x bằng không phẩy ba, y bằng một phẩy một, F bằng hai trăm năm mươi mốt. Tại B, x bằng không phẩy sáu, y bằng không phẩy bảy, F bằng hai trăm sáu mươi hai. Tại C, x bằng một phẩy sáu, y bằng không phẩy hai, F bằng bốn trăm ba mươi hai. Tại D, x bằng một phẩy sáu, y bằng một phẩy một, F bằng năm trăm bảy mươi sáu. Vậy mua không phẩy ba ki lô gam thịt bò và một phẩy một ki lô gam thịt lợn thì chi phí ít nhất, là hai trăm năm mươi mốt nghìn đồng.
+
+Trắc nghiệm nhanh. Câu một. Điểm nào thuộc miền nghiệm của hệ gồm x cộng y lớn hơn một, và hai x trừ y nhỏ hơn hoặc bằng ba? A, điểm không, không. B, điểm một, một. C, điểm ba, một. D, điểm không, một. Gợi ý: thay toạ độ từng điểm vào cả hai bất phương trình.
+
+Đáp án. Chọn B. Vì một cộng một bằng hai, lớn hơn một, và hai nhân một trừ một bằng một, không quá ba.
+
+Câu hai. Giá trị lớn nhất của F bằng x cộng hai y, trên miền tam giác có các đỉnh có toạ độ không và không, bốn và không, không và ba, là bao nhiêu? A, bốn. B, năm. C, sáu. D, tám. Gợi ý: giá trị lớn nhất đạt tại một trong các đỉnh.
+
+Đáp án. Chọn C. Giá trị của F tại ba đỉnh lần lượt là không, bốn và sáu. Vậy giá trị lớn nhất bằng sáu.
+
+Tổng kết bài học. Về khái niệm: hệ bất phương trình bậc nhất hai ẩn gồm hai hay nhiều bất phương trình bậc nhất hai ẩn, nghiệm của hệ phải thoả mãn tất cả các bất phương trình. Về miền nghiệm: đó là giao các miền nghiệm, ta gạch bỏ phần không thoả mãn, phần còn lại là miền nghiệm. Về giá trị lớn nhất, nhỏ nhất: biểu thức F bằng a x cộng b y trên miền đa giác đạt giá trị lớn nhất, nhỏ nhất tại đỉnh. Về bài toán thực tế: đặt ẩn, lập hệ, vẽ miền, tìm đỉnh, tính F, rồi kết luận.
+
+Dặn dò về nhà. Một, nắm vững cách xác định miền nghiệm của hệ và ba bước tìm giá trị lớn nhất, nhỏ nhất. Hai, hoàn thành các bài tập từ hai chấm bốn đến hai chấm sáu. Ba, đọc trước các bài từ hai chấm bảy đến hai chấm mười sáu. Chuẩn bị bài sau: ôn tập chương hai. Cảm ơn các em đã chú ý lắng nghe. Chúc các em học tốt môn Toán mười.

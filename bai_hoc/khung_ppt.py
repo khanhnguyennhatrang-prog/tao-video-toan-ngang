@@ -314,6 +314,7 @@ class BaiGiang(Scene):
     Mỗi hàm slide trả về [(đoạn trong slide, cụm từ trong lời đọc, phần tử)].
     """
     slide, so_doan, loi_doc, giong = [], [], "", ""
+    bia, ket = True, True  # video có trang bìa / trang cảm ơn (chia hai video thì tắt bớt)
 
     def cho_toi(self, giay):
         con = giay - self.time
@@ -335,9 +336,10 @@ class BaiGiang(Scene):
             if chon and so not in chon:
                 continue
             # logo góc trên phải, dưới tên bài chạy; trang bìa để giữa
-            x, y = (690, 62) if so == 1 else (1195, 62) if so == len(self.slide) else (1195, 72)
+            dau_bai, cuoi_bai = so == 1 and self.bia, so == len(self.slide) and self.ket
+            x, y = (725, 62) if dau_bai else (1195, 45) if cuoi_bai else (1195, 72)
             logo.move_to(P(x, y))
-            ten.move_to(P(x - (8 if so > 1 else 0), y + 37))
+            ten.move_to(P(x - (0 if dau_bai else 8), y + 37))
             self.add(logo_nhom)
             su_kien = tao()
             for k, i in enumerate(doan):
