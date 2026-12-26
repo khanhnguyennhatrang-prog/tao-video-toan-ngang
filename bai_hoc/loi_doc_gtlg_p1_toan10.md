@@ -1,0 +1,31 @@
+Chào các em. Chương ba, hệ thức lượng trong tam giác. Bài năm, giá trị lượng giác của một góc từ không độ đến một trăm tám mươi độ, môn Toán mười, bộ sách Kết nối tri thức. Mục tiêu một: nhận biết giá trị lượng giác của góc từ không độ đến một trăm tám mươi độ. Mục tiêu hai: liên hệ giữa hai góc phụ nhau, bù nhau. Mục tiêu ba: dùng máy tính cầm tay tính giá trị lượng giác. Mục tiêu bốn: vận dụng vào bài toán thực tiễn.
+
+Hoạt động một, mở đầu. Từ góc nhọn đến góc tù. Nhắc lại lớp chín: cho tam giác A B C vuông tại A, góc B bằng anpha là góc nhọn. Sin anpha bằng b trên a. Côsin anpha bằng c trên a. Tang anpha bằng b trên c. Côtang anpha bằng c trên b. Các em đã biết tỉ số lượng giác của góc nhọn. Vậy đối với góc tù thì sao? Góc tù không nằm trong tam giác vuông, nên ta cần một cách định nghĩa mới.
+
+Phần một, nửa đường tròn đơn vị. Trong mặt phẳng toạ độ O x y, nửa đường tròn tâm O, bán kính bằng một, nằm phía trên trục hoành, gọi là nửa đường tròn đơn vị. Với mỗi góc anpha từ không độ đến một trăm tám mươi độ, có duy nhất một điểm M, toạ độ x không, y không, trên nửa đường tròn đơn vị sao cho góc x O M bằng anpha. Hoạt động một. Khi anpha bằng chín mươi độ, M trùng với điểm C có toạ độ không, một. Khi anpha nhỏ hơn chín mươi độ, M thuộc cung bên phải trục tung. Khi anpha lớn hơn chín mươi độ, M thuộc cung bên trái trục tung. Với góc nhọn, côsin anpha chính là x không, còn sin anpha chính là y không.
+
+Định nghĩa. Với anpha từ không độ đến một trăm tám mươi độ, lấy điểm M trên nửa đường tròn đơn vị sao cho góc x O M bằng anpha. Sin của góc anpha là tung độ y không. Côsin của góc anpha là hoành độ x không. Tang anpha bằng y không chia x không, khi anpha khác chín mươi độ. Côtang anpha bằng x không chia y không, khi anpha khác không độ và khác một trăm tám mươi độ. Hệ quả: tang anpha bằng sin chia côsin. Côtang anpha bằng côsin chia sin. Và tang anpha bằng một chia côtang anpha, khi anpha khác không độ, chín mươi độ và một trăm tám mươi độ.
+
+Bảng giá trị lượng giác của các góc đặc biệt: không độ, ba mươi, bốn mươi lăm, sáu mươi, chín mươi và một trăm tám mươi độ. Các em hãy tự điền trước khi xem từng hàng. Hàng sin: không; một phần hai; căn hai phần hai; căn ba phần hai; một; không. Hàng côsin: một; căn ba phần hai; căn hai phần hai; một phần hai; không; âm một. Hàng tang: không; căn ba phần ba; một; căn ba; không xác định; không. Hàng côtang: không xác định; căn ba; một; căn ba phần ba; không; không xác định.
+
+Ví dụ một. Tìm các giá trị lượng giác của góc một trăm ba mươi lăm độ. Gợi ý: lấy điểm M trên nửa đường tròn đơn vị, rồi hạ vuông góc xuống hai trục, gọi hình chiếu trên trục hoành là N, trên trục tung là P. Chú ý M nằm bên trái trục tung.
+
+Lời giải. Góc M O N và góc M O P đều bằng bốn mươi lăm độ, O M bằng một, nên O N bằng O P bằng căn hai phần hai. Vì M nằm bên trái trục tung nên M có toạ độ âm căn hai phần hai, căn hai phần hai. Vậy sin một trăm ba mươi lăm độ bằng căn hai phần hai. Côsin bằng âm căn hai phần hai. Tang và côtang đều bằng âm một.
+
+Luyện tập một. Tìm các giá trị lượng giác của góc một trăm hai mươi độ. Gợi ý: làm tương tự ví dụ một, chú ý góc M O N bây giờ bằng sáu mươi độ.
+
+Lời giải. Góc M O N bằng sáu mươi độ, nên O N bằng một phần hai, M N bằng căn ba phần hai. Điểm M có toạ độ âm một phần hai, căn ba phần hai. Vậy sin một trăm hai mươi độ bằng căn ba phần hai. Côsin bằng âm một phần hai. Tang bằng âm căn ba. Côtang bằng âm căn ba phần ba.
+
+Sử dụng máy tính cầm tay. Chuẩn bị: mở máy, bấm SHIFT, MODE, rồi bấm phím ba để chọn đơn vị đo góc là độ. Ví dụ: hãy tính sin của bốn mươi tám độ năm mươi phút bốn mươi giây; côsin của một trăm mười hai độ mười hai phút bốn mươi lăm giây; tang mười lăm độ; và tìm x biết sin x bằng không phẩy ba bốn năm sáu. Gợi ý: nhập độ, phút, giây bằng phím độ phút giây; muốn tìm góc thì bấm SHIFT trước phím sin.
+
+Đáp án. Sin bốn mươi tám độ năm mươi phút bốn mươi giây xấp xỉ không phẩy bảy năm hai chín. Côsin một trăm mười hai độ mười hai phút bốn mươi lăm giây xấp xỉ âm không phẩy ba bảy tám. Tang mười lăm độ bằng hai trừ căn ba. Còn x xấp xỉ hai mươi độ mười ba phút sáu giây. Chú ý: khi tìm x biết sin x, máy chỉ đưa ra góc không quá chín mươi độ. Muốn tìm x khi biết côsin x hay tang x, ta thay phím sin bằng phím cos hoặc tan.
+
+Phần hai, Quan hệ giữa các giá trị lượng giác của hai góc bù nhau. Hoạt động hai: hai điểm M và M phẩy ứng với hai góc bù nhau, anpha và một trăm tám mươi độ trừ anpha. M và M phẩy đối xứng nhau qua trục O y. Chúng có tung độ bằng nhau, nên sin của một trăm tám mươi độ trừ anpha bằng sin anpha. Chúng có hoành độ đối nhau, nên côsin của một trăm tám mươi độ trừ anpha bằng trừ côsin anpha. Tang của góc bù bằng trừ tang anpha, khi anpha khác chín mươi độ. Côtang của góc bù bằng trừ côtang anpha, khi anpha lớn hơn không độ và nhỏ hơn một trăm tám mươi độ. Ghi nhớ: hai góc bù nhau có sin bằng nhau; còn côsin, tang, côtang đối nhau.
+
+Ví dụ hai. Tìm các giá trị lượng giác của các góc một trăm hai mươi độ, một trăm ba mươi lăm độ và một trăm năm mươi độ. Gợi ý: ba góc này lần lượt bù với các góc sáu mươi, bốn mươi lăm và ba mươi độ.
+
+Lời giải. Góc một trăm hai mươi độ: sin bằng căn ba phần hai, côsin bằng âm một phần hai, tang bằng âm căn ba, côtang bằng âm căn ba phần ba. Góc một trăm ba mươi lăm độ: sin bằng căn hai phần hai, côsin bằng âm căn hai phần hai, tang và côtang bằng âm một. Góc một trăm năm mươi độ: sin bằng một phần hai, côsin bằng âm căn ba phần hai, tang bằng âm căn ba phần ba, côtang bằng âm căn ba.
+
+Luyện tập hai, hai góc phụ nhau. M và N ứng với hai góc phụ nhau: góc x O M bằng anpha, góc x O N bằng chín mươi độ trừ anpha. Gọi P là hình chiếu của M trên trục O x, Q là hình chiếu của N trên trục O y. Chứng minh tam giác M O P bằng tam giác N O Q. Từ đó nêu quan hệ giữa côsin anpha và sin của chín mươi độ trừ anpha. Gợi ý: so sánh cạnh huyền và góc nhọn của hai tam giác vuông.
+
+Lời giải. O M bằng O N bằng một. Góc N O Q bằng chín mươi độ trừ đi góc x O N, tức là bằng anpha, bằng góc M O P. Hai tam giác vuông M O P và N O Q bằng nhau theo trường hợp cạnh huyền, góc nhọn. Suy ra O P bằng O Q, tức là côsin anpha bằng sin của chín mươi độ trừ anpha. Ghi nhớ: hai góc phụ nhau có sin góc này bằng côsin góc kia, tang góc này bằng côtang góc kia.
