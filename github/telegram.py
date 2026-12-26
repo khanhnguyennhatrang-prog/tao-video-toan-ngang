@@ -19,10 +19,19 @@ if not TOKEN or not CHAT:
 
 def goi(cach, **kw):
     # Không in lỗi của requests: trong đó có địa chỉ chứa token.
-    try:
-        r = requests.post(f"https://api.telegram.org/bot{TOKEN}/{cach}", timeout=300, **kw).json()
-    except Exception as e:
-        sys.exit(f"::error::Telegram {cach} loi: {type(e).__name__}")
+    for lan in range(1, 5):
+        try:
+            for f in kw.get("files", {}).values():
+                f.seek(0)  # gui lai tu dau tep
+            r = requests.post(f"https://api.telegram.org/bot{TOKEN}/{cach}", timeout=600, **kw).json()
+            break
+        except requests.ConnectionError as e:  # mat ket noi giua chung: thu lai
+            if lan == 4:
+                sys.exit(f"::error::Telegram {cach} loi: {type(e).__name__}")
+            print(f"Telegram {cach}: mat ket noi, thu lai lan {lan + 1}", flush=True)
+            time.sleep(20 * lan)
+        except Exception as e:
+            sys.exit(f"::error::Telegram {cach} loi: {type(e).__name__}")
     if not r.get("ok"):
         sys.exit(f"::error::Telegram {cach} tu choi: {r.get('description')}")
     return r["result"]

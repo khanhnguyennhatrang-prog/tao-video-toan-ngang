@@ -23,12 +23,49 @@ on:
         type: choice
         options: [co_san, thu_am, ai_nu, ai_nam]
         default: co_san
+      gui_lai:
+        description: "Chi gui lai video da dung: dien so run cu (de trong thi dung video moi)"
+        type: string
+        default: ""
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
+  gui-lai:
+    if: inputs.gui_lai != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: bai_hoc
+    env:
+      VIDEO: ${{ inputs.video }}
+      TIEU_DE: ${{ inputs.tieu_de }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 ../github/cau_hinh.py "$VIDEO" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v5
+        with:
+          name: video
+          path: bai_hoc
+          run-id: ${{ inputs.gui_lai }}
+          github-token: ${{ github.token }}
+      - run: pip install requests
+      - name: Gui video va ban doc qua Telegram
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+        run: |
+          CAP=$(printf '%s\n\n%s' "${TIEU_DE:-Video $VIDEO}" "$TAG")
+          python3 ../github/telegram.py gui "video_${VIDEO}.mp4" "$CAP"
+          if [ -n "$LOI" ]; then
+            python3 ../github/telegram.py gui "$LOI" "$TIN"
+          fi
+
   dung-video:
+    if: inputs.gui_lai == ''
     runs-on: ubuntu-latest
     timeout-minutes: 120
     defaults:
