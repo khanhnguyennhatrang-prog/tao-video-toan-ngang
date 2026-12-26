@@ -1,0 +1,63 @@
+\begin{ex}
+    Có ba lực cùng tác động vào một chất điểm. Hai trong ba lực này tạo với nhau một góc $80^\circ$ và có độ lớn đều bằng $50\text{ N}$, lực còn lại cùng tạo với hai lực kia một góc $60^\circ$ và có độ lớn bằng $60\text{ N}$. Độ lớn của hợp lực của ba lực trên đạt bao nhiêu Niutơn? (làm tròn đến hàng đơn vị).
+    \shortans{124}
+    \loigiai{
+        \textbf{1. Tư duy chủ đạo (Nền tảng 80/20)}
+        \begin{itemize}
+            \item Cách 1 (Đại số): Bình phương vô hướng $\left|\vec{F}_1 + \vec{F}_2 + \vec{F}_3\right|^2 = F_1^2 + F_2^2 + F_3^2 + 2\left(\vec{F}_1\cdot\vec{F}_2 + \vec{F}_2\cdot\vec{F}_3 + \vec{F}_3\cdot\vec{F}_1\right)$.
+            \item Cách 2 (Hình học): Gom hai lực có độ lớn bằng nhau $\vec{F}_{12} = \vec{F}_1 + \vec{F}_2$ (có độ lớn $F_{12} = 2F_1\cos\frac{\alpha}{2}$) rồi tổng hợp với $\vec{F}_3$.
+            \item \textit{Câu thần chú dễ nhớ:} ``Muốn tìm độ lớn của tổng, cứ bình phương lên là ra tích vô hướng.''
+        \end{itemize}
+
+        \textbf{2. Giải pháp chi tiết từng bước}
+
+        Gọi hai lực tạo với nhau một góc $80^\circ$ là $\vec{F}_1, \vec{F}_2$ với $|\vec{F}_1| = |\vec{F}_2| = 50\text{ N}$ và lực còn lại là $\vec{F}_3$ với $|\vec{F}_3| = 60\text{ N}$. Gọi $\vec{F} = \vec{F}_1 + \vec{F}_2 + \vec{F}_3$ là hợp lực.
+        \begin{center}
+            \begin{tikzpicture}[scale=0.85, >=stealth]
+                \coordinate (O) at (0,0);
+                \coordinate (A) at (0.8,-1.2);
+                \coordinate (B) at (2.2,0);
+                \coordinate (C) at (1.5,1.5);
+                \coordinate (D) at ($(A)+(B)$);
+                \coordinate (E) at ($(A)+(C)$);
+                \coordinate (G) at ($(B)+(C)$);
+                \coordinate (H) at ($(A)+(B)+(C)$);
+
+                \draw[->, thick] (O) -- (A) node[below left] {\small $\vec{F}_1$};
+                \draw[->, thick, dashed] (O) -- (B) node[below right] {\small $\vec{F}_2$};
+                \draw[->, thick] (O) -- (C) node[above left] {\small $\vec{F}_3$};
+                \draw[->, thick, red, dashed] (O) -- (H) node[below] {\small $\vec{F}$};
+
+                \draw[dashed] (B) -- (D) (B) -- (G);
+                \draw (A) -- (D) -- (H) -- (G) -- (C) -- (E) -- (A);
+                \draw (E) -- (H);
+                \fill[blue] (O) circle (2pt);
+            \end{tikzpicture}
+        \end{center}
+
+        \textit{Cách 1 (Bình phương vô hướng):}
+        \begin{align*}
+            |\vec{F}|^2 &= \left(\vec{F}_1 + \vec{F}_2 + \vec{F}_3\right)^2 \\
+            &= |\vec{F}_1|^2 + |\vec{F}_2|^2 + |\vec{F}_3|^2 + 2\left(\vec{F}_1\cdot\vec{F}_2 + \vec{F}_1\cdot\vec{F}_3 + \vec{F}_3\cdot\vec{F}_2\right) \\
+            &= 50^2 + 50^2 + 60^2 + 2\left(50\cdot 50\cos 80^\circ + 50\cdot 60\cos 60^\circ + 60\cdot 50\cos 60^\circ\right) \\
+            &\approx 15468{,}24.
+        \end{align*}
+        Suy ra $|\vec{F}| \approx \sqrt{15468{,}24} \approx 124{,}37 \approx 124\text{ (N)}$.
+
+        \textit{Cách 2 (Quy tắc hình bình hành \& phân giác):}
+        Gọi $\vec{F}_{12} = \vec{F}_1 + \vec{F}_2$. Vì $|\vec{F}_1| = |\vec{F}_2| = 50\text{ N}$ và $(\vec{F}_1, \vec{F}_2) = 80^\circ$ nên:
+        \[
+            |\vec{F}_{12}| = 2 \cdot 50 \cdot \cos 40^\circ = 100\cos 40^\circ \approx 76{,}60\text{ (N)}.
+        \]
+        Mặt khác, $\vec{F}_{12}\cdot\vec{F}_3 = \vec{F}_1\cdot\vec{F}_3 + \vec{F}_2\cdot\vec{F}_3 = 2 \cdot 50 \cdot 60 \cdot \cos 60^\circ = 3000$. Do đó:
+        \[
+            |\vec{F}| = \sqrt{|\vec{F}_{12}|^2 + |\vec{F}_3|^2 + 2\vec{F}_{12}\cdot\vec{F}_3} = \sqrt{(100\cos 40^\circ)^2 + 60^2 + 6000} \approx 124{,}37 \approx 124\text{ (N)}.
+        \]
+
+        \textbf{3. Bẫy cần tránh \& Mẹo CASIO (Fx-580VN X / Fx-880BTG)}
+        \begin{itemize}
+            \item \textit{Bẫy cần tránh:} Quên chuyển đơn vị góc sang Độ (\texttt{D}), quên nhân $2$ trước ngoặc tích vô hướng, hoặc làm tròn sai $124{,}37$ thành $125$.
+            \item \textit{Mẹo CASIO:} Bấm trực tiếp một dòng $\sqrt{50^2 + 50^2 + 60^2 + 2(2500\cos(80) + 6000\cos(60))} \approx 124{,}37$, làm tròn thành $124$.
+        \end{itemize}
+    }
+\end{ex}
