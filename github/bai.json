@@ -59,5 +59,14 @@
     "giong": "giong_cau3_hk1",
     "tin": "Ban doc cau 3 de HK1 Toan 10 (THPT A Tran Hung Dao). Chon giong ai_nu, ai_nam hoac thu_am.",
     "tags": "#toanhoc #onthi #hocky1 #toan10 #thaykhanhnguyen"
+  },
+  "menh_de": {
+    "tep": "menh_de.py",
+    "canh": "MenhDe",
+    "latex": false,
+    "loi": "loi_doc_menh_de_toan10.md",
+    "giong": "giong_menh_de",
+    "tin": "Ban doc Bai 1 Menh de, Toan 10 KNTT. Giong ai_nam.",
+    "tags": "#toan10 #menhde #ketnoitrithuc #thaykhanhnguyen"
   }
 }
