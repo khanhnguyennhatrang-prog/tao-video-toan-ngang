@@ -128,3 +128,24 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools whee
 ## Lưu ý repo này
 - Chỉ có video ngang. Tùy chọn `huong` đã bỏ.
 - Chưa chép file mẫu `dau_vao/*.txt`, `*.tex`, `*.pdf`: đẩy các file này lên `main` sẽ chạy `video_tu_dong.yml` và gửi Telegram ngay.
+
+## Luồng quay slide (không dùng Manim) — bàn giao phiên 26/12
+
+**Đã có trên `main`:**
+- Skill `.claude/skills/tao-video-tu-html/`: PPTX hoặc HTML bấm từng ý thành MP4 ngang, có lời đọc và tiếng động. PPTX dùng `scripts/pptx_video.py`.
+- Workflow `video_slide.yml`: tải `TEN.pptx` + `TEN.md` vào `dau_vao_slide/` thì dựng bằng giọng edge-tts và gửi Telegram. Thiếu `.md` thì gửi bản lời mẫu. Cách viết: `dau_vao_slide/HUONG_DAN.txt`.
+- Dừng 2 giây trước lời giải: tự nhận ý mở đầu bằng Lời giải/Giải/Trả lời/Đáp án/✓, chỗ khác ghi `[dừng]`.
+- Luồng slide chưa có nhạc nền.
+
+**Bài 5 quay slide (run 51984273508, 115 đoạn): người dùng nhận xét "rất tệ".** Chưa rõ tệ ở giọng, hình hay khớp lời: hỏi trước khi làm lại.
+- Lỗi đã biết: trang 7 ghi 20°13′7″, đúng là 6″. Lời đọc đoạn `07_06` cũng đọc "bảy giây". Bản Manim đã sửa thành 6″, bản slide chưa sửa.
+- Gửi Telegram mất kết nối 3 lần (mỗi lần khoảng 10 phút), cả lượt 58 phút; người dùng có thể nhận trùng video.
+
+**Bài 1 quay slide:** dựng trong phiên bằng giọng nhân bản (Vbee), 151 đoạn, hơn 15 phút. Giọng nhân bản chỉ dùng khi người dùng cho phép, hỏi lại mỗi bài; không ghi mã giọng vào kho công khai.
+
+**Người dùng chọn giữ kho công khai.** Cả `tao-video-toan-ngang` và `tao-video-toan-doc` đều công khai.
+
+**Còn dở:**
+- Xoá nhánh thử `claude/thu-luong-pptx` trên GitHub (phiên Claude không xoá được).
+- Hai tệp `manim-toan-ngang.skill`, `manim-toan-doc.skill` đã gửi để người dùng tự lưu lên claude.ai, chưa rõ đã lưu chưa.
+- Bản plugin `tao-video-tu-html` trên tài khoản chưa có tính năng dừng 2 giây.
