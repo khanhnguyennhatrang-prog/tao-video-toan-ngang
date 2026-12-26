@@ -1,31 +1,53 @@
 # Bàn giao (repo tao-video-toan-ngang) để làm tiếp ở cuộc trò chuyện mới
 
+Cập nhật ngày 26/12/2026.
+
+## Mở phiên mới
+Mở phiên trên repo này, gửi đề hoặc PPTX và ghi, ví dụ:
+
+> Làm video ngang từ PPT này, giọng AI nam, theo quy ước trong kho.
+
 ## Người dùng
 - Trao đổi bằng tiếng Việt, câu ngắn, hay gửi ảnh màn hình khi cần hướng dẫn từng bước.
-- Dạy toán lớp 11; bài gần nhất: góc giữa hai đường thẳng trong tứ diện.
-- Giọng: tự tạo mp3, hoặc giọng AI. Bài góc dùng `ai_nu` (miễn phí). Từng từ chối để Claude gọi công cụ Vbee.
+- Dạy toán; các bài gần đây là Toán 10 (sách Kết nối tri thức), trước đó có Toán 11 và 12.
+- Giọng: tự tạo mp3, hoặc giọng AI. Bài theo PPT dùng `ai_nam`. Từng từ chối để Claude gọi công cụ Vbee.
+- Phiên Claude không tải được giọng edge-tts; người dùng đã từ chối mở trang giọng đọc, đừng hỏi lại nếu họ không yêu cầu.
 - Quan tâm tiết kiệm token.
 
 ## Quy trình
-1. Người dùng gửi đề và lời giải. Kiểm tra lại toán.
-2. Viết `loi_doc_<bai>.md`, gửi và chờ duyệt.
+1. Người dùng gửi đề và lời giải, hoặc PPTX. Kiểm tra lại toán.
+2. Viết `bai_hoc/loi_doc_<bai>.md`, gửi và **chờ duyệt** (không bỏ bước này, kể cả khi giọng miễn phí).
 3. Người dùng chọn giọng: tự tạo, hoặc giọng AI.
 4. Viết cảnh Manim, xem khung hình, thêm bài vào workflow, chạy workflow để gửi vào Telegram.
 5. Gộp vào `main` khi người dùng đồng ý.
 
 Chi tiết ở skill `.claude/skills/video-toan-co-giong/`. Những điều skill chưa ghi nằm dưới đây.
 
+## Quy ước cho mọi video mới
+- Ví dụ, bài tập: đọc đủ đề → gợi ý → **dừng 2 giây** → lời giải. Không để lộ lời giải trước đó.
+- Nhạc nền nhẹ tự tổng hợp: `"nhac": true` trong `github/bai.json`.
+- Bài dài hơn 10 phút (khoảng 9000 ký tự lời đọc) thì đề nghị chia hai video.
+
+## Làm video từ PPTX
+- Khung dùng chung: `bai_hoc/khung_ppt.py`. Mẫu bài: `bai_hoc/tap_hop.py`.
+- `scripts/trich_pptx.py` trích chữ gọn; `scripts/xem_thu.py` dựng thử bằng giọng câm và báo tràn chữ.
+- Lệnh cụ thể nằm trong skill.
+
 ## Đã xong
 - Video đạo hàm (không lời, ngắn, dài), giới hạn lớp 11 (người dùng khen), góc giữa AB và CD (60°).
+- **Câu 3 đề HK1 Toán 10** (`cau3_hk1`): đã gửi Telegram. Đáp số S nhỏ nhất ≈ 47,2 nghìn m² (M4 cách D 14 m). Cách hiểu đề: bốn cột thẳng hàng, cách đều. Người dùng chưa phản hồi, có thể còn chữ đè hoặc lệch giọng.
+- **Toán 10, Bài 1: Mệnh đề** (bản theo PPT 21 slide, 720p, giọng nam): người dùng nhận xét "tạm thời ổn". Làm trước khi có quy ước dừng 2 giây và nhạc nền.
+- **Toán 10, Bài 2: Tập hợp** (`tap_hop`, giọng nam, có nhạc nền): video đã gửi Telegram, mã đã gộp vào `main`.
+- `dau_vao/Sample.tex` (đề 22 câu): đã gửi vào bot, chạy khoảng 38 phút. Chưa có nhận xét; chưa rà toán trong đề.
 - Mọi tệp bài học nằm trong `bai_hoc/`. Đường dẫn trong `bai.json` tính từ `bai_hoc/`.
 - **Video tự động:** tải tệp vào `dau_vao/` trên `main` thì `video_tu_dong.yml` dựng và gửi Telegram, không tốn token. Cách viết: `dau_vao/HUONG_DAN.md`.
   - `.txt` (chữ, công thức), `.tex` (lời ở dòng `%doc:`), `.pdf` + `.txt` cùng tên, đề `ex_test`.
   - Mã: `github/video_tu_tep.py`, `canh_tu_dong.py`, `doc_tex.py`, `doc_pdf.py`, `doc_ex.py`, `doc_so.py` (đọc công thức thành lời).
-- `dau_vao/Sample.tex` (đề 22 câu, góc và vuông góc): đã gửi vào bot, chạy khoảng 38 phút. Chưa có nhận xét; chưa rà toán trong đề.
-- **Câu 3 đề HK1 Toán 10 (THPT A Trần Hưng Đạo, Ninh Bình), 23/12/2026:** nhánh `video-cau3-hk1` (chưa gộp vào `main`). Bài `cau3_hk1` trong `bai.json`, cảnh `bai_hoc/cau3_hk1.py`, lời đọc `bai_hoc/loi_doc_cau3_hk1_toan10.md`. Giọng `ai_nam`, tiêu đề "Đề học kỳ 1 Toán 10 năm 2026 - 2027 Trường THPT A Trần Hưng Đạo - Ninh Bình". Run 51329881253 thành công, đã gửi Telegram. Đáp số: S nhỏ nhất ≈ 47,2 nghìn m² (tại M4 cách D 14 m).
-  - Run đầu 51318310781 bị hủy ở bước tạo giọng AI, chưa rõ nguyên nhân. Run lại thành công.
-  - Người dùng chưa xem video; có thể còn lỗi chữ đè, lệch giọng. Chờ người dùng báo.
-  - Cách hiểu đề: bốn cột nằm thẳng hàng, cách đều. M2 = (2·M1 + M4)/3.
+  - Luồng này **chưa** trộn nhạc nền và chưa theo quy ước dừng 2 giây.
+
+## Nhánh
+- `main`: bản dùng cho phiên mới, đã có khung PPT và bài Tập hợp (commit `3dc4932`).
+- `claude/gracious-archimedes-jjupd5`: **đừng xóa**. Chỉ nhánh này có `menh_de.py` bản 21 slide, lời đọc, ảnh và `ban_giao_lam_viec_PPTX.V01.md`. Bản Mệnh đề trên `main` là bản cũ. Người dùng đã chọn chưa gộp.
 
 ## Có thể làm thêm (người dùng chưa yêu cầu)
 - Tách đề `ex_test` thành mỗi phần một video, dựng nhanh hơn.
@@ -54,7 +76,7 @@ gh api -X POST repos/khanhnguyennhatrang-prog/tao-video-toan-ngang/actions/workf
 gh api 'repos/khanhnguyennhatrang-prog/tao-video-toan-ngang/actions/runs?per_page=1' --jq '.workflow_runs[0]|{id,status,conclusion}'
 ```
 
-## Xem thử tại chỗ
+## Cài đặt tại chỗ
 - Thử `video_tu_tep.py` không có mạng TTS: tạo `edge_tts.py` giả (lớp `Communicate` ghi mp3 câm bằng ffmpeg) rồi đặt vào `PYTHONPATH`. Cài thêm `texlive-lang-other texlive-xetex texlive-pictures poppler-utils`.
 - Cài apt: `ffmpeg pkg-config libpango1.0-dev libcairo2-dev python3-dev fonts-dejavu` và các gói LaTeX trong skill.
 - Cài Manim trong venv (cài thẳng bằng pip bị lỗi khi build `srt`):
@@ -63,18 +85,26 @@ gh api 'repos/khanhnguyennhatrang-prog/tao-video-toan-ngang/actions/runs?per_pag
 python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools wheel && /tmp/venv/bin/pip install -q manim==0.22.1
 ```
 
-- Dịch vụ edge-tts chỉ chạy trên GitHub. Xem thử tại chỗ bằng giọng câm: tạo `01.wav`, `02.wav`... và `moc.json` (dạng `[{"dai": giây, "cau": [0]}]`) trong một thư mục tạm, chép cảnh vào đó rồi dựng `-ql`.
+- Bài không theo PPT: xem thử bằng giọng câm (`01.wav`, `02.wav`... và `moc.json` dạng `[{"dai": giây, "cau": [0]}]`), dựng `-ql`.
+- Dùng `Text` đã bọc `_khong_ngat`; không dùng `MarkupText` (tự xuống dòng làm chữ đè).
+
+## Trên GitHub
+- Tạo giọng AI hay lỗi rồi tự thử lại: bài Tập hợp (64 đoạn) mất 37 phút, cả lần chạy khoảng 53 phút.
+- Bot Telegram gửi tối đa 50 MB (Premium không nâng được). Video trên 40 MB được nén.
+- Chỉ bước gửi Telegram lỗi thì chạy lại với `gui_lai` = số run cũ, không dựng lại. Video trong Artifacts giữ 14 ngày.
+- Giọng AI được lưu trong cache của Actions theo từng đoạn.
+- **Chưa chạy thật:** lưu giọng và nén ở mức 40 MB. Bài kế tiếp là lần thử đầu. Giọng bài Tập hợp chưa được lưu.
 
 ## Tiết kiệm token
-- Mỗi video một phiên mới (gửi tệp này cùng đề; đề dạng chữ đỡ tốn hơn ảnh).
-- Chỉ đọc `goc.py` hoặc `gioi_han.py` làm mẫu. Không đọc các script, chỉ chạy.
-- Ghi nhật ký cài đặt ra tệp, chỉ xem phần cuối; kiểm tra hình bằng `ghep_khung.py`.
+- Mỗi video một phiên mới. Đề dạng chữ đỡ tốn hơn ảnh; bài giảng thì gửi PPTX.
+- Bài theo PPT: không đọc mã `khung_ppt.py` nếu không sửa; chỉ đọc vài phần của `tap_hop.py`.
+- Bài khác: chỉ đọc `goc.py` hoặc `gioi_han.py` làm mẫu. Không đọc các script, chỉ chạy.
+- Ghi nhật ký cài đặt ra tệp, chỉ xem phần cuối. Báo lỗi hình bằng số slide.
 - Commit và đẩy trước khi kết thúc lượt.
 
-## Việc đang chờ người dùng quyết
-- Cập nhật skill: cách cài bằng venv, script `xem_thu.py`, khóa `bai.json` và lệnh chạy workflow.
-- Gộp nhánh `video-cau3-hk1` vào `main` khi người dùng đồng ý. Chưa đẩy bản bàn giao này lên GitHub: chờ người dùng đồng ý.
-- Sửa lỗi chữ đè, tràn mép ở câu 3 nếu người dùng báo.
+## Việc đang chờ
+- Người dùng xem lại câu 3 HK1 nếu cần; sửa chữ đè, tràn mép khi họ báo.
+- Chưa rõ người dùng thấy âm lượng nhạc nền của bài Tập hợp thế nào.
 
 ## Lưu ý
 - Giọng nghỉ giữa đoạn và giữa câu gần bằng nhau thì dùng `cat_giong.py --bien`.
