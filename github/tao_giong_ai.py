@@ -1,8 +1,11 @@
 """Tạo giọng AI (edge-tts) cho từng đoạn lời đọc, ghi các file wav và moc.json."""
 
 import asyncio
+import hashlib
 import json
+import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -32,13 +35,22 @@ def dai_cua(tep):
 
 
 ra.mkdir(parents=True, exist_ok=True)
+# Giọng đã tạo được lưu theo nội dung đoạn: chỉ đoạn bị sửa mới phải tạo lại
+kho = Path(os.environ.get("KHO_GIONG") or ra / "kho")
+kho.mkdir(parents=True, exist_ok=True)
 moc = []
 doan = re.split(r"\n\s*\n", Path(loi_doc).read_text(encoding="utf-8").strip())
 for i, van in enumerate(doan, 1):
     mp3, wav = ra / f"{i:02d}.mp3", ra / f"{i:02d}.wav"
     print(f"Đoạn {i}/{len(doan)}", flush=True)
-    asyncio.run(doc(van, mp3))
-    time.sleep(1)
+    da_co = kho / (hashlib.sha256(f"{giong}\n{van}".encode()).hexdigest() + ".mp3")
+    if da_co.is_file() and da_co.stat().st_size:
+        shutil.copy(da_co, mp3)
+        print("  dùng lại giọng đã tạo", flush=True)
+    else:
+        asyncio.run(doc(van, mp3))
+        shutil.copy(mp3, da_co)
+        time.sleep(1)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp3), str(wav)], check=True)
     log = subprocess.run(
         ["ffmpeg", "-hide_banner", "-i", str(wav), "-af", "silencedetect=noise=-35dB:d=0.3", "-f", "null", "-"],

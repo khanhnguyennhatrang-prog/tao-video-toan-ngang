@@ -91,11 +91,19 @@ jobs:
         if: env.LATEX == 'co'
         run: sudo apt-get install -y texlive-latex-base texlive-latex-extra texlive-fonts-recommended texlive-science dvisvgm cm-super
       - run: pip install manim==0.22.1 edge-tts requests
+      - name: Lay lai giong AI da tao
+        if: env.TM != '' && startsWith(inputs.giong, 'ai_')
+        uses: actions/cache/restore@v4
+        with:
+          path: kho_giong
+          key: giong-${{ inputs.video }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: giong-${{ inputs.video }}-
       - name: Chuan bi giong doc
         if: env.TM != ''
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
+          KHO_GIONG: ${{ github.workspace }}/kho_giong
         run: |
           CAT=../.claude/skills/video-toan-co-giong/scripts/cat_giong.py
           case "$GIONG" in
@@ -110,6 +118,12 @@ jobs:
                 exit 1
               fi ;;
           esac
+      - name: Luu giong AI (ca khi buoc sau bi loi)
+        if: always() && env.TM != '' && startsWith(inputs.giong, 'ai_') && hashFiles('kho_giong/*.mp3') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: kho_giong
+          key: giong-${{ inputs.video }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Dung video
         run: |
           if [ "$CHAT_LUONG" = "1080p" ]; then Q=-qh; else Q=-qm; fi
@@ -119,12 +133,12 @@ jobs:
       - name: Tron nhac nen (neu bai can)
         if: env.NHAC == 'co'
         run: python ../github/nhac_nen.py "video_${VIDEO}.mp4"
-      - name: Nen lai neu video hon 49 MB (gioi han cua bot Telegram)
+      - name: Nen lai neu video hon 40 MB (bot Telegram gui toi da 50 MB)
         run: |
           F="video_${VIDEO}.mp4"
-          if [ "$(stat -c %s "$F")" -gt 49000000 ]; then
+          if [ "$(stat -c %s "$F")" -gt 40000000 ]; then
             DAI=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$F")
-            KBPS=$(awk -v d="$DAI" 'BEGIN { printf "%d", 46000000 * 8 / d / 1000 - 96 }')
+            KBPS=$(awk -v d="$DAI" 'BEGIN { printf "%d", 38000000 * 8 / d / 1000 - 96 }')
             ffmpeg -v error -y -i "$F" -c:v libx264 -b:v "${KBPS}k" -c:a aac -b:a 96k nen.mp4
             mv nen.mp4 "$F"
           fi

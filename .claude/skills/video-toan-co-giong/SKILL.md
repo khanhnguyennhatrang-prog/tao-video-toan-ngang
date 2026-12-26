@@ -34,24 +34,28 @@ Cách làm: viết "đề + gợi ý" và "lời giải" thành hai đoạn lờ
 
 Video có **nhạc nền nhẹ không vi phạm bản quyền**: thêm `"nhac": true` vào mục của bài trong `github/bai.json`; workflow trộn nhạc do `github/nhac_nen.py` tự tổng hợp. Dựng tại chỗ thì chạy `python github/nhac_nen.py video.mp4`.
 
-## Người dùng gửi PPTX bài giảng (tương tự bài Mệnh đề)
+## Người dùng gửi PPTX bài giảng (slide có thẻ màu, nhãn hoạt động, bảng, hình)
 
-PPTX cùng kiểu (slide bài giảng có thẻ màu, nhãn hoạt động, bảng, hình) thì **tự lấy mẫu dựng từ nhánh `claude/gracious-archimedes-jjupd5`**, không cần người dùng nhắc và không viết lại từ đầu. Bản `bai_hoc/menh_de.py` trên `main` là bản cũ, đừng dùng.
+Dùng khung có sẵn, không viết lại và không đọc mã của khung nếu không sửa nó.
 
-```bash
-git fetch origin claude/gracious-archimedes-jjupd5
-```
+1. Trích chữ (đừng tự in hết shape, tốn token). Cần xem hình slide thì đổi sang PDF rồi ghép ảnh nhỏ:
 
 ```bash
-git show origin/claude/gracious-archimedes-jjupd5:bai_hoc/menh_de.py > bai_hoc/<bai_moi>.py
+python3 <thư mục skill>/scripts/trich_pptx.py bai.pptx <thư mục tạm>/anh
 ```
 
-- Giữ các hàm dựng (`khoi`, `the`, `bang`, `anh`, `tieu_de`, lớp cảnh); thay các hàm slide, `THU_MUC`, tệp lời đọc.
-- Mỗi phần tử gắn với một cụm từ trong lời đọc, đọc tới đâu hiện tới đó. `SLIDE=2,18` để dựng thử vài slide.
-- Giữ hình của slide: ảnh lấy từ `ppt/media`, hình vẽ (tam giác, đường tròn, sơ đồ) thì vẽ lại.
-- Mẫu đang để mỗi slide một đoạn lời. Với ví dụ, bài tập phải tách thêm đoạn để theo quy ước dừng 2 giây ở trên (sửa vòng lặp trong `construct`).
-- Chữ dùng `Text` đã bọc `_khong_ngat`; không dùng `MarkupText` (tự xuống dòng làm chữ đè).
-- Nếu nhánh đó không còn thì tìm `menh_de.py` trên `main` hoặc hỏi người dùng.
+2. Viết `bai_hoc/loi_doc_<bai>.md`, gửi và **chờ người dùng duyệt** (không bỏ bước này, kể cả khi giọng miễn phí). Bài dài hơn 10 phút (khoảng 9000 ký tự) thì đề nghị chia hai video. Với ví dụ, bài tập: "đề + gợi ý" và "lời giải" là hai đoạn; đoạn giải mở đầu bằng "Lời giải", "Đáp án" hoặc "Đáp số" để khung tự dừng 2 giây.
+3. Viết `bai_hoc/<bai>.py` theo mẫu `bai_hoc/tap_hop.py`: `cai_dat(...)`, các hàm slide, lớp kế thừa `BaiGiang` của `khung_ppt.py`. Chỉ cần đọc phần đầu, một hai hàm slide và phần cuối của mẫu. Hàm có sẵn: `khung`, `the`, `bang`, `khoi`, `chu`, `nhan`, `hop`, `anh`, `ven`, `tron`, `bau_duc`, `truc`.
+4. Khung slide khác (màu, chân trang, vị trí tiêu đề) thì sửa trong `khung_ppt.py`.
+5. Xem thử (trong `bai_hoc`, bằng Python có manim), rồi mở các ảnh `luoi*.png`; sửa xong chỉ dựng lại slide đó:
+
+```bash
+python <thư mục skill>/scripts/xem_thu.py <bai>.py <Lop> loi_doc_<bai>.md giong_<bai> <thư mục tạm>/thu 14,17
+```
+
+6. Thêm bài vào `github/bai.json` (`"nhac": true`), `options` của `dung_video.yml`, tạo thư mục giọng có tệp ghi chú.
+
+Workflow lưu giọng AI theo từng đoạn (chạy lại chỉ tạo đoạn bị sửa), nén video xuống dưới 40 MB. Chỉ bước gửi Telegram lỗi thì chạy lại với `gui_lai` = số run cũ, không dựng lại.
 
 ## 2. Giọng đọc
 
