@@ -314,6 +314,7 @@ class BaiGiang(Scene):
     Mỗi hàm slide trả về [(đoạn trong slide, cụm từ trong lời đọc, phần tử)].
     """
     slide, so_doan, loi_doc, giong = [], [], "", ""
+    trang_dau = 1  # số trang của slide đầu, dùng khi chia một bài thành nhiều video
 
     def cho_toi(self, giay):
         con = giay - self.time
@@ -330,12 +331,12 @@ class BaiGiang(Scene):
         moc_khung, moc_slide = [], {}
         chon = [int(x) for x in os.environ.get("SLIDE", "").split(",") if x]
         dau = 0
-        for so, (tao, n) in enumerate(zip(self.slide, self.so_doan), 1):
+        for so, (tao, n) in enumerate(zip(self.slide, self.so_doan), self.trang_dau):
             doan, dau = range(dau, dau + n), dau + n
             if chon and so not in chon:
                 continue
             # logo góc trên phải, dưới tên bài chạy; trang bìa để giữa
-            x, y = (690, 62) if so == 1 else (1195, 62) if so == len(self.slide) else (1195, 72)
+            x, y = (690, 62) if so == 1 else (1195, 62) if so == BAI["so_trang"] else (1195, 72)
             logo.move_to(P(x, y))
             ten.move_to(P(x - (8 if so > 1 else 0), y + 37))
             self.add(logo_nhom)
