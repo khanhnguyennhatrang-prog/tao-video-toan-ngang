@@ -79,6 +79,9 @@ jobs:
           manim $Q --media_dir media -o ket_qua "$TEP" "$CANH"
           cp "$(find media/videos -name ket_qua.mp4 | head -1)" "video_${VIDEO}.mp4"
           ls -l "video_${VIDEO}.mp4"
+      - name: Tron nhac nen (neu bai can)
+        if: env.NHAC == 'co'
+        run: python ../github/nhac_nen.py "video_${VIDEO}.mp4"
       - name: Luu video trong Artifacts
         uses: actions/upload-artifact@v4
         with:

@@ -21,6 +21,19 @@ Mạch bài: câu hỏi đời thường, ví dụ bằng số để người xe
 
 Gửi file cho người dùng duyệt. Kiểm tra toán xong mới gửi, để chốt trong một lượt. Nhắc người dùng: gửi đề và lời giải dạng chữ thì đỡ tốn hơn ảnh chụp.
 
+## Quy ước của người dùng (bắt buộc cho mọi video mới)
+
+Áp dụng cho **tất cả ví dụ và bài tập**, theo đúng thứ tự:
+
+1. Đọc đầy đủ đề bài, không tóm tắt. Đề hiện đủ trên màn hình.
+2. Nêu gợi ý định hướng cách giải (chưa nói đáp án).
+3. Dừng 2 giây.
+4. Rồi mới đọc và hiện lời giải.
+
+Cách làm: viết "đề + gợi ý" và "lời giải" thành hai đoạn lời đọc riêng; đoạn đầu dùng `self.doan(n, nghi=2)`. Không để lộ lời giải trên màn hình trước khi hết 2 giây.
+
+Video có **nhạc nền nhẹ không vi phạm bản quyền**: thêm `"nhac": true` vào mục của bài trong `github/bai.json`; workflow trộn nhạc do `github/nhac_nen.py` tự tổng hợp. Dựng tại chỗ thì chạy `python github/nhac_nen.py video.mp4`.
+
 ## 2. Giọng đọc
 
 Người dùng tự tạo (Vbee hoặc thu âm) rồi gửi mp3. Dặn họ nghỉ khoảng 2 giây giữa các đoạn và dưới 1 giây giữa các câu, để khỏi phải dò mốc bằng tay. Không tự gọi công cụ tạo giọng tốn credit khi chưa được đồng ý.
