@@ -39,6 +39,7 @@ Chi tiết ở skill `.claude/skills/video-toan-co-giong/`. Những điều skil
 - **Toán 10, Bài 1: Mệnh đề** (bản theo PPT 21 slide, 720p, giọng nam): người dùng nhận xét "tạm thời ổn". Làm trước khi có quy ước dừng 2 giây và nhạc nền.
 - **Toán 10, Bài 2: Tập hợp** (`tap_hop`, giọng nam, có nhạc nền): video đã gửi Telegram, mã đã gộp vào `main`.
 - **Câu 20, hợp lực ba lực** (`cau20`, đáp số 124 N, giọng nam, có nhạc nền): đã gửi Telegram ngày 26/12 (run 51943073430). Người dùng chưa phản hồi. Mã đã gộp vào `main`.
+- **Toán 10, Bài 4: Hệ bất phương trình bậc nhất hai ẩn** (`he_bpt_p1`, `he_bpt_p2`, chung `he_bpt.py`, giọng nam, có nhạc nền): đã gửi Telegram ngày 26/12 (run 51954972285, 51954974306, mỗi run khoảng 17 phút). Chờ người dùng xem. Đang ở nhánh `claude/intelligent-bardeen-mrmtla`, chưa gộp. Chia hai video thì đặt `bia`/`ket` = False ở lớp `BaiGiang`.
 - `dau_vao/Sample.tex` (đề 22 câu): đã gửi vào bot, chạy khoảng 38 phút. Chưa có nhận xét; chưa rà toán trong đề.
 - Mọi tệp bài học nằm trong `bai_hoc/`. Đường dẫn trong `bai.json` tính từ `bai_hoc/`.
 - **Video tự động:** tải tệp vào `dau_vao/` trên `main` thì `video_tu_dong.yml` dựng và gửi Telegram, không tốn token. Cách viết: `dau_vao/HUONG_DAN.md`.
@@ -90,6 +91,7 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools whee
 - Dùng `Text` đã bọc `_khong_ngat`; không dùng `MarkupText` (tự xuống dòng làm chữ đè).
 
 ## Trên GitHub
+- Phiên Claude không tải được Artifacts (máy chủ blob bị chặn), nên kiểm tra hình bằng `xem_thu.py` trước khi chạy workflow.
 - Tạo giọng AI hay lỗi rồi tự thử lại: bài Tập hợp (64 đoạn) mất 37 phút, cả lần chạy khoảng 53 phút.
 - Bot Telegram gửi tối đa 50 MB (Premium không nâng được). Video trên 40 MB được nén.
 - Chỉ bước gửi Telegram lỗi thì chạy lại với `gui_lai` = số run cũ, không dựng lại. Video trong Artifacts giữ 14 ngày.
