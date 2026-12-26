@@ -104,6 +104,7 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools whee
 - Commit và đẩy trước khi kết thúc lượt.
 
 ## Việc đang chờ
+- Toán 10, Dạng 1 Mệnh đề (từ PDF): lộ trình 8 đợt, đề và đáp số trong `bai_hoc/de_dang1_menh_de.md`; chờ duyệt `loi_doc_dang1_dot1.md`.
 - Người dùng xem lại câu 3 HK1 nếu cần; sửa chữ đè, tràn mép khi họ báo.
 - Chưa rõ người dùng thấy âm lượng nhạc nền của bài Tập hợp thế nào.
 
