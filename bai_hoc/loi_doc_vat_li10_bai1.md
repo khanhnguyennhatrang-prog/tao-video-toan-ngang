@@ -1,0 +1,77 @@
+# Lời đọc: Vật lí 10, Bài 1. Làm quen với Vật lí
+
+- **01_00:** Chào các em! Hôm nay chúng ta học Bài một, Làm quen với Vật lí, thuộc Chương một, Mở đầu, môn Vật lí mười.
+- **02_00:** Sau bài học này, các em cần nêu được đối tượng nghiên cứu và mục tiêu của môn Vật lí. Kể được ba giai đoạn phát triển chính của Vật lí. Phân tích được ảnh hưởng của Vật lí đến khoa học, công nghệ và đời sống. Và nêu được các bước của phương pháp thực nghiệm và phương pháp mô hình.
+- **03_00:** Mở đầu, ta có một tình huống. Ga-li-lê, sống từ năm một nghìn năm trăm sáu mươi bốn đến năm một nghìn sáu trăm bốn mươi hai, là cha đẻ của phương pháp thực nghiệm. Niu-tơn, từ năm một nghìn sáu trăm bốn mươi hai đến năm một nghìn bảy trăm hai mươi bảy, tìm ra định luật vạn vật hấp dẫn. Anh-xtanh, từ năm một nghìn tám trăm bảy mươi chín đến năm một nghìn chín trăm năm mươi lăm, xây dựng thuyết tương đối.
+- **03_01:** Câu hỏi một. Em đã biết gì về ba nhà vật lí này?
+- **03_02:** Câu hỏi hai. Mỗi người đã nghiên cứu tự nhiên bằng cách nào? Các em hãy suy nghĩ nhé.
+- **04_00:** Phần một. Vật lí nghiên cứu gì? Ta tìm hiểu đối tượng và mục tiêu của môn học.
+- **05_00:** Trước hết là đối tượng nghiên cứu của Vật lí.
+- **05_01:** Từ "vật lí" có gốc Hy Lạp là "phi-xi-kô", nghĩa là kiến thức về tự nhiên.
+- **05_02:** Vật lí nghiên cứu các dạng vận động của vật chất, gồm chất và trường, và nghiên cứu năng lượng.
+- **05_03:** Phạm vi của Vật lí rất rộng, từ những hạt nhỏ hơn nguyên tử cho đến cả vũ trụ.
+- **05_04:** Vật chất gồm hai dạng là chất và trường, ví dụ như từ trường và điện trường.
+- **06_00:** Tiếp theo, các lĩnh vực của Vật lí.
+- **06_01:** Ở trung học cơ sở, em đã học những phần nào? Em thích nhất lĩnh vực nào, và vì sao? Các em hãy suy nghĩ nhé.
+- **07_00:** Vậy học Vật lí để làm gì? Có bốn mục tiêu.
+- **07_01:** Một, hiểu biết. Có những kiến thức, kĩ năng cơ bản về vật lí.
+- **07_02:** Hai, khám phá. Vận dụng kiến thức để giải quyết vấn đề trong học tập và đời sống.
+- **07_03:** Ba, hiểu mình. Nhận ra năng lực và sở trường của bản thân.
+- **07_04:** Bốn, chọn nghề. Định hướng nghề nghiệp phù hợp.
+- **08_00:** Phần hai. Quá trình phát triển của Vật lí, từ suy luận đến thí nghiệm và mô hình.
+- **09_00:** Vật lí phát triển qua ba giai đoạn.
+- **09_01:** Giai đoạn tiền Vật lí, từ năm ba trăm năm mươi trước Công nguyên đến thế kỉ mười sáu. Người ta quan sát và suy luận chủ quan.
+- **09_02:** Giai đoạn Vật lí cổ điển, từ thế kỉ mười bảy đến cuối thế kỉ mười chín. Người ta dùng phương pháp thực nghiệm.
+- **09_03:** Giai đoạn Vật lí hiện đại, từ cuối thế kỉ mười chín đến nay. Người ta xây dựng mô hình lí thuyết, rồi kiểm chứng bằng thí nghiệm.
+- **10_00:** Đây là bảng các mốc lớn của Vật lí. Năm ba trăm năm mươi trước Công nguyên, A-ri-xtốt cho rằng vật nặng rơi nhanh hơn vật nhẹ. Năm một nghìn sáu trăm, Ga-li-lê làm thí nghiệm về sự rơi ở tháp nghiêng Pi-sa. Năm một nghìn sáu trăm tám mươi bảy, Niu-tơn công bố các nguyên lí toán học của triết học tự nhiên. Năm một nghìn tám trăm ba mươi mốt, Pha-ra-đây tìm ra hiện tượng cảm ứng điện từ. Năm một nghìn chín trăm, Plăng xây dựng thuyết lượng tử. Và năm một nghìn chín trăm lẻ năm, Anh-xtanh xây dựng thuyết tương đối.
+- **10_01:** Như vậy, mỗi bước tiến lớn đều gắn với một cách nghiên cứu mới.
+- **11_00:** Phần ba. Vai trò của Vật lí đối với khoa học, công nghệ và đời sống.
+- **12_00:** Trước hết, Vật lí là cơ sở của khoa học tự nhiên.
+- **12_01:** Khái niệm và định luật vật lí được dùng để giải thích cơ chế của các hiện tượng sinh học, hoá học và thiên văn.
+- **12_02:** Nhiều ngành liên môn đã ra đời, như Vật lí sinh học, Vật lí thiên văn và Hoá lí.
+- **12_03:** Vì vậy, Vật lí được coi là cơ sở của khoa học tự nhiên và công nghệ.
+- **13_00:** Vật lí còn gắn với bốn cuộc cách mạng công nghiệp. Lần một, máy hơi nước, từ nghiên cứu về nhiệt. Lần hai, máy phát điện, từ cảm ứng điện từ. Lần ba, tự động hoá, với bán dẫn và vi mạch. Lần bốn, trí tuệ nhân tạo, rô-bốt, in-tơ-nét và vật liệu na-nô.
+- **13_01:** Mỗi cuộc cách mạng đều bắt đầu từ một thành tựu nghiên cứu Vật lí.
+- **14_00:** Ứng dụng của Vật lí có hai mặt.
+- **14_01:** Về lợi ích, mọi thiết bị em dùng hằng ngày ít nhiều gắn với thành tựu của Vật lí, như đèn, điện thoại, máy chụp X quang.
+- **14_02:** Về rủi ro, nếu dùng sai phương pháp hoặc sai mục đích thì có thể gây ô nhiễm môi trường và huỷ hoại hệ sinh thái.
+- **15_00:** Phần bốn. Phương pháp nghiên cứu, gồm phương pháp thực nghiệm và phương pháp mô hình.
+- **16_00:** Hai nhà khoa học, hai cách tìm câu trả lời. Ai đúng?
+- **16_01:** A-ri-xtốt dùng suy luận. Ông cho rằng vật nặng rơi nhanh hơn. Bốn hòn đá buộc lại sẽ rơi nhanh gấp bốn lần một hòn, như bốn con ngựa kéo xe nhanh gấp bốn lần một con.
+- **16_02:** Ga-li-lê dùng thí nghiệm. Ông thả hai quả cầu kim loại, quả to nặng gấp khoảng mười lần quả nhỏ. Kết quả, hai quả chạm đất cùng lúc.
+- **17_00:** Các em xem câu chuyện thí nghiệm của Ga-li-lê, và trả lời ba câu hỏi. Một, Ga-li-lê nghi ngờ điều gì? Hai, ông làm gì để kiểm tra dự đoán? Ba, kết quả thí nghiệm bác bỏ ý kiến nào?
+- **17_01:** Các em hãy xem video và suy nghĩ câu trả lời nhé.
+- **18_00:** Từ câu chuyện đó, ta có phương pháp thực nghiệm, gồm năm bước. Một, xác định vấn đề cần nghiên cứu. Hai, quan sát và thu thập thông tin. Ba, đưa ra dự đoán. Bốn, thí nghiệm kiểm tra dự đoán. Năm, kết luận. Nếu dự đoán sai, ta đưa ra dự đoán mới rồi làm lại.
+- **18_01:** Điều quyết định đúng sai là kết quả thí nghiệm, không phải uy tín của người nói.
+- **19_00:** Phương pháp thứ hai là phương pháp mô hình. Có ba loại mô hình.
+- **19_01:** Mô hình vật chất là vật thu nhỏ hoặc phóng to của vật thật. Ví dụ, quả địa cầu.
+- **19_02:** Mô hình lí thuyết là ý tưởng đơn giản hoá vật thật. Ví dụ, chất điểm, tia sáng.
+- **19_03:** Mô hình toán học gồm công thức, đồ thị, kí hiệu. Ví dụ, vectơ, hay công thức d bằng v nhân t.
+- **20_00:** Các bước xây dựng mô hình gồm bốn bước. Một, xác định đối tượng cần mô hình hoá. Hai, xây dựng mô hình, tức là giả thuyết. Ba, kiểm tra sự phù hợp của mô hình. Nếu chưa phù hợp thì điều chỉnh mô hình. Bốn, kết luận về mô hình.
+- **20_01:** Mô hình tốt là mô hình khớp với thí nghiệm và thực tế.
+- **21_00:** Luyện tập. Câu một. Đối tượng nghiên cứu chủ yếu của Vật lí là: A, các chất và sự biến đổi chất này thành chất khác. B, các dạng vận động của vật chất và năng lượng. C, sự sống và các cơ thể sống. D, Trái Đất và các hiện tượng thời tiết. Các em hãy suy nghĩ nhé.
+- **21_01:** [dừng] Đáp án là B.
+- **21_02:** A là đối tượng của Hoá học, còn C là của Sinh học.
+- **22_00:** Câu hai. Ai được coi là cha đẻ của phương pháp thực nghiệm? A, A-ri-xtốt. B, Ga-li-lê. C, Niu-tơn. D, Anh-xtanh. Các em hãy suy nghĩ nhé.
+- **22_01:** [dừng] Đáp án là B, Ga-li-lê.
+- **22_02:** Ga-li-lê dùng thí nghiệm để kiểm tra dự đoán về sự rơi.
+- **23_00:** Câu ba. Hai đồ thị bên là mô hình toán học của chuyển động nào? Đồ thị trên cho biết quãng đường theo thời gian. Đồ thị dưới cho biết vận tốc theo thời gian. Các em hãy suy nghĩ nhé.
+- **23_01:** [dừng] Lời giải. Ở đồ thị trên, s tăng tỉ lệ với t.
+- **23_02:** Ở đồ thị dưới, v không đổi theo t.
+- **23_03:** Cả hai đồ thị mô tả chuyển động thẳng đều.
+- **24_00:** Câu bốn. Mỗi ý sau đúng hay sai? Xét các mô hình thường gặp trong Vật lí. Ý a, quả địa cầu là mô hình vật chất của Trái Đất. Ý b, tia sáng là một mô hình lí thuyết. Ý c, phương trình d bằng v nhân t là mô hình vật chất. Ý d, mô hình không khớp với thí nghiệm thì phải điều chỉnh. Các em hãy suy nghĩ nhé.
+- **24_01:** [dừng] Ý a, đúng.
+- **24_02:** Ý b, đúng.
+- **24_03:** Ý c, sai, vì đó là mô hình toán học.
+- **24_04:** Ý d, đúng.
+- **25_00:** Vận dụng. Nước bay hơi nhanh hay chậm phụ thuộc vào gì? Hãy dự đoán tốc độ bay hơi của nước phụ thuộc vào nhiệt độ và gió thế nào, rồi lập phương án thí nghiệm để kiểm tra. Các em hãy suy nghĩ nhé.
+- **25_01:** [dừng] Giải thích. Dự đoán, nước nóng hơn, gió mạnh hơn thì bay hơi nhanh hơn.
+- **25_02:** Phương án: đổ lượng nước bằng nhau vào ba cái đĩa giống nhau.
+- **25_03:** Đĩa một để yên, đĩa hai có quạt, đĩa ba dùng nước ấm. Sau một giờ, cân lại từng đĩa.
+- **25_04:** Lưu ý, mỗi lần so sánh chỉ thay đổi một yếu tố.
+- **26_00:** Cuối cùng, ta tóm tắt cả bài trong một sơ đồ.
+- **26_01:** Đối tượng: vận động của vật chất và năng lượng.
+- **26_02:** Phát triển: ba giai đoạn, tiền Vật lí, cổ điển và hiện đại.
+- **26_03:** Vai trò: Vật lí là cơ sở của khoa học tự nhiên và công nghệ.
+- **26_04:** Phương pháp: phương pháp thực nghiệm có năm bước, phương pháp mô hình có ba loại.
+- **27_00:** Về nhà, các em ghi nhớ hai phương pháp nghiên cứu và các bước của mỗi phương pháp. Sưu tầm tư liệu: thế nào là thành phố thông minh? Đọc trước Bài hai, Các quy tắc an toàn trong phòng thực hành Vật lí. Cảm ơn các em, hẹn gặp lại ở tiết sau!
