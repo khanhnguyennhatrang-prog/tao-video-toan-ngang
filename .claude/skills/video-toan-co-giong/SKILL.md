@@ -46,9 +46,15 @@ python3 <thư mục skill>/scripts/trich_pptx.py bai.pptx <thư mục tạm>/anh
 
 2. Viết `bai_hoc/loi_doc_<bai>.md`, gửi và **chờ người dùng duyệt** (không bỏ bước này, kể cả khi giọng miễn phí). Bài dài hơn 10 phút (khoảng 9000 ký tự) thì đề nghị chia hai video. Với ví dụ, bài tập: "đề + gợi ý" và "lời giải" là hai đoạn; đoạn giải mở đầu bằng "Lời giải", "Đáp án" hoặc "Đáp số" để khung tự dừng 2 giây.
    Slide thiếu đề bài (chỉ có lời giải): viết đề theo SGK để đọc và hiện đủ, và **nói rõ cho người dùng đối chiếu**.
+   Những điều rút ra từ các bài đã làm:
+   - Slide không có gợi ý thì tự viết (không lộ đáp án), và nói rõ cho người dùng.
+   - Slide ghi "Trả lời" hoặc "Giải" thì lời đọc vẫn mở đầu "Lời giải" hoặc "Đáp án", nếu không sẽ không dừng 2 giây.
+   - Hình, bảng trên slide có sẵn đáp án (vận tốc đã tính, ô Đ/S): chỉ cho hiện ở đoạn giải (`bang_giai`, `hinh_o` đoạn giải).
+   - Vectơ viết `⟨AB⟩`, `⟨v_a⟩`; không chép kí hiệu từ `trich_pptx.py` (mất mũi tên), đối chiếu ảnh slide. Lời đọc viết "vectơ A B".
+   - Hình slide có chữ hiện lỗi kiểu "v_a" thì vẽ đè nhãn bằng PIL lên ảnh đã cắt.
 3. Cắt hình bằng `scripts/cat_hinh.py`, rồi viết `bai_hoc/<bai>.py` theo `references/khung_ppt.md`, ưu tiên khối ghép sẵn (`trang_bia`, `de_giai`, `buoc`, `trac_nghiem`, `trang_ket`).
 4. Khung slide khác (màu, chân trang, vị trí tiêu đề) thì sửa trong `khung_ppt.py`.
-5. Xem thử (trong `bai_hoc`, bằng Python có manim), rồi mở các ảnh `luoi*.png`; sửa xong chỉ dựng lại slide đó:
+5. Xem thử (trong `bai_hoc`, bằng Python có manim), rồi mở các ảnh `luoi*.png`; sửa xong chỉ dựng lại slide đó (số là thứ tự màn hình, lệch số trang nếu có trang tách đôi):
 
 ```bash
 python <thư mục skill>/scripts/xem_thu.py <bai>.py <Lop> loi_doc_<bai>.md giong_<bai> <thư mục tạm>/thu 14,17
@@ -114,7 +120,7 @@ gh api -X POST repos/<chủ>/<kho>/actions/workflows/dung_video.yml/dispatches -
 ```
 
 Chờ workflow bằng một lệnh Bash chạy nền (lặp `gh api .../actions/runs/<id>` mỗi 60 giây tới khi `completed`),
-không hỏi liên tục. Mỗi video 7–8 phút dựng khoảng 10–15 phút. Trong nhật ký, dòng `::error::Video hon 50 MB` là
+không hỏi liên tục. Mỗi video 7–8 phút dựng khoảng 10–15 phút; hai phần chạy song song được. Trong nhật ký, dòng `::error::Video hon 50 MB` là
 chữ của script được in lại, không phải lỗi; xem `conclusion` và dòng `ls -l` của tệp mp4.
 
 ## 6. Sau mỗi video

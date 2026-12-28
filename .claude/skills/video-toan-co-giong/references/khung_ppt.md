@@ -41,6 +41,7 @@ class TenBai(BaiGiang):
 | `trang_bia(chuong, so_bai, ten, nguon, [4 mục tiêu], anh_bia, cum_chuong, cum_bai)` | trang bìa, 1 đoạn |
 | `trang_ket([(cụm, chữ)])` | trang dặn dò + cảm ơn, 1 đoạn |
 | `hinh_o(đoạn, cụm, tep, o)` | khung trắng + ảnh, trả một sự kiện (thêm bằng `ev.append`) |
+| `bang_giai(d, (x, y, [cột]), đầu, [(cụm đề, cụm giải, [ô])], số_cột_đề, co, mau, cao)` | pt; bảng có đáp án: cột đề hiện ở đoạn d, ô đáp án hiện ở đoạn d + 1 |
 | `so_do(gốc, [(cụm, tên, màu, [dòng])] * 3 hoặc 4, cụm_gốc)` | sơ đồ tổng kết: ô gốc, các thẻ, mũi tên (cộng thêm `khung`) |
 | `hinh(tep, o)` | ảnh `hinh/<tep>.png` vào ô o |
 | `bang(x, y, cột, đầu, hàng, co=20, cao=None, mau)` | px; trả `(tiêu_đề, [[(nền, chữ)...]...])`, không tự co |

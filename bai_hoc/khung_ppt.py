@@ -278,6 +278,21 @@ def bang(x, y, cot, dau, hang, co=20, cao=None, mau=XANH):
     return tieu, ds
 
 
+def bang_giai(d, o, dau, hang, so_cot_de, co=19, mau=XANH, cao=40):
+    """Bảng tại (x, y, các cột) tính bằng pt. Đề hiện ở đoạn d, các ô đáp án hiện ở đoạn d + 1.
+
+    hang = [(cụm đề, cụm giải, [chữ các ô])].
+    """
+    x, y, cot = o
+    tieu, ds = bang(*pt(x, y), pt(*cot), dau, [h[2] for h in hang], co, cao, mau)
+    ev = [(d, hang[0][0], tieu)]
+    for (cum_de, cum_giai, _), o_hang in zip(hang, ds):
+        nen = VGroup(*[VGroup(*c) for c in o_hang[:so_cot_de]], *[c[0] for c in o_hang[so_cot_de:]])
+        ev.append((d, cum_de, nen))
+        ev.append((d + 1, cum_giai, VGroup(*[c[1] for c in o_hang[so_cot_de:]])))
+    return ev
+
+
 def khung_hinh(o):
     return hop(*pt(*o))
 
@@ -379,7 +394,7 @@ def hinh_o(d, cum, tep, o):
 def so_do(goc, cot, cum_goc, d=0, co=21):
     """Sơ đồ tổng kết: ô gốc và 3-4 thẻ có mũi tên. cot = [(cụm, tên, màu, [dòng])]."""
     n = len(cot)
-    w_goc = rong_px(goc, 18, True) * 3 / 4 + 45  # pt
+    w_goc = max(rong_px(goc, 18, True) * 3 / 4 + 45, 300)  # pt; ô hẹp quá thì mũi tên ngoài bị hở
     ev = [(d, cum_goc, VGroup(hop(*pt(480 - w_goc / 2, 94, w_goc, 43), "#0F172A", "#0F172A"),
                               chu(goc, 640, 154, 18, WHITE, True)))]
     w = (881 - 12 * (n - 1)) / n

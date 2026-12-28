@@ -19,21 +19,6 @@ def muc(d, ds):
     return [(d, c, s) for c, s in ds]
 
 
-def bang_giai(d, o, dau, hang, so_cot_de, co=19, mau=XANH, cao=40):
-    """Bảng tại (x, y, các cột) tính bằng pt. Đề hiện ở đoạn d, các ô đáp án hiện ở đoạn d + 1.
-
-    hang = [(cụm đề, cụm giải, [chữ các ô])].
-    """
-    x, y, cot = o
-    tieu, ds = bang(*pt(x, y), pt(*cot), dau, [h[2] for h in hang], co, cao, mau)
-    ev = [(d, hang[0][0], tieu)]
-    for (cum_de, cum_giai, _), o_hang in zip(hang, ds):
-        nen = VGroup(*[VGroup(*c) for c in o_hang[:so_cot_de]], *[c[0] for c in o_hang[so_cot_de:]])
-        ev.append((d, cum_de, nen))
-        ev.append((d + 1, cum_giai, VGroup(*[c[1] for c in o_hang[so_cot_de:]])))
-    return ev
-
-
 # ---------- Phần 1 ----------
 def s1():
     return trang_bia("CHƯƠNG IV: VECTƠ", "BÀI 8 – PHẦN 1",
@@ -329,7 +314,7 @@ def s18():
 
 def s19():
     ev = [(0, "Tổng kết", khung(19, "TỔNG KẾT", "Sơ đồ tổng kết bài học", TIM))]
-    return ev + so_do("\u2003" * 6 + "VECTƠ" + "\u2003" * 6, [
+    return ev + so_do("VECTƠ", [
         ("Khái niệm", "KHÁI NIỆM", XANH, ["• Đoạn thẳng có hướng.", "• Độ dài |⟨AB⟩| = AB."]),
         ("Cùng phương", "CÙNG PHƯƠNG", NGOC, ["• Giá song song hoặc trùng nhau.", "• Khi đó cùng hướng hoặc ngược hướng."]),
         ("Bằng nhau:", "BẰNG NHAU", CAM, ["• Cùng hướng và cùng độ dài.", "• ABCD là hình bình hành: ⟨AB⟩ = ⟨DC⟩."]),
