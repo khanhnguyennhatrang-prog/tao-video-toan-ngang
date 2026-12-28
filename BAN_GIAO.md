@@ -45,6 +45,7 @@ Chi tiết ở skill `.claude/skills/video-toan-co-giong/`. Những điều skil
 - **Toán 10, Bài 5: Giá trị lượng giác 0°–180°** (`gtlg_p1`, `gtlg_p2`, tệp `gtlg.py`, giọng nam, có nhạc nền và âm thanh hiệu ứng): đã gửi Telegram ngày 26/12 (bản sửa tiếng: run 51975265818, 51975268253), mã đã gộp vào `main`, chưa có phản hồi. Slide 7 gốc ghi sai 20°13′7″, video sửa thành 6″.
 - **Toán 10, Bài 6: Hệ thức lượng trong tam giác** (`htl_p1`, `htl_p2`, tệp `htl.py`, giọng nam, có nhạc nền và âm thanh hiệu ứng): đã gửi Telegram ngày 28/12 (run 52290499698, 52290503108, mỗi run 14–16 phút), chưa có phản hồi. Video phần 1 đã gửi bị xén chữ đỉnh A, B ở hình Luyện tập 1 và 2 (trang 5, 8); đã sửa hình, dựng lại và gửi (run 52294504367, tiêu đề ghi "bản sửa hình"). Mã đã gộp vào `main`. Chi tiết: `Bàn giao b6 - Hệ thức lượng.md`.
 - **Toán 10, Bài 7: Giải tam giác và ứng dụng thực tế** (`gtg_p1`, `gtg_p2`, tệp `gtg.py`, giọng nam, có nhạc nền và âm thanh hiệu ứng): đã gửi Telegram ngày 28/12 (run 52297421437, 52297424743), chưa có phản hồi. Đề bài 3.10, 3.11 viết theo trí nhớ SGK, cần người dùng đối chiếu. Mã đã gộp vào `main`. Chi tiết: `Bàn giao b7 - Giải tam giác và ứng dụng thực tế.md`.
+- **Toán 10, Bài 8: Các khái niệm mở đầu về vectơ** (`vecto_p1`, `vecto_p2`, tệp `vecto.py`, giọng nam, có nhạc nền và âm thanh hiệu ứng): đã gửi Telegram ngày 28/12 (run 52301152897, 52301156639), chưa có phản hồi. Khung có thêm kí hiệu vectơ `⟨AB⟩`. Nhánh `claude/elegant-meitner-7fki93`, **chưa gộp vào `main`**.
 - **Âm thanh chuyển cảnh, chuyển câu:** đặt `hieu_ung = True` trong lớp bài (`am_hieu_ung.py`, tự tổng hợp).
 - **Toán 10, Bài 4: Hệ bất phương trình bậc nhất hai ẩn** (`he_bpt_p1`, `he_bpt_p2`, chung `he_bpt.py`, giọng nam, có nhạc nền): đã gửi Telegram ngày 26/12 (run 51954972285, 51954974306, mỗi run khoảng 17 phút). Chờ người dùng xem; mã đã gộp vào `main`. Dựng trước khi tắt bộ đệm Manim, nhưng nhật ký không có cảnh nào lấy từ đệm nên không bị mất giọng. Chia hai video thì đặt `bia`/`ket` = False ở lớp `BaiGiang`.
 - `dau_vao/Sample.tex` (đề 22 câu): đã gửi vào bot, chạy khoảng 38 phút. Chưa có nhận xét; chưa rà toán trong đề.
@@ -115,6 +116,7 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools whee
 - Commit và đẩy trước khi kết thúc lượt.
 
 ## Việc đang chờ
+- Bài 8: chờ người dùng xem hai video và quyết định gộp vào `main`.
 - Bài 7: chờ người dùng xem hai video và đối chiếu đề 3.10, 3.11 với SGK.
 - Bài 6: chờ người dùng xem hai video.
 - Bài 3: chờ người dùng xem hai video.
