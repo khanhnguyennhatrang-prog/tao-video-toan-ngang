@@ -61,6 +61,8 @@ _HE_SO = {}
 
 def rong_px(s, co, dam=False):
     """Bề rộng (px) của một chuỗi khi vẽ bằng Manim, ước lượng bằng PIL."""
+    s = re.sub(r"⟨([^⟩]*)⟩", lambda m: m[1].replace("_", ""), s)
+    s = s.replace("⟨", "").replace("⟩", "")
     if dam not in _HE_SO:
         mau = "Mệnh đề là câu khẳng định đúng hoặc sai"
         t = Text(mau, font=FONT, font_size=96, weight=BOLD if dam else NORMAL)
@@ -111,8 +113,47 @@ def ve_dong(dong, co, mau, dam):
                 khoang = f"[{len(chuoi)}:{len(chuoi) + len(a)}]"
                 t2c[khoang], t2w[khoang] = c, BOLD
             chuoi += a
-    return Text(chuoi, font=FONT, font_size=96, color=mau, weight=BOLD if dam else NORMAL,
-                t2c=t2c, t2w=t2w).scale(co / 96)
+    # ⟨AB⟩: vectơ, vẽ mũi tên phía trên; bỏ dấu ngoặc và dời các khoảng tô màu theo
+    vec, sach, moi, mo, duoi, trong = [], "", [], 0, [], False
+    for ky_tu in chuoi:
+        moi.append(len(sach))
+        if ky_tu == "⟨":
+            mo, trong = len(sach), True
+        elif ky_tu == "⟩":
+            vec.append((mo, len(sach)))
+            trong = False
+        elif ky_tu == "_" and trong:  # ⟨v_a⟩: chữ sau "_" là chỉ số dưới
+            duoi.append(len(sach))
+        else:
+            sach += ky_tu
+    moi.append(len(sach))
+    doi = lambda k: "[%d:%d]" % tuple(moi[int(v)] for v in k[1:-1].split(":"))
+    t2c, t2w = {doi(k): v for k, v in t2c.items()}, {doi(k): v for k, v in t2w.items()}
+    t = Text(sach, font=FONT, font_size=96, color=mau, weight=BOLD if dam else NORMAL,
+             t2c=t2c, t2w=t2w, disable_ligatures=bool(vec)).scale(co / 96)
+    t.vec = []
+    for k in duoi:
+        if len(t) != len(sach):
+            k = len(sach[:k].replace(" ", ""))
+        g = t[k]
+        g.scale(0.75, about_edge=DL).shift(DOWN * D(co * 0.16))
+    for a, b in vec:
+        if len(t) != len(sach):  # Manim bỏ khoảng trắng khỏi danh sách nét chữ
+            a, b = (len(sach[:k].replace(" ", "")) for k in (a, b))
+        t.vec.append(list(t)[a:b])
+    return t
+
+
+def mui_ten(cac, co):
+    """Mũi tên trên đầu một cụm chữ (kí hiệu vectơ)."""
+    trai = min(g.get_left()[0] for g in cac)
+    phai = max(g.get_right()[0] for g in cac) + D(co * 0.06)
+    y = max(g.get_top()[1] for g in cac) + D(co * 0.17)
+    mau, day = cac[0].get_color(), max(1.2, co * 0.09)
+    dau = D(co * 0.2)
+    return VGroup(Line([trai, y, 0], [phai, y, 0], color=mau, stroke_width=day),
+                  VMobject(color=mau, stroke_width=day).set_points_as_corners(
+                      [[phai - dau, y + dau * 0.6, 0], [phai, y, 0], [phai - dau, y - dau * 0.6, 0]]))
 
 
 def khoi(s, co, rong, mau=MUC, dam=False, giua=False):
@@ -128,6 +169,8 @@ def khoi(s, co, rong, mau=MUC, dam=False, giua=False):
         x = D(rong / 2) - t.width / 2 if giua else 0
         t.shift(RIGHT * (x - t.get_left()[0]))
         nhom.add(t)
+        for chu_vec in t.vec:
+            nhom.add(mui_ten(chu_vec, co))
         y += co * 1.5
     nhom.cao = y + co * 0.15
     return nhom

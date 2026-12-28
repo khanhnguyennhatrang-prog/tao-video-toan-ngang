@@ -49,6 +49,7 @@ class TenBai(BaiGiang):
 | `tron`, `bau_duc`, `ven`, `truc` | hình tròn, elip, biểu đồ Ven, trục số |
 
 Màu: `XANH NGOC CAM TIM LUC DO MUC XAM VANG`. Tô chữ: `{r:..} {g:..} {b:..} {o:..} {n:..} {t:..}`.
+Vectơ: `⟨AB⟩` vẽ mũi tên trên đầu; `⟨v_a⟩` thêm chỉ số dưới (một ký tự).
 
 `trac_nghiem` tự thu chữ khi đề dài hai dòng hoặc phương án không vừa một dòng.
 
