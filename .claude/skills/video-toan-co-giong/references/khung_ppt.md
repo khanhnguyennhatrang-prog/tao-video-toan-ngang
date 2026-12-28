@@ -18,7 +18,9 @@ def s2():                                   # mỗi màn hình một hàm, trả
 class TenBai(BaiGiang):
     slide, so_doan = [s1, s2], [1, 3]       # số đoạn lời của từng màn hình
     loi_doc, giong = "loi_doc_<bai>.md", "giong_<bai>"
-    bia, ket = True, True                   # chia hai video: phần 1 ket=False, phần 2 bia=False
+    bia, ket = True, None                   # chia hai video: phần 1 ket=False; phần 2 bia=False, ket=True
+    trang_dau = 1                           # chia theo trang: số trang của slide đầu (phần 2)
+    hieu_ung = False                        # âm thanh chuyển cảnh, chuyển câu
 ```
 
 - `đoạn`: thứ tự đoạn lời trong màn hình (từ 0). `cụm`: chữ có trong đoạn lời, phần tử hiện lúc đọc tới đó.
@@ -47,6 +49,8 @@ class TenBai(BaiGiang):
 Màu: `XANH NGOC CAM TIM LUC DO MUC XAM VANG`. Tô chữ: `{r:..} {g:..} {b:..} {o:..} {n:..} {t:..}`.
 
 Đoạn lời ngay trước đoạn mở đầu bằng "Lời giải", "Đáp án", "Đáp số" được dừng 2 giây.
+
+Đồ thị, miền nghiệm tự vẽ: hàm `mp()` trong `bai_hoc/bpt_hai_an.py`.
 
 ## Lệnh
 

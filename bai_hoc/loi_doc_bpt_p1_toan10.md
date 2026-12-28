@@ -1,0 +1,25 @@
+Chào các em. Chương hai, bất phương trình và hệ bất phương trình bậc nhất hai ẩn. Bài ba, bất phương trình bậc nhất hai ẩn, môn Toán mười, bộ sách Kết nối tri thức. Mục tiêu một: nhận biết bất phương trình bậc nhất hai ẩn. Mục tiêu hai: kiểm tra một cặp số có là nghiệm hay không. Mục tiêu ba: biểu diễn miền nghiệm trên mặt phẳng toạ độ. Mục tiêu bốn: vận dụng vào bài toán thực tiễn.
+
+Hoạt động một, mở đầu. Rạp chiếu phim có phải bù lỗ không? Nhân ngày Quốc tế Thiếu nhi mùng một tháng sáu, một rạp chiếu phim bán hai loại vé. Loại một, cho trẻ từ sáu đến mười ba tuổi, giá năm mươi nghìn đồng một vé. Loại hai, cho người trên mười ba tuổi, giá một trăm nghìn đồng một vé. Để không phải bù lỗ, tiền vé phải đạt tối thiểu hai mươi triệu đồng. Câu hỏi: số lượng vé bán được trong những trường hợp nào thì rạp chiếu phim phải bù lỗ? Gợi ý: hãy gọi số vé mỗi loại là x và y, rồi viết biểu thức tính số tiền thu được. Ta sẽ giải đầy đủ ở Ví dụ năm.
+
+Phần một, bất phương trình bậc nhất hai ẩn. Hoạt động một: gọi x, y là số vé loại một, loại hai bán được. Số tiền thu được là năm mươi x cộng một trăm y, đơn vị nghìn đồng. Câu a: tiền vé đạt tối thiểu hai mươi triệu đồng, tức là năm mươi x cộng một trăm y lớn hơn hoặc bằng hai mươi nghìn. Câu b: tiền vé nhỏ hơn hai mươi triệu đồng, tức là năm mươi x cộng một trăm y nhỏ hơn hai mươi nghìn. Khái niệm: bất phương trình bậc nhất hai ẩn x, y có dạng tổng quát là a x cộng b y nhỏ hơn hoặc bằng c. Ngoài ra còn các dạng lớn hơn hoặc bằng, nhỏ hơn, lớn hơn. Trong đó a, b, c là các số thực đã cho, a và b không đồng thời bằng không.
+
+Ví dụ một. Trong hai bất phương trình sau, bất phương trình nào là bất phương trình bậc nhất hai ẩn? Thứ nhất: hai x cộng ba y nhỏ hơn một. Thứ hai: hai x bình phương cộng ba y nhỏ hơn một. Gợi ý: hãy đối chiếu với dạng tổng quát, chú ý bậc của x và y.
+
+Lời giải. Hai x cộng ba y nhỏ hơn một là bất phương trình bậc nhất hai ẩn. Hai x bình phương cộng ba y nhỏ hơn một thì không phải, vì có chứa x bình phương.
+
+Nghiệm của bất phương trình bậc nhất hai ẩn. Cặp số x không, y không được gọi là một nghiệm của bất phương trình a x cộng b y nhỏ hơn hoặc bằng c, nếu bất đẳng thức a x không cộng b y không nhỏ hơn hoặc bằng c là đúng. Hoạt động hai. Với cặp một trăm, một trăm: số tiền là mười lăm nghìn, nhỏ hơn hai mươi nghìn, nên rạp phải bù lỗ. Với cặp một trăm năm mươi, một trăm năm mươi: số tiền là hai mươi hai nghìn năm trăm, lớn hơn hai mươi nghìn, nên rạp không phải bù lỗ.
+
+Ví dụ hai. Cho bất phương trình x cộng hai y lớn hơn năm. Cặp số nào sau đây là nghiệm? Câu a: cặp ba, bốn. Câu b: cặp không, âm một. Gợi ý: thay từng cặp số vào vế trái rồi so sánh với năm.
+
+Lời giải. Câu a: ba cộng hai nhân bốn bằng mười một, lớn hơn năm, nên cặp ba, bốn là nghiệm. Câu b: không cộng hai nhân âm một bằng âm hai, nhỏ hơn năm, nên cặp không, âm một không là nghiệm.
+
+Luyện tập một. Cho bất phương trình x cộng hai y lớn hơn hoặc bằng không. Câu a: hãy chỉ ra ít nhất hai nghiệm của bất phương trình. Câu b: với y bằng không, có bao nhiêu giá trị của x thoả mãn bất phương trình? Gợi ý: câu a, chọn vài cặp số đơn giản rồi thử. Câu b, thay y bằng không và xem điều kiện còn lại của x.
+
+Lời giải. Câu a: chẳng hạn cặp không, một và cặp hai, ba. Câu b: khi y bằng không thì x lớn hơn hoặc bằng không, nên có vô số giá trị của x. Nhận xét: bất phương trình bậc nhất hai ẩn luôn có vô số nghiệm.
+
+Phần hai, biểu diễn miền nghiệm. Hoạt động ba. Đường thẳng d, có phương trình hai x trừ y bằng bốn, chia mặt phẳng toạ độ thành hai nửa mặt phẳng. Câu a: ba điểm O không không, A âm một ba, B âm hai âm hai có cùng nằm trong một nửa mặt phẳng bờ d không? Hãy tính hai x trừ y rồi so sánh với bốn. Câu b: hỏi tương tự với hai điểm C ba một và D bốn âm một. Gợi ý: lập bảng, thay toạ độ từng điểm vào biểu thức hai x trừ y.
+
+Lời giải. Tại điểm O, giá trị bằng không. Tại A, bằng âm năm. Tại B, bằng âm hai. Cả ba đều nhỏ hơn bốn. Tại C, giá trị bằng năm. Tại D, bằng chín. Cả hai đều lớn hơn bốn. Vậy O, A, B cùng thuộc một nửa mặt phẳng, còn C, D cùng thuộc nửa mặt phẳng kia. Nhận xét: các điểm cùng nửa mặt phẳng bờ d cho giá trị hai x trừ y cùng nhỏ hơn hoặc cùng lớn hơn bốn.
+
+Miền nghiệm và cách biểu diễn. Tập hợp các điểm có toạ độ là nghiệm của bất phương trình a x cộng b y nhỏ hơn hoặc bằng c gọi là miền nghiệm của bất phương trình đó. Tính chất: đường thẳng d, a x cộng b y bằng c, chia mặt phẳng thành hai nửa. Một nửa gồm các điểm thoả mãn a x cộng b y lớn hơn c, nửa còn lại thoả mãn a x cộng b y nhỏ hơn c, không kể bờ d. Bước một: vẽ đường thẳng d trên mặt phẳng toạ độ. Bước hai: lấy một điểm M không, không thuộc d, tính giá trị vế trái tại đó rồi so sánh với c. Bước ba: nếu giá trị nhỏ hơn c thì miền nghiệm là nửa mặt phẳng chứa M không. Nếu lớn hơn c thì miền nghiệm là nửa mặt phẳng không chứa M không. Mẹo chọn điểm: nếu c khác không, chọn gốc toạ độ O. Nếu c bằng không, chọn điểm một không hoặc điểm không một. Với dấu nhỏ hơn hoặc lớn hơn, ta bỏ đường thẳng d và vẽ d bằng nét đứt. Hẹn gặp lại các em ở phần hai.

@@ -301,4 +301,4 @@ class HeBPT2(BaiGiang):
     slide = [s8, s9, s10, s11, s12, s13, s14]
     so_doan = [2, 2, 4, 2, 4, 1, 1]
     loi_doc, giong = "loi_doc_he_bpt_toan10_p2.md", "giong_he_bpt_p2"
-    bia = False
+    bia, ket = False, True

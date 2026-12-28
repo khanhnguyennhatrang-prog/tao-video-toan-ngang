@@ -113,3 +113,5 @@ Nếu kho có `.github/workflows/dung_video.yml`, người dùng tự làm đư�
 ## 7. Khi đăng
 
 Gợi ý người dùng gắn nhãn giọng AI trên YouTube và Facebook, và kiểm tra gói giọng đọc có cho dùng thương mại không. Chính sách thay đổi, nên tra lại khi được hỏi.
+
+**Luôn dựng với `--disable_caching`** (hoặc `config.disable_caching = True`): Manim lấy cảnh từ bộ đệm thì bỏ luôn âm thanh thêm ngay sau đó, làm mất giọng từng đoạn dài.

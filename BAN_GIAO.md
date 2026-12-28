@@ -30,6 +30,8 @@ Chi tiết ở skill `.claude/skills/video-toan-co-giong/`. Những điều skil
 
 ## Làm video từ PPTX
 - Khung dùng chung: `bai_hoc/khung_ppt.py`. Bảng tra: `.claude/skills/video-toan-co-giong/references/khung_ppt.md` (đọc bảng này, không đọc mã). Mẫu bài mới nhất: `bai_hoc/he_bpt.py`.
+- Bài có miền nghiệm, đồ thị đường thẳng: xem hàm `mp()` trong `bai_hoc/bpt_hai_an.py`. Đổi PPTX sang PDF bằng `soffice` để xem hình slide.
+- Chia một bài thành hai video: hai lớp cùng tệp, lớp sau đặt `trang_dau`; mỗi phần một mục trong `bai.json`.
 - `scripts/trich_pptx.py` trích chữ gọn; `scripts/xem_thu.py` dựng thử bằng giọng câm và báo tràn chữ.
 - Lệnh cụ thể nằm trong skill.
 
@@ -39,7 +41,10 @@ Chi tiết ở skill `.claude/skills/video-toan-co-giong/`. Những điều skil
 - **Toán 10, Bài 1: Mệnh đề** (bản theo PPT 21 slide, 720p, giọng nam): người dùng nhận xét "tạm thời ổn". Làm trước khi có quy ước dừng 2 giây và nhạc nền.
 - **Toán 10, Bài 2: Tập hợp** (`tap_hop`, giọng nam, có nhạc nền): video đã gửi Telegram, mã đã gộp vào `main`.
 - **Câu 20, hợp lực ba lực** (`cau20`, đáp số 124 N, giọng nam, có nhạc nền): đã gửi Telegram ngày 26/12 (run 51943073430). Người dùng chưa phản hồi. Mã đã gộp vào `main`.
-- **Toán 10, Bài 4: Hệ bất phương trình bậc nhất hai ẩn** (`he_bpt_p1`, `he_bpt_p2`, chung `he_bpt.py`, giọng nam, có nhạc nền): đã gửi Telegram ngày 26/12 (run 51954972285, 51954974306, mỗi run khoảng 17 phút). Chờ người dùng xem. Đang ở nhánh `claude/intelligent-bardeen-mrmtla`, chưa gộp. Chia hai video thì đặt `bia`/`ket` = False ở lớp `BaiGiang`.
+- **Toán 10, Bài 3: Bất phương trình bậc nhất hai ẩn** (`bpt_p1`, `bpt_p2`, cùng tệp `bpt_hai_an.py`, giọng nam, có nhạc nền): đã gửi Telegram ngày 26/12, chưa có phản hồi. Mã đã gộp vào `main`. Có hàm `mp()` vẽ miền nghiệm trên mặt phẳng toạ độ; chia nhiều video dùng `trang_dau`.
+- **Toán 10, Bài 5: Giá trị lượng giác 0°–180°** (`gtlg_p1`, `gtlg_p2`, tệp `gtlg.py`, giọng nam, có nhạc nền và âm thanh hiệu ứng): đã gửi Telegram ngày 26/12 (bản sửa tiếng: run 51975265818, 51975268253), mã đã gộp vào `main`, chưa có phản hồi. Slide 7 gốc ghi sai 20°13′7″, video sửa thành 6″.
+- **Âm thanh chuyển cảnh, chuyển câu:** đặt `hieu_ung = True` trong lớp bài (`am_hieu_ung.py`, tự tổng hợp).
+- **Toán 10, Bài 4: Hệ bất phương trình bậc nhất hai ẩn** (`he_bpt_p1`, `he_bpt_p2`, chung `he_bpt.py`, giọng nam, có nhạc nền): đã gửi Telegram ngày 26/12 (run 51954972285, 51954974306, mỗi run khoảng 17 phút). Chờ người dùng xem; mã đã gộp vào `main`. Dựng trước khi tắt bộ đệm Manim, nhưng nhật ký không có cảnh nào lấy từ đệm nên không bị mất giọng. Chia hai video thì đặt `bia`/`ket` = False ở lớp `BaiGiang`.
 - `dau_vao/Sample.tex` (đề 22 câu): đã gửi vào bot, chạy khoảng 38 phút. Chưa có nhận xét; chưa rà toán trong đề.
 - Mọi tệp bài học nằm trong `bai_hoc/`. Đường dẫn trong `bai.json` tính từ `bai_hoc/`.
 - **Video tự động:** tải tệp vào `dau_vao/` trên `main` thì `video_tu_dong.yml` dựng và gửi Telegram, không tốn token. Cách viết: `dau_vao/HUONG_DAN.md`.
@@ -92,6 +97,8 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools whee
 
 ## Trên GitHub
 - Phiên Claude không tải được Artifacts (máy chủ blob bị chặn), nên kiểm tra hình bằng `xem_thu.py` trước khi chạy workflow.
+- **Lỗi mất giọng (đã sửa 26/12):** bộ đệm Manim làm rớt âm thanh. Đã tắt bộ đệm. Video dựng trước đó (Tập hợp, Bài 3, câu 20...) có thể cũng bị, dựng lại là hết.
+- Bài 3 (26/12): hai lượt chạy song song, mỗi lượt khoảng 15–20 phút, không lỗi.
 - Tạo giọng AI hay lỗi rồi tự thử lại: bài Tập hợp (64 đoạn) mất 37 phút, cả lần chạy khoảng 53 phút.
 - Bot Telegram gửi tối đa 50 MB (Premium không nâng được). Video trên 40 MB được nén.
 - Chỉ bước gửi Telegram lỗi thì chạy lại với `gui_lai` = số run cũ, không dựng lại. Video trong Artifacts giữ 14 ngày.
@@ -106,6 +113,7 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools whee
 - Commit và đẩy trước khi kết thúc lượt.
 
 ## Việc đang chờ
+- Bài 3: chờ người dùng xem hai video.
 - Người dùng xem lại câu 3 HK1 nếu cần; sửa chữ đè, tràn mép khi họ báo.
 - Chưa rõ người dùng thấy âm lượng nhạc nền của bài Tập hợp thế nào.
 
@@ -121,3 +129,24 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools whee
 ## Lưu ý repo này
 - Chỉ có video ngang. Tùy chọn `huong` đã bỏ.
 - Chưa chép file mẫu `dau_vao/*.txt`, `*.tex`, `*.pdf`: đẩy các file này lên `main` sẽ chạy `video_tu_dong.yml` và gửi Telegram ngay.
+
+## Luồng quay slide (không dùng Manim) — bàn giao phiên 26/12
+
+**Đã có trên `main`:**
+- Skill `.claude/skills/tao-video-tu-html/`: PPTX hoặc HTML bấm từng ý thành MP4 ngang, có lời đọc và tiếng động. PPTX dùng `scripts/pptx_video.py`.
+- Workflow `video_slide.yml`: tải `TEN.pptx` + `TEN.md` vào `dau_vao_slide/` thì dựng bằng giọng edge-tts và gửi Telegram. Thiếu `.md` thì gửi bản lời mẫu. Cách viết: `dau_vao_slide/HUONG_DAN.txt`.
+- Dừng 2 giây trước lời giải: tự nhận ý mở đầu bằng Lời giải/Giải/Trả lời/Đáp án/✓, chỗ khác ghi `[dừng]`.
+- Luồng slide chưa có nhạc nền.
+
+**Bài 5 quay slide (run 51984273508, 115 đoạn): người dùng nhận xét "rất tệ".** Chưa rõ tệ ở giọng, hình hay khớp lời: hỏi trước khi làm lại.
+- Lỗi đã biết: trang 7 ghi 20°13′7″, đúng là 6″. Lời đọc đoạn `07_06` cũng đọc "bảy giây". Bản Manim đã sửa thành 6″, bản slide chưa sửa.
+- Gửi Telegram mất kết nối 3 lần (mỗi lần khoảng 10 phút), cả lượt 58 phút; người dùng có thể nhận trùng video.
+
+**Bài 1 quay slide:** dựng trong phiên bằng giọng nhân bản (Vbee), 151 đoạn, hơn 15 phút. Giọng nhân bản chỉ dùng khi người dùng cho phép, hỏi lại mỗi bài; không ghi mã giọng vào kho công khai.
+
+**Người dùng chọn giữ kho công khai.** Cả `tao-video-toan-ngang` và `tao-video-toan-doc` đều công khai.
+
+**Còn dở:**
+- Xoá nhánh thử `claude/thu-luong-pptx` trên GitHub (phiên Claude không xoá được).
+- Hai tệp `manim-toan-ngang.skill`, `manim-toan-doc.skill` đã gửi để người dùng tự lưu lên claude.ai, chưa rõ đã lưu chưa.
+- Bản plugin `tao-video-tu-html` trên tài khoản chưa có tính năng dừng 2 giây.
