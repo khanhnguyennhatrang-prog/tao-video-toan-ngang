@@ -52,13 +52,21 @@ python3 <thư mục skill>/scripts/trich_pptx.py bai.pptx <thư mục tạm>/anh
    - Hình, bảng trên slide có sẵn đáp án (vận tốc đã tính, ô Đ/S): chỉ cho hiện ở đoạn giải (`bang_giai`, `hinh_o` đoạn giải).
    - Vectơ viết `⟨AB⟩`, `⟨v_a⟩`; không chép kí hiệu từ `trich_pptx.py` (mất mũi tên), đối chiếu ảnh slide. Lời đọc viết "vectơ A B".
    - Hình slide có chữ hiện lỗi kiểu "v_a" thì vẽ đè nhãn bằng PIL lên ảnh đã cắt.
+   - Một trang có ba bài tập trở lên: tách hai màn hình cùng số trang.
+   - Hình vẽ sẵn mũi tên tổng, hiệu hay điểm cần tìm cũng là đáp án: chỉ hiện ở đoạn giải.
+   - Slide chỉ có lời giải nhưng trang chật: để đề và lời giải cùng chỗ, thẻ giải ở đoạn sau vẽ đè lên thẻ đề (mẫu `s12` trong `tong_hieu.py`).
+   - Số có dấu cách ("22 148 N") có thể bị ngắt đôi ở cuối dòng: tách câu thành hai dòng trong thẻ.
+   - Công thức hay nhận xét trên slide chưa đúng về toán: giữ theo slide, nói rõ cho người dùng khi gửi lời đọc.
 3. Cắt hình bằng `scripts/cat_hinh.py`, rồi viết `bai_hoc/<bai>.py` theo `references/khung_ppt.md`, ưu tiên khối ghép sẵn (`trang_bia`, `de_giai`, `buoc`, `trac_nghiem`, `trang_ket`).
+   Ảnh cắt xong phải ghép lại xem: khung hình sát chữ làm xén tên đỉnh (cắt lại rộng hơn bằng PIL); nhãn chỉ số dưới hiện thành "v_r" thì vẽ đè.
 4. Khung slide khác (màu, chân trang, vị trí tiêu đề) thì sửa trong `khung_ppt.py`.
 5. Xem thử (trong `bai_hoc`, bằng Python có manim), rồi mở các ảnh `luoi*.png`; sửa xong chỉ dựng lại slide đó (số là thứ tự màn hình, lệch số trang nếu có trang tách đôi):
 
 ```bash
 python <thư mục skill>/scripts/xem_thu.py <bai>.py <Lop> loi_doc_<bai>.md giong_<bai> <thư mục tạm>/thu 14,17
 ```
+
+   `xem_thu.py` chỉ chụp trạng thái cuối mỗi màn hình. Màn hình có thẻ vẽ đè thì xem riêng trạng thái đề bằng một lớp tạm lọc đoạn 0 (đặt `bia=False`, nếu không logo nằm giữa), xem xong xoá tệp tạm.
 
 6. Thêm bài vào `github/bai.json` (`"nhac": true`), `options` của `dung_video.yml`, tạo thư mục giọng có tệp ghi chú.
 
@@ -122,6 +130,8 @@ gh api -X POST repos/<chủ>/<kho>/actions/workflows/dung_video.yml/dispatches -
 Chờ workflow bằng một lệnh Bash chạy nền (lặp `gh api .../actions/runs/<id>` mỗi 60 giây tới khi `completed`),
 không hỏi liên tục. Mỗi video 7–8 phút dựng khoảng 10–15 phút; hai phần chạy song song được. Trong nhật ký, dòng `::error::Video hon 50 MB` là
 chữ của script được in lại, không phải lỗi; xem `conclusion` và dòng `ls -l` của tệp mp4.
+
+Phiên web có thể không tải được Artifacts (máy chủ `blob.core.windows.net` bị chặn): đừng thử vòng, soát bằng ảnh `xem_thu.py`, xem nhật ký job để biết đã gửi Telegram, và nói rõ chưa xem bản cuối. Nhật ký có "mat ket noi, thu lai" ở bước gửi thì báo người dùng có thể bị gửi trùng.
 
 ## 6. Sau mỗi video
 

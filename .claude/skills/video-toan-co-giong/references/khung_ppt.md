@@ -38,7 +38,7 @@ class TenBai(BaiGiang):
 | `de_giai(d, o_de, ten, [(cụm, chữ)], o_giai, [(cụm, chữ)], mau, ten_giai, co)` | thẻ đề (đoạn d) + thẻ giải (đoạn d+1) |
 | `buoc(y, cao, [(cụm, chữ)]*3, d=0, co=19)` | ba thẻ BƯỚC có mũi tên |
 | `trac_nghiem([(đề, gợi ý, [4 p.án], đáp án 0-3, giải, cụm đề, cụm giải)]*2)` | trang 2 câu, đoạn 0-3 |
-| `trang_bia(chuong, so_bai, ten, nguon, [4 mục tiêu], anh_bia, cum_chuong, cum_bai)` | trang bìa, 1 đoạn |
+| `trang_bia(chuong, so_bai, ten, nguon, [4 mục tiêu], anh_bia, cum_chuong, cum_bai, cum_muc_tieu=None)` | trang bìa, 1 đoạn; lời đọc không có "Mục tiêu một…" thì truyền 4 cụm vào `cum_muc_tieu` |
 | `trang_ket([(cụm, chữ)])` | trang dặn dò + cảm ơn, 1 đoạn |
 | `hinh_o(đoạn, cụm, tep, o)` | khung trắng + ảnh, trả một sự kiện (thêm bằng `ev.append`) |
 | `bang_giai(d, (x, y, [cột]), đầu, [(cụm đề, cụm giải, [ô])], số_cột_đề, co, mau, cao)` | pt; bảng có đáp án: cột đề hiện ở đoạn d, ô đáp án hiện ở đoạn d + 1 |
