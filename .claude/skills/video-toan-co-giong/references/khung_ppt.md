@@ -84,4 +84,5 @@ thành hai màn hình. Không khớp màn hình nào thì script báo lỗi `Sto
 
 - Tiêu đề quá khoảng 50 ký tự chạm logo góc phải: bỏ bớt "(SGK trang …)".
 - Nhãn thẻ dài tràn khỏi thẻ hẹp (rộng 285 pt chỉ vừa khoảng 22 chữ hoa).
+- `so_do` 4 thẻ: tên thẻ tối đa khoảng 18 chữ ("TRUNG ĐIỂM, TRỌNG TÂM" bị tràn).
 - Dòng `nguon` ở trang bìa dài quá bị rớt xuống dòng.
