@@ -149,3 +149,11 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools whee
 - Xoá nhánh thử `claude/thu-luong-pptx` trên GitHub (phiên Claude không xoá được).
 - Hai tệp `manim-toan-ngang.skill`, `manim-toan-doc.skill` đã gửi để người dùng tự lưu lên claude.ai, chưa rõ đã lưu chưa.
 - Bản plugin `tao-video-tu-html` trên tài khoản chưa có tính năng dừng 2 giây.
+
+## Vật lí 10, Bài 1 (quay slide, giọng Vbee nhân bản) — phiên 28/12
+- Đã dựng: 27 trang, 75 đoạn, 13 phút 41 giây, 1920×1080. Người dùng chọn giọng nhân bản cho riêng bài này (giọng "Thầy giáo Mũm mỉm", chưa ghi mã giọng vào kho). Chưa có phản hồi sau khi xem.
+- Lời đọc đã duyệt: `bai_hoc/loi_doc_vat_li10_bai1.md`. Dừng 2 giây: `--dung 21_01,22_01,23_01,24_01,25_01`.
+- Clip Galilei (kênh HLC, 3:45) do người dùng gửi, ghép tay bằng ffmpeg sau 17_01; skill chưa hỗ trợ video nhúng.
+- Video chưa gửi Telegram: workflow chỉ dùng giọng AI và dựng lại từ PPTX. Người dùng tự gửi MP4, hoặc cần workflow gửi sẵn một MP4.
+- Cần nghe lại: "phi-xi-kô", tên riêng (A-ri-xtốt, Plăng, Pha-ra-đây...), "d bằng v nhân t". Bìa còn trống tên giáo viên, trường, lớp.
+- Slide 10 ghi mốc 1600 cho Galilei (ghi chú slide nói tháp Pisa có thể là giai thoại): giữ nguyên.
