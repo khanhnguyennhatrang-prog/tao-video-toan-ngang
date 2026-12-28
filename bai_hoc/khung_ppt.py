@@ -484,7 +484,7 @@ def nen_trang(ket=False):
 
 
 def trang_bia(chuong, so_bai, ten, nguon, muc_tieu, anh_bia, cum_chuong, cum_bai, cum_mon="môn Toán",
-              bo_sach="Môn Toán 10 – Bộ sách Kết nối tri thức với cuộc sống"):
+              bo_sach="Môn Toán 10 – Bộ sách Kết nối tri thức với cuộc sống", cum_muc_tieu=None):
     """muc_tieu = 4 chuỗi; anh_bia = tên ảnh trong thư mục hình."""
     ev = [(0, "Chào các em", nen_trang()),
           (0, cum_chuong, nhan(chuong, 91, 82, NGOC, 14)),
@@ -496,7 +496,7 @@ def trang_bia(chuong, so_bai, ten, nguon, muc_tieu, anh_bia, cum_chuong, cum_bai
               dat(khoi(nguon, 17, 690, XAM), 91, 466))),
           (0, cum_mon, Group(khung_hinh((590, 65, 324, 295)), hinh(anh_bia, (592, 67, 320, 291))))]
     for i, (s, mau, so) in enumerate(zip(muc_tieu, [XANH, NGOC, CAM, LUC], ["một", "hai", "ba", "bốn"])):
-        ev += the((68 + i * 216.3, 392, 203, 118), f"MỤC TIÊU {i + 1}", mau, [(0, f"Mục tiêu {so}", s)], 20)
+        ev += the((68 + i * 216.3, 392, 203, 118), f"MỤC TIÊU {i + 1}", mau, [(0, cum_muc_tieu[i] if cum_muc_tieu else f"Mục tiêu {so}", s)], 20)
     return ev
 
 
