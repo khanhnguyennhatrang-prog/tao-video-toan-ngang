@@ -158,11 +158,18 @@ def anh(tep, x, y, w, h):
 
 
 def vi_tri(van, cum):
-    """Vị trí ký tự của cụm từ trong đoạn lời đọc (không phân biệt hoa thường)."""
+    """Vị trí ký tự của cụm từ trong đoạn lời đọc (không phân biệt hoa thường).
+
+    "A|B": lấy A, đoạn không có A thì lấy B.
+    """
     tu = 0
     if isinstance(cum, tuple):
         cum, tu = cum
-    i = van.lower().find(cum.lower(), tu)
+    i = -1
+    for c in cum.split("|"):
+        i = van.lower().find(c.lower(), tu)
+        if i >= 0:
+            break
     if i < 0:
         raise ValueError(f"Không thấy cụm '{cum}' trong đoạn: {van[:60]}")
     return i
@@ -320,6 +327,28 @@ def hinh(tep, o):
     return anh(tep + ".png", *pt(*o))
 
 
+def hinh_o(d, cum, tep, o):
+    """Khung trắng và ảnh hinh/<tep>.png trong ô o (pt), hiện ở đoạn d khi đọc tới cụm."""
+    x, y, w, h = o
+    return (d, cum, Group(khung_hinh(o), hinh(tep, (x + 3, y + 3, w - 6, h - 6))))
+
+
+def so_do(goc, cot, cum_goc, d=0, co=21):
+    """Sơ đồ tổng kết: ô gốc và 3-4 thẻ có mũi tên. cot = [(cụm, tên, màu, [dòng])]."""
+    n = len(cot)
+    w_goc = rong_px(goc, 18, True) * 3 / 4 + 45  # pt
+    ev = [(d, cum_goc, VGroup(hop(*pt(480 - w_goc / 2, 94, w_goc, 43), "#0F172A", "#0F172A"),
+                              chu(goc, 640, 154, 18, WHITE, True)))]
+    w = (881 - 12 * (n - 1)) / n
+    for i, (cum, ten, mau, dong) in enumerate(cot):
+        o = (40 + i * (w + 12), 166, w, 335)
+        cac = the(o, ten, mau, [(d, cum, s) for s in dong], co)
+        mui = Arrow(P(640 + (i - (n - 1) / 2) * 510 / n, 183), P(pt(o[0] + w / 2)[0], 219), buff=0, color=mau,
+                    stroke_width=3, tip_length=0.14, max_tip_length_to_length_ratio=0.5)
+        ev.append((d, cum, VGroup(mui, *[m for _, _, m in cac])))
+    return ev
+
+
 def de_giai(d, o_de, ten, de, o_giai, giai, mau=XANH, ten_giai="LỜI GIẢI", co=22):
     """Thẻ đề (đoạn d) và thẻ lời giải (đoạn d + 1). de, giai = [(cụm, chữ)]."""
     return (the(o_de, ten, mau, [(d, c, s) for c, s in de], co)
@@ -344,7 +373,7 @@ def trac_nghiem(cac):
     """Hai câu trắc nghiệm. Mỗi câu: (đề, gợi ý, [4 phương án], số thứ tự đáp án 0-3,
     lời giải, cụm đọc đề, cụm đọc lời giải). Câu 1 dùng đoạn 0, 1; câu 2 dùng đoạn 2, 3.
 
-    Lời đọc: đoạn đề có "Gợi ý" và "A, "; đoạn đáp án mở đầu "Đáp án. Chọn ...".
+    Lời đọc: đoạn đề có "Gợi ý" và "A, "; đoạn đáp án mở đầu "Đáp án" (nên viết "Đáp án. Chọn ...").
     """
     ev = []
     for j, (de, gy, lua, dung, giai, cum_de, cum_giai) in enumerate(cac):
@@ -362,7 +391,7 @@ def trac_nghiem(cac):
                   dat(khoi(s, 23, bw - 60), bx + 54, by + 10))
         ev.append((k, "A, ", o))
         bx, by, bw, bh = vt[dung]
-        ev.append((k + 1, "Chọn", VGroup(hop(bx, by, bw, bh, LUC, "#6EE7B7", day=4),
+        ev.append((k + 1, "Chọn|Đáp án", VGroup(hop(bx, by, bw, bh, LUC, "#6EE7B7", day=4),
             Dot(P(bx + 28, by + bh / 2), radius=D(15), color=LUC), chu("✓", bx + 28, by + bh / 2, 20, WHITE, True),
             dat(khoi(lua[dung], 23, bw - 60), bx + 54, by + 10))))
         x, yy, w, h = pt(40, y + 141, 881, 50)

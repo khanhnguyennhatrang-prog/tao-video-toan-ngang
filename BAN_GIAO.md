@@ -1,6 +1,6 @@
 # Bàn giao (repo tao-video-toan-ngang) để làm tiếp ở cuộc trò chuyện mới
 
-Cập nhật ngày 26/12/2026.
+Cập nhật ngày 28/12/2026.
 
 ## Mở phiên mới
 Mở phiên trên repo này, gửi đề hoặc PPTX và ghi, ví dụ:
@@ -43,6 +43,7 @@ Chi tiết ở skill `.claude/skills/video-toan-co-giong/`. Những điều skil
 - **Câu 20, hợp lực ba lực** (`cau20`, đáp số 124 N, giọng nam, có nhạc nền): đã gửi Telegram ngày 26/12 (run 51943073430). Người dùng chưa phản hồi. Mã đã gộp vào `main`.
 - **Toán 10, Bài 3: Bất phương trình bậc nhất hai ẩn** (`bpt_p1`, `bpt_p2`, cùng tệp `bpt_hai_an.py`, giọng nam, có nhạc nền): đã gửi Telegram ngày 26/12, chưa có phản hồi. Mã đã gộp vào `main`. Có hàm `mp()` vẽ miền nghiệm trên mặt phẳng toạ độ; chia nhiều video dùng `trang_dau`.
 - **Toán 10, Bài 5: Giá trị lượng giác 0°–180°** (`gtlg_p1`, `gtlg_p2`, tệp `gtlg.py`, giọng nam, có nhạc nền và âm thanh hiệu ứng): đã gửi Telegram ngày 26/12 (bản sửa tiếng: run 51975265818, 51975268253), mã đã gộp vào `main`, chưa có phản hồi. Slide 7 gốc ghi sai 20°13′7″, video sửa thành 6″.
+- **Toán 10, Bài 6: Hệ thức lượng trong tam giác** (`htl_p1`, `htl_p2`, tệp `htl.py`, giọng nam, có nhạc nền và âm thanh hiệu ứng): đã gửi Telegram ngày 28/12 (run 52290499698, 52290503108, mỗi run 14–16 phút), chưa có phản hồi. Video phần 1 đã gửi bị xén chữ đỉnh A, B ở hình Luyện tập 1 và 2 (trang 5, 8); ảnh trong kho đã sửa, **chưa dựng lại**. Mã ở nhánh `claude/intelligent-meitner-ncnfpe`, **chưa gộp vào `main`**.
 - **Âm thanh chuyển cảnh, chuyển câu:** đặt `hieu_ung = True` trong lớp bài (`am_hieu_ung.py`, tự tổng hợp).
 - **Toán 10, Bài 4: Hệ bất phương trình bậc nhất hai ẩn** (`he_bpt_p1`, `he_bpt_p2`, chung `he_bpt.py`, giọng nam, có nhạc nền): đã gửi Telegram ngày 26/12 (run 51954972285, 51954974306, mỗi run khoảng 17 phút). Chờ người dùng xem; mã đã gộp vào `main`. Dựng trước khi tắt bộ đệm Manim, nhưng nhật ký không có cảnh nào lấy từ đệm nên không bị mất giọng. Chia hai video thì đặt `bia`/`ket` = False ở lớp `BaiGiang`.
 - `dau_vao/Sample.tex` (đề 22 câu): đã gửi vào bot, chạy khoảng 38 phút. Chưa có nhận xét; chưa rà toán trong đề.
@@ -113,6 +114,7 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools whee
 - Commit và đẩy trước khi kết thúc lượt.
 
 ## Việc đang chờ
+- Bài 6: chờ người dùng xem hai video rồi mới gộp vào `main`.
 - Bài 3: chờ người dùng xem hai video.
 - Người dùng xem lại câu 3 HK1 nếu cần; sửa chữ đè, tràn mép khi họ báo.
 - Chưa rõ người dùng thấy âm lượng nhạc nền của bài Tập hợp thế nào.

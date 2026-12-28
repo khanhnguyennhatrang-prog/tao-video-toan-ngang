@@ -1,6 +1,6 @@
 ---
 name: tao-video-tu-html
-description: Tạo video MP4 bài giảng từ file slide PowerPoint (.pptx) hoặc slide HTML bấm từng ý, có lời đọc khớp từng ý và tiếng động vui khi chuyển ý, chuyển trang. Dùng khi người dùng gửi file .pptx hoặc .html và muốn "làm video", "xuất MP4", "tạo video từ html", "làm video từ PowerPoint", "lồng tiếng slide", kể cả khi không nhắc tên skill.
+description: Tạo video MP4 bài giảng từ file slide PowerPoint (.pptx) hoặc slide HTML bấm từng ý, có lời đọc khớp từng ý và tiếng động vui khi chuyển ý, chuyển trang. Dùng khi người dùng gửi file .pptx hoặc .html và muốn "làm video", "xuất MP4", "tạo video từ html", "làm video từ PowerPoint", "lồng tiếng slide", kể cả khi không nhắc tên skill. KHÔNG dùng khi trong kho có skill video-toan-co-giong và họ nói "video ngang" từ PPT "theo quy ước trong kho": đó là luồng Manim; chỉ dùng skill này khi họ muốn quay thẳng slide.
 ---
 
 # Tạo video từ slide HTML hoặc PowerPoint

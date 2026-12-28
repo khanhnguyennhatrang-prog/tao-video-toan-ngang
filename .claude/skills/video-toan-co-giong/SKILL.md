@@ -1,6 +1,6 @@
 ---
 name: video-toan-co-giong
-description: Làm video bài giảng toán tiếng Việt bằng Manim, có giọng đọc khớp từng đoạn. Dùng khi người dùng muốn video giải thích định nghĩa, công thức hay bài toán (đạo hàm, tích phân, giới hạn, hình học...), muốn ghép giọng đọc Vbee hoặc tự thu vào hoạt hình toán, hoặc muốn làm thêm một video theo kiểu bài đạo hàm, kể cả khi họ không nhắc tới Manim.
+description: Làm video bài giảng toán tiếng Việt bằng Manim, có giọng đọc khớp từng đoạn. Dùng khi người dùng muốn video giải thích định nghĩa, công thức hay bài toán (đạo hàm, tích phân, giới hạn, hình học...), muốn ghép giọng đọc Vbee hoặc tự thu vào hoạt hình toán, hoặc muốn làm thêm một video theo kiểu bài đạo hàm, kể cả khi họ không nhắc tới Manim. Cũng dùng khi họ gửi PPTX và nói "làm video ngang", "giọng AI nam", "theo quy ước trong kho" (không dùng tao-video-tu-html).
 ---
 
 # Video toán có giọng đọc
@@ -104,9 +104,9 @@ Xem: chữ chồng nhau, tràn mép, sai dấu, sai số. Chỉ khi một ô kh�
 
 ## 6. Sau mỗi video
 
-Luôn làm hai việc:
-1. Gửi file lời đọc cho người dùng.
-2. Hỏi họ muốn tự thu âm hay dùng giọng AI cho bản tiếp theo, rồi dựng video có tiếng theo lựa chọn đó. Giọng AI tốn credit (Vbee) thì nói rõ và chờ đồng ý.
+Luôn gửi file lời đọc cho người dùng.
+
+Giọng: bài theo PPT mặc định `ai_nam`, không hỏi lại sau mỗi video (vẫn chờ duyệt lời đọc). Bài khác chưa rõ giọng thì hỏi tự thu âm hay giọng AI. Giọng Vbee tốn credit thì nói rõ và chờ đồng ý.
 
 Nếu kho có `.github/workflows/dung_video.yml`, người dùng tự làm được trên GitHub: chọn `giong` là `thu_am` (tin nhắn thoại gửi bot Telegram) hoặc `ai_nu`, `ai_nam` (edge-tts). Bài mới muốn dựng trên GitHub phải được thêm vào `github/bai.json` và vào `inputs.video.options` của workflow này, rồi chạy workflow để gửi vào Telegram.
 

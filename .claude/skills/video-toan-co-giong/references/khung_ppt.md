@@ -40,6 +40,8 @@ class TenBai(BaiGiang):
 | `trac_nghiem([(đề, gợi ý, [4 p.án], đáp án 0-3, giải, cụm đề, cụm giải)]*2)` | trang 2 câu, đoạn 0-3 |
 | `trang_bia(chuong, so_bai, ten, nguon, [4 mục tiêu], anh_bia, cum_chuong, cum_bai)` | trang bìa, 1 đoạn |
 | `trang_ket([(cụm, chữ)])` | trang dặn dò + cảm ơn, 1 đoạn |
+| `hinh_o(đoạn, cụm, tep, o)` | khung trắng + ảnh, trả một sự kiện (thêm bằng `ev.append`) |
+| `so_do(gốc, [(cụm, tên, màu, [dòng])] * 3 hoặc 4, cụm_gốc)` | sơ đồ tổng kết: ô gốc, các thẻ, mũi tên (cộng thêm `khung`) |
 | `hinh(tep, o)` | ảnh `hinh/<tep>.png` vào ô o |
 | `bang(x, y, cột, đầu, hàng, co=20, cao=None, mau)` | px; trả `(tiêu_đề, [[(nền, chữ)...]...])`, không tự co |
 | `khoi(chữ, co, rộng, mau, dam)` + `dat(khối, x, y)` | px; đoạn chữ tự xuống dòng |
@@ -47,6 +49,9 @@ class TenBai(BaiGiang):
 | `tron`, `bau_duc`, `ven`, `truc` | hình tròn, elip, biểu đồ Ven, trục số |
 
 Màu: `XANH NGOC CAM TIM LUC DO MUC XAM VANG`. Tô chữ: `{r:..} {g:..} {b:..} {o:..} {n:..} {t:..}`.
+
+Trắc nghiệm: đoạn đề có "Gợi ý" và "A, "; đoạn đáp án mở đầu "Đáp án. Chọn ..." (thiếu "Chọn" thì đáp án
+hiện ngay đầu đoạn). Cụm có nhiều cách viết thì ghi "A|B".
 
 Đoạn lời ngay trước đoạn mở đầu bằng "Lời giải", "Đáp án", "Đáp số" được dừng 2 giây.
 
@@ -56,7 +61,7 @@ Màu: `XANH NGOC CAM TIM LUC DO MUC XAM VANG`. Tô chữ: `{r:..} {g:..} {b:..} 
 
 ```bash
 python3 <skill>/scripts/trich_pptx.py bai.pptx <tạm>/anh          # chữ và ô của từng slide
-python3 <skill>/scripts/cat_hinh.py bai.pptx bai_hoc/hinh_<bai>  # cắt mọi "Khung hình": h4.png, h10a.png
+python3 <skill>/scripts/cat_hinh.py bai.pptx bai_hoc/hinh_<bai>  # cắt mọi "Khung hình", "Khung <số>", bỏ lề trắng
 python <skill>/scripts/xem_thu.py <bai>.py <Lop> loi_doc.md giong_<bai> <tạm>/thu 3,7   # chạy trong bai_hoc
 ```
 

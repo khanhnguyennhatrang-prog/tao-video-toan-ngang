@@ -9,12 +9,6 @@ cai_dat(ten_chay="Toán 10 – Kết nối tri thức  |  Bài 6: Hệ thức l�
 H2 = "HOẠT ĐỘNG 2: HÌNH THÀNH KIẾN THỨC"
 
 
-def hinh_o(d, cum, tep, o):
-    """Khung hình và ảnh trong ô o."""
-    x, y, w, h = o
-    return (d, cum, Group(khung_hinh(o), hinh(tep, (x + 3, y + 3, w - 6, h - 6))))
-
-
 # ---------- Phần 1 ----------
 def s1():
     return trang_bia("CHƯƠNG III: HỆ THỨC LƯỢNG TRONG TAM GIÁC", "BÀI 6 – PHẦN 1",
@@ -251,26 +245,16 @@ def s14():
          ["30°", "45°", "60°", "120°"], 2, "cos A = (25 + 64 − 49)/(2·5·8) = 1/2.", "Câu một", "Côsin A bằng"),
         ("Tam giác ABC có BC = 6, A = 30°. Bán kính đường tròn ngoại tiếp là", "dùng định lí sin.",
          ["3", "6", "12", "3√3"], 1, "R = BC/(2·sin A) = 6/(2·½) = 6.", "Câu hai", "R bằng B C")])
-    # khung trắc nghiệm chờ chữ "Chọn"; lời đọc đã duyệt dùng "Đáp án"
-    return ev + [(d, "Đáp án" if c == "Chọn" else c, m) for d, c, m in cau]
+    return ev + cau
 
 
 def s15():
     ev = [(0, "Sơ đồ", khung(15, "TỔNG KẾT", "Sơ đồ tổng kết bài học", TIM))]
-    ev.append((0, "Sơ đồ", VGroup(hop(*pt(291, 94, 377, 43), "#0F172A", "#0F172A"),
-                                  chu("HỆ THỨC LƯỢNG TRONG TAM GIÁC", 640, 154, 18, WHITE, True))))
-    for i, (ten, mau, cum, dong) in enumerate([
-            ("ĐỊNH LÍ CÔSIN", XANH, "Định lí côsin:", ["a² = b² + c² − 2bc·cos A", "cos A = (b² + c² − a²)/(2bc)",
-                                                        "• Biết hai cạnh và góc xen giữa, hoặc ba cạnh."]),
-            ("ĐỊNH LÍ SIN", NGOC, "Định lí sin:", ["a/sin A = b/sin B = c/sin C = 2R", "• Biết một cạnh và hai góc."]),
-            ("DIỆN TÍCH", CAM, "Diện tích:", ["S = ½ab·sin C = abc/(4R) = pr", "S = √( p(p − a)(p − b)(p − c) )"])]):
-        o = (40 + i * 297.7, 166, 285, 335)
-        cac = the(o, ten, mau, [(0, cum, s) for s in dong], 21)
-        xm = pt(o[0] + o[2] / 2)[0]
-        mui = Arrow(P(640 + (i - 1) * 170, 183), P(xm, 219), buff=0, color=mau, stroke_width=3,
-                    tip_length=0.14, max_tip_length_to_length_ratio=0.5)
-        ev.append((0, cum, VGroup(mui, *[m for _, _, m in cac])))
-    return ev
+    return ev + so_do("HỆ THỨC LƯỢNG TRONG TAM GIÁC", [
+        ("Định lí côsin:", "ĐỊNH LÍ CÔSIN", XANH, ["a² = b² + c² − 2bc·cos A", "cos A = (b² + c² − a²)/(2bc)",
+                                                   "• Biết hai cạnh và góc xen giữa, hoặc ba cạnh."]),
+        ("Định lí sin:", "ĐỊNH LÍ SIN", NGOC, ["a/sin A = b/sin B = c/sin C = 2R", "• Biết một cạnh và hai góc."]),
+        ("Diện tích:", "DIỆN TÍCH", CAM, ["S = ½ab·sin C = abc/(4R) = pr", "S = √( p(p − a)(p − b)(p − c) )"])], "Sơ đồ")
 
 
 def s16():
