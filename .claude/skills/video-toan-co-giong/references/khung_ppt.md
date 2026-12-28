@@ -50,6 +50,8 @@ class TenBai(BaiGiang):
 
 Màu: `XANH NGOC CAM TIM LUC DO MUC XAM VANG`. Tô chữ: `{r:..} {g:..} {b:..} {o:..} {n:..} {t:..}`.
 
+`trac_nghiem` tự thu chữ khi đề dài hai dòng hoặc phương án không vừa một dòng.
+
 Trắc nghiệm: đoạn đề có "Gợi ý" và "A, "; đoạn đáp án mở đầu "Đáp án. Chọn ..." (thiếu "Chọn" thì đáp án
 hiện ngay đầu đoạn). Cụm có nhiều cách viết thì ghi "A|B".
 
@@ -66,4 +68,18 @@ python <skill>/scripts/xem_thu.py <bai>.py <Lop> loi_doc.md giong_<bai> <tạm>/
 ```
 
 `xem_thu.py` báo `TRÀN` (chữ quá ô) và `SAI THỨ TỰ` (dòng trong thẻ hiện trước dòng trên). Số sau cùng là
-thứ tự hàm trong `slide`, không phải số trang.
+`trang_dau` + thứ tự hàm trong `slide` (đếm từ 0): thường trùng số trang, nhưng lệch sau khi tách một trang
+thành hai màn hình. Không khớp màn hình nào thì script báo lỗi `StopIteration`.
+
+## Bố cục đã dùng được (mẫu: `bai_hoc/gtg.py`)
+
+- Một bài: hình trái `(40,94,362,407)`, đề và lời giải bên phải rộng 506: hàm `vi_du` trong `gtg.py`.
+- Slide chỉ có lời giải, thiếu đề: tách thành hai màn hình cùng số trang (`s12a`, `s12b`).
+- Đo đạc nhiều bước: hàng trên hình, đề, "vì sao"; hàng dưới bốn thẻ BƯỚC (`s7`).
+- Sơ đồ tổng kết kèm "Em có biết?": `so_do` cao cố định nên không còn chỗ, tự ghép bằng `the` + `Arrow` (`s14`).
+
+## Lỗi không được báo `TRÀN`, phải nhìn ảnh
+
+- Tiêu đề quá khoảng 50 ký tự chạm logo góc phải: bỏ bớt "(SGK trang …)".
+- Nhãn thẻ dài tràn khỏi thẻ hẹp (rộng 285 pt chỉ vừa khoảng 22 chữ hoa).
+- Dòng `nguon` ở trang bìa dài quá bị rớt xuống dòng.
