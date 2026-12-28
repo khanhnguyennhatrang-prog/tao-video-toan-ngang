@@ -369,6 +369,14 @@ def buoc(y, cao, muc, d=0, co=19):
     return ev
 
 
+def _phuong_an(s, rong):
+    """Chữ một phương án: thu nhỏ cho tới khi nằm trên một dòng."""
+    co = 23
+    while (m := khoi(s, co, rong)).cao > co * 2 and co > 14:
+        co -= 1
+    return m
+
+
 def trac_nghiem(cac):
     """Hai câu trắc nghiệm. Mỗi câu: (đề, gợi ý, [4 phương án], số thứ tự đáp án 0-3,
     lời giải, cụm đọc đề, cụm đọc lời giải). Câu 1 dùng đoạn 0, 1; câu 2 dùng đoạn 2, 3.
@@ -379,21 +387,25 @@ def trac_nghiem(cac):
     for j, (de, gy, lua, dung, giai, cum_de, cum_giai) in enumerate(cac):
         k, y, mau = 2 * j, [94, 303][j], [XANH, NGOC][j]
         x, yy, w, h = pt(40, y, 881, 82)
+        cau = khoi(f"{{b:Câu {j + 1}.}} {de}", 21, w - 30)
+        dai = cau.cao > 21 * 2  # đề dài hai dòng: thu chữ, đẩy gợi ý xuống
+        if dai:
+            cau = khoi(f"{{b:Câu {j + 1}.}} {de}", 19, w - 30)
         ev.append((k, cum_de, VGroup(hop(x, yy, w, h, mau, NEN[mau]),
-                                     dat(khoi(f"{{b:Câu {j + 1}.}} {de}", 21, w - 30), x + 16, yy + 18))))
-        ev.append((k, "Gợi ý", dat(khoi(GY + gy, 19, w - 30), x + 16, yy + 66)))
+                                     dat(cau, x + 16, yy + (10 if dai else 18)))))
+        ev.append((k, "Gợi ý", dat(khoi(GY + gy, 17 if dai else 19, w - 30), x + 16, yy + (78 if dai else 66))))
         o, vt = VGroup(), []
         for i, s in enumerate(lua):
             bx, by, bw, bh = pt(50 + i * 217.7, y + 90, 207, 41)
             vt.append((bx, by, bw, bh))
             o.add(hop(bx, by, bw, bh), Dot(P(bx + 28, by + bh / 2), radius=D(15), color=mau),
                   chu("ABCD"[i], bx + 28, by + bh / 2, 17, WHITE, True),
-                  dat(khoi(s, 23, bw - 60), bx + 54, by + 10))
+                  dat(_phuong_an(s, bw - 60), bx + 54, by + 10))
         ev.append((k, "A, ", o))
         bx, by, bw, bh = vt[dung]
         ev.append((k + 1, "Chọn|Đáp án", VGroup(hop(bx, by, bw, bh, LUC, "#6EE7B7", day=4),
             Dot(P(bx + 28, by + bh / 2), radius=D(15), color=LUC), chu("✓", bx + 28, by + bh / 2, 20, WHITE, True),
-            dat(khoi(lua[dung], 23, bw - 60), bx + 54, by + 10))))
+            dat(_phuong_an(lua[dung], bw - 60), bx + 54, by + 10))))
         x, yy, w, h = pt(40, y + 141, 881, 50)
         ev.append((k + 1, cum_giai, VGroup(hop(x, yy, w, h, LUC, NEN[LUC]),
                                            dat(khoi("{g:Giải.} " + giai, 21, w - 30), x + 16, yy + 17))))
