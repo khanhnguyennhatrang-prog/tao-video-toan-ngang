@@ -73,8 +73,10 @@ Script báo lỗi nếu số đoạn cắt được khác số đoạn trong l�
 
 Khi cài hay dựng, ghi nhật ký ra tệp và chỉ xem phần cuối khi lỗi, để khỏi tốn token:
 
+Phiên Claude trên web (Ubuntu) chưa có manim; `pip install` thẳng bị lỗi, phải cài gói hệ thống trước rồi dùng venv:
+
 ```bash
-pip install -q manim > /tmp/cai.log 2>&1 || tail -20 /tmp/cai.log
+(apt-get update -qq && apt-get install -y -qq ffmpeg pkg-config libpango1.0-dev libcairo2-dev python3-dev fonts-dejavu && python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools wheel && /tmp/venv/bin/pip install -q manim==0.22.1) > /tmp/cai.log 2>&1 || tail -20 /tmp/cai.log
 ```
 
 ```bash
@@ -101,6 +103,14 @@ python3 <thư mục skill>/scripts/ghep_khung.py video.mp4 khung.json luoi.png
 `canh_mau.py` tự ghi `khung.json` khi dựng. Cảnh viết theo mẫu cũ thì truyền mốc giây, ví dụ `8.5,20,31.2`. Không xóa hình bên trong khối `self.doan`, nếu không khung cuối sẽ trống.
 
 Xem: chữ chồng nhau, tràn mép, sai dấu, sai số. Chỉ khi một ô khó đọc mới trích riêng khung đó ở cỡ lớn. Claude không nghe được âm thanh, nên nói rõ điều đó và nhờ người dùng xem một lượt.
+
+Đã sửa ảnh, `khung_ppt.py` hay script cắt hình thì xem lại **mọi slide** dùng tới nó, cả hai phần, trước khi chạy workflow; chỉ xem vài slide từng làm lọt hình bị xén vào video đã gửi.
+
+Chạy workflow từ phiên Claude (được cả trên nhánh chưa gộp); mỗi lần chạy gửi một video vào Telegram:
+
+```bash
+gh api -X POST repos/<chủ>/<kho>/actions/workflows/dung_video.yml/dispatches -f ref=<nhánh> -f 'inputs[video]=<bài>' -f 'inputs[giong]=ai_nam' -f 'inputs[chat_luong]=720p' -f 'inputs[tieu_de]=...'
+```
 
 ## 6. Sau mỗi video
 
