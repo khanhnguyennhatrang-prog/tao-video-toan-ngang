@@ -2,7 +2,7 @@ name: Video tu slide PPTX
 
 on:
   push:
-    branches: [main]
+    branches: [main, claude/thu-luong-pptx]
     paths: ["dau_vao_slide/*.pptx", "dau_vao_slide/*.md", "dau_vao_slide/*.json"]
   workflow_dispatch:
     inputs:
