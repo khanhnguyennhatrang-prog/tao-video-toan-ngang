@@ -148,5 +148,25 @@
     "giong": "giong_he_bpt_p2",
     "tin": "Ban doc Bai 4 He bat phuong trinh, phan 2, Toan 10 KNTT. Giong ai_nam.",
     "tags": "#toan10 #batphuongtrinh #ketnoitrithuc #thaykhanhnguyen"
+  },
+  "htl_p1": {
+    "tep": "htl.py",
+    "canh": "HTL1",
+    "latex": false,
+    "nhac": true,
+    "loi": "loi_doc_htl_p1_toan10.md",
+    "giong": "giong_htl_p1",
+    "tin": "Ban doc Bai 6 He thuc luong trong tam giac, phan 1, Toan 10 KNTT. Giong ai_nam.",
+    "tags": "#toan10 #hethucluong #ketnoitrithuc #thaykhanhnguyen"
+  },
+  "htl_p2": {
+    "tep": "htl.py",
+    "canh": "HTL2",
+    "latex": false,
+    "nhac": true,
+    "loi": "loi_doc_htl_p2_toan10.md",
+    "giong": "giong_htl_p2",
+    "tin": "Ban doc Bai 6 He thuc luong trong tam giac, phan 2, Toan 10 KNTT. Giong ai_nam.",
+    "tags": "#toan10 #hethucluong #ketnoitrithuc #thaykhanhnguyen"
   }
 }
