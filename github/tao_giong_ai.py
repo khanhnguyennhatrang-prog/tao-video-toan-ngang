@@ -24,7 +24,7 @@ async def doc(van, tep, tep_moc):
         try:
             moc_tu = []
             with open(tep, "wb") as f:
-                async for m in edge_tts.Communicate(van, giong, boundary="WordBoundary").stream():
+                async for m in edge_tts.Communicate(van, giong, boundary="WordBoundary", proxy=os.environ.get("HTTPS_PROXY")).stream():
                     if m["type"] == "audio":
                         f.write(m["data"])
                     elif m["type"] == "WordBoundary":  # đơn vị 100 nano giây
