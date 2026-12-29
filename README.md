@@ -9,6 +9,9 @@ Làm video toán **ngang (16:9)** bằng Manim, có giọng đọc, rồi gửi 
 
 Mỗi lần chạy gửi một video vào Telegram.
 
+Bài mới có phụ đề từng từ theo giọng AI, thumbnail, intro, đoạn chuyển slide và outro (`"phu_de"`, `"thumb"`, `"clip"`
+trong `github/bai.json`).
+
 ## Thêm bài mới
 1. Thêm mục vào `github/bai.json`.
 2. Thêm tên bài vào `options` trong `.github/workflows/dung_video.yml`.

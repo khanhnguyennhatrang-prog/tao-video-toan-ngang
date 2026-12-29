@@ -170,4 +170,4 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools whee
 
 **Bài 15 Các số đặc trưng đo độ phân tán** (29/12/2026): xem `BAN GIAO B15 - Các số đặc trưng đo độ phân tán.md`.
 
-**Phụ đề từng từ, thumbnail, intro/chuyển slide/outro** (29/12/2026): áp dụng cho bài mới, xem SKILL.md của `video-toan-co-giong`. Đã thử từng phần trong phiên; chưa chạy trọn một bài trên workflow.
+**Phụ đề từng từ, thumbnail, intro/chuyển slide/outro** (29/12/2026): áp dụng cho bài mới, xem SKILL.md của `video-toan-co-giong`. Xem `BAN GIAO - Phụ đề, thumbnail, intro và outro.md`.
