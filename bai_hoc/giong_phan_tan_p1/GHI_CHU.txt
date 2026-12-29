@@ -1,1 +1,1 @@
-Giong AI (edge-tts) tao luc chay workflow, bai cac so dac trung do xu the trung tam phan 1.
+Giong AI (edge-tts) tao luc chay workflow, bai cac so dac trung do do phan tan phan 1.
