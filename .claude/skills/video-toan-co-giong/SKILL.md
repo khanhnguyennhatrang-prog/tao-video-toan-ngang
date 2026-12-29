@@ -44,7 +44,7 @@ Cách làm: viết "đề + gợi ý" và "lời giải" thành hai đoạn lờ
 
 Video có **nhạc nền nhẹ không vi phạm bản quyền**: thêm `"nhac": true` vào mục của bài trong `github/bai.json`; workflow trộn nhạc do `github/nhac_nen.py` tự tổng hợp. Dựng tại chỗ thì chạy `python github/nhac_nen.py video.mp4`.
 
-## Font và canh chữ (video theo PPT, theo yêu cầu người dùng)
+## Font và canh chữ (video theo PPT; người dùng đã duyệt ngày 29/12/2026, không hỏi lại)
 
 | Chỗ | PowerPoint | Trong video (miễn phí) |
 |---|---|---|
