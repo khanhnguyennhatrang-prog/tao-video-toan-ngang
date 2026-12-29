@@ -248,5 +248,25 @@
       "giong": "giong_tich_vecto_p2",
       "tin": "Ban doc Bai 10 Tich cua mot vecto voi mot so, phan 2, Toan 10 KNTT. Giong ai_nam.",
       "tags": "#toan10 #vecto #ketnoitrithuc #thaykhanhnguyen"
+  },
+  "tich_vo_huong_p1": {
+      "tep": "tich_vo_huong.py",
+      "canh": "TichVoHuong1",
+      "latex": false,
+      "nhac": true,
+      "loi": "loi_doc_tich_vo_huong_p1_toan10.md",
+      "giong": "giong_tich_vo_huong_p1",
+      "tin": "Ban doc Bai 11 Tich vo huong cua hai vecto, phan 1, Toan 10 KNTT. Giong ai_nam.",
+      "tags": "#toan10 #vecto #ketnoitrithuc #thaykhanhnguyen"
+  },
+  "tich_vo_huong_p2": {
+      "tep": "tich_vo_huong.py",
+      "canh": "TichVoHuong2",
+      "latex": false,
+      "nhac": true,
+      "loi": "loi_doc_tich_vo_huong_p2_toan10.md",
+      "giong": "giong_tich_vo_huong_p2",
+      "tin": "Ban doc Bai 11 Tich vo huong cua hai vecto, phan 2, Toan 10 KNTT. Giong ai_nam.",
+      "tags": "#toan10 #vecto #ketnoitrithuc #thaykhanhnguyen"
   }
 }

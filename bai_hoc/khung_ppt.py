@@ -284,7 +284,7 @@ def xuong_dong(s, co, rong, dam=False):
 
 # Biến số (một chữ cái) và tên điểm (1-4 chữ hoa) in nghiêng như công thức trong PowerPoint
 _CHU = r"[^\W\d_²³¹₀-₉]"  # chữ cái (số mũ, chỉ số không tính)
-_BIEN = re.compile(rf"(?<!{_CHU})(?<!/)(?:kt|(?<=\d)(?:ab|bc|ca)|[abcdhkprtquvxyz]|[A-Z]{{1,4}})(?:′)?(?!{_CHU}|/)")
+_BIEN = re.compile(rf"(?<!{_CHU})(?<!/)(?:kt|(?<=\d)(?:ab|bc|ca)|bc(?=$| cos| sin)|xx|yy|[abcdhkprtquvwxyz]|[A-Z]{{1,4}})(?:′)?(?!{_CHU}|/)")
 _KHONG_NGHIENG = {"SGK", "II", "III", "IV", "VI"}
 
 
@@ -318,7 +318,7 @@ def khoang_toan(s):
     for m in re.finditer(r"\S+", s):
         a, b = m.span()
         con = "".join(" " if any(x <= i < y for x, y in bien) else s[i] for i in range(a, b))
-        con = re.sub(r"(?<![^\W\d_])(sin|cos|tan|cot)(?![^\W\d_])", "", con)  # hàm lượng giác là công thức
+        con = re.sub(rf"(?<!{_CHU})(sin|cos|tan|cot)(?!{_CHU})", "", con)  # hàm lượng giác là công thức
         if re.search(_CHU, con):  # còn chữ cái ngoài biến: là lời văn
             cum.append(hien)
             hien = []
