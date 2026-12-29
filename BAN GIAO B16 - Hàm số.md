@@ -13,5 +13,5 @@
 - Ngoặc nhọn ba dòng (taxi) tự vẽ trong `s15` (khung chỉ có hai dòng).
 
 ## Trạng thái
-- Nhánh `video-ham-so`, chưa gộp vào `main`.
+- Nhánh `video-ham-so` (đã trộn `main`, có `github/clip/`), chưa gộp vào `main`.
 - Mới soát ảnh bản dựng thử, chưa xem và nghe video hoàn chỉnh.

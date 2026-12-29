@@ -5,6 +5,14 @@ description: Làm video bài giảng toán tiếng Việt bằng Manim, có gi�
 
 # Video toán có giọng đọc
 
+**Cần kho `tao-video-toan-ngang`**: khung slide (`bai_hoc/khung_ppt.py`), công cụ (`github/`) và workflow nằm trong kho.
+
+**Một bài từ PPTX, trọn vòng** (người dùng gửi PPTX và nói "làm video ngang, giọng AI nam, theo quy ước trong kho"):
+1. Lấy bản mới nhất (mục 0). 2. Trích chữ, xem ảnh slide, kiểm tra toán. 3. Viết lời đọc (công thức dạng
+`[hiện|đọc]`), dựng thumbnail, gửi cả hai và **chờ duyệt**. 4. Cắt hình, viết cảnh, `xem_thu.py`, xem cả trạng thái đề.
+5. `bai.json`: `"nhac": true, "phu_de": true, "clip": true`, phần 1 thêm `"thumb"`, thêm `"chuyen"` nếu muốn đoạn chuyển
+sau một màn hình khó. 6. Chạy workflow, đặt lệnh chờ chạy nền. 7. Báo đẩy, bàn giao, **hỏi trước khi gộp vào `main`**.
+
 Làm theo thứ tự. Lời đọc được chốt trước khi dựng hình, vì giọng đọc quyết định thời lượng, và sửa chữ sau khi tạo giọng làm người dùng tốn credit lần nữa.
 
 ## 0. Đầu phiên: lấy bản mới nhất
@@ -59,7 +67,11 @@ không chia đều. Chỉ có với giọng `ai_nam`, `ai_nu`; giọng thu âm h
   `[Q₃ − Q₁|Q ba trừ Q một]`, `[Δ_Q = 64|…]` viết bằng kí tự Unicode (`ΔQ`, `x̄`, `√`, `₁`, `²`), không dùng cú pháp `{f:..}`.
   Giọng đọc "chữ đọc", phụ đề hiện và tô sáng cả cụm. Cụm trong `the(...)` vẫn viết theo chữ đọc.
   Số thường cũng nên viết `[9,2|chín phẩy hai]`. Không lồng ngoặc, không xuống dòng trong cụm.
-- Vì vậy lời đọc bài mới không còn "chép thẳng vào Vbee" được.
+- Vì vậy lời đọc bài mới không còn "chép thẳng vào Vbee" được. Người dùng cần giọng Vbee thì đưa bản chỉ còn chữ đọc.
+- Thử `tao_giong_ai.py` ngay trong phiên: mạng phải cho `speech.platform.bing.com` (môi trường `tao-video-toan-ngang`),
+  và phải cho edge-tts tin chứng chỉ của proxy (gán `edge_tts.communicate._SSL_CTX` bằng
+  `ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")`). Qua proxy hay lỗi và thử lại nên chậm; trên
+  GitHub Actions không cần gì thêm.
 
 **Thumbnail** (`github/thumbnail.py`, PNG 1280×720, theo mẫu "Toán Thầy Nguyên" người dùng chọn ngày 29/12/2026, đừng
 đổi bố cục): mỗi bài một tấm, bài hai video dùng chung, **không ghi số phần**.

@@ -173,3 +173,4 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools whee
 **Phụ đề từng từ, thumbnail, intro/chuyển slide/outro** (29/12/2026): áp dụng cho bài mới, xem SKILL.md của `video-toan-co-giong`. Đã thử từng phần trong phiên; chưa chạy trọn một bài trên workflow.
 
 **Bài 16 Hàm số** (29/12/2026): xem `BAN GIAO B16 - Hàm số.md`.
+**Phụ đề từng từ, thumbnail, intro/chuyển slide/outro** (29/12/2026): áp dụng cho bài mới, xem SKILL.md của `video-toan-co-giong`. Xem `BAN GIAO - Phụ đề, thumbnail, intro và outro.md`.

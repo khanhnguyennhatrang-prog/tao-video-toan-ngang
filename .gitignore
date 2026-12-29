@@ -10,3 +10,4 @@ khung.json
 _lam-viec/
 kich-ban.json
 tts/
+!github/clip/*.mp4
