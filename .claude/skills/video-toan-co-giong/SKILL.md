@@ -32,6 +32,11 @@ Gửi file cho người dùng duyệt. Kiểm tra toán xong mới gửi, để 
 
 Cách làm: viết "đề + gợi ý" và "lời giải" thành hai đoạn lời đọc riêng; đoạn đầu dùng `self.doan(n, nghi=2)`. Không để lộ lời giải trên màn hình trước khi hết 2 giây.
 
+**Công thức trên màn hình viết như trong PPT:**
+- Phân số viết tử trên, gạch ngang, mẫu dưới (`{f:tử|mẫu}`), kể cả ½. Chỉ gộp một dòng khi hết chỗ.
+- Dấu nhân: PPT viết liền thì viết liền (`2bc cos A`, `2R sin A`), không tự thêm `·` trước sin, cos.
+- Xem công thức gốc trong PPTX (phần `m:f`), đừng chép theo bản chữ một dòng của `trich_pptx.py`.
+
 Video có **nhạc nền nhẹ không vi phạm bản quyền**: thêm `"nhac": true` vào mục của bài trong `github/bai.json`; workflow trộn nhạc do `github/nhac_nen.py` tự tổng hợp. Dựng tại chỗ thì chạy `python github/nhac_nen.py video.mp4`.
 
 ## Người dùng gửi PPTX bài giảng (slide có thẻ màu, nhãn hoạt động, bảng, hình)

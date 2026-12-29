@@ -24,6 +24,7 @@ Mở phiên trên repo này, gửi đề hoặc PPTX và ghi, ví dụ:
 Chi tiết ở skill `.claude/skills/video-toan-co-giong/`. Những điều skill chưa ghi nằm dưới đây.
 
 ## Quy ước cho mọi video mới
+- Công thức trên màn hình như PPT: phân số hai tầng `{f:tử|mẫu}` (hết chỗ mới gộp), không thêm dấu nhân trước sin, cos.
 - Ví dụ, bài tập: đọc đủ đề → gợi ý → **dừng 2 giây** → lời giải. Không để lộ lời giải trước đó.
 - Nhạc nền nhẹ tự tổng hợp: `"nhac": true` trong `github/bai.json`.
 - Bài dài hơn 10 phút (khoảng 9000 ký tự lời đọc) thì đề nghị chia hai video.
