@@ -290,5 +290,7 @@
       "tags": "#toan10 #vecto #ketnoitrithuc #thaykhanhnguyen"
   },
   "sai_so_p1": {"tep": "sai_so.py", "canh": "SaiSo1", "latex": false, "nhac": true, "loi": "loi_doc_sai_so_p1_toan10.md", "giong": "giong_sai_so_p1", "tin": "Ban doc Bai 13 So gan dung va sai so, phan 1, Toan 10 KNTT. Giong ai_nam.", "tags": "#toan10 #saiso #ketnoitrithuc #thaykhanhnguyen"},
-  "sai_so_p2": {"tep": "sai_so.py", "canh": "SaiSo2", "latex": false, "nhac": true, "loi": "loi_doc_sai_so_p2_toan10.md", "giong": "giong_sai_so_p2", "tin": "Ban doc Bai 13 So gan dung va sai so, phan 2, Toan 10 KNTT. Giong ai_nam.", "tags": "#toan10 #saiso #ketnoitrithuc #thaykhanhnguyen"}
+  "sai_so_p2": {"tep": "sai_so.py", "canh": "SaiSo2", "latex": false, "nhac": true, "loi": "loi_doc_sai_so_p2_toan10.md", "giong": "giong_sai_so_p2", "tin": "Ban doc Bai 13 So gan dung va sai so, phan 2, Toan 10 KNTT. Giong ai_nam.", "tags": "#toan10 #saiso #ketnoitrithuc #thaykhanhnguyen"},
+  "xu_the_p1": {"tep": "xu_the.py", "canh": "XuThe1", "latex": false, "nhac": true, "loi": "loi_doc_xu_the_p1_toan10.md", "giong": "giong_xu_the_p1", "tin": "Ban doc Bai 14 Cac so dac trung do xu the trung tam, phan 1, Toan 10 KNTT. Giong ai_nam.", "tags": "#toan10 #thongke #ketnoitrithuc #thaykhanhnguyen"},
+  "xu_the_p2": {"tep": "xu_the.py", "canh": "XuThe2", "latex": false, "nhac": true, "loi": "loi_doc_xu_the_p2_toan10.md", "giong": "giong_xu_the_p2", "tin": "Ban doc Bai 14 Cac so dac trung do xu the trung tam, phan 2, Toan 10 KNTT. Giong ai_nam.", "tags": "#toan10 #thongke #ketnoitrithuc #thaykhanhnguyen"}
 }
