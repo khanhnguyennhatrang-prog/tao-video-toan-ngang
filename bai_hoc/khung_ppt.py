@@ -123,9 +123,9 @@ def tu_cua(s, mau=None):
                     ngat()
                 if w:
                     hien.append((w, mau))
-        elif phan[0] == "f":
+        elif phan[0] in "fh":  # phân số {f:tử|mẫu}, hệ hai dòng có ngoặc nhọn {h:dòng 1|dòng 2}
             tren, duoi = chia_phan_so(phan[2:])
-            hien.append((("f", tu_cua(tren, mau), tu_cua(duoi, mau)), mau))
+            hien.append(((phan[0], tu_cua(tren, mau), tu_cua(duoi, mau)), mau))
         elif phan[0] in "_^c":
             hien.append(((phan[0], tu_cua(phan[2:], mau)), mau))
         else:
@@ -164,6 +164,8 @@ def rong_tu(w, co, dam):
             trong = rong_dong(a[1], co, d)
             if a[0] == "f":
                 ra += max(trong, rong_dong(a[2], co, d)) + 8
+            elif a[0] == "h":
+                ra += max(trong, rong_dong(a[2], co, d)) + 0.55 * co + 2
             else:
                 ra += trong * 0.7 if a[0] == "_" else trong + (0.55 * co + 4 if a[0] == "c" else 0)
         else:
@@ -246,8 +248,20 @@ def net(diem, co, mau):
 
 
 def ve_ky_hieu(a, co, mau, dam):
-    """Chỉ số dưới "_", mũ góc "^", căn "c". Trả (hình, rộng, cao trên, sâu dưới) tính bằng px."""
-    loai, dong = a
+    """Chỉ số dưới "_", mũ góc "^", căn "c", hệ "h". Trả (hình, rộng, cao trên, sâu dưới) tính bằng px."""
+    loai, dong = a[0], a[1]
+    if loai == "h":
+        t, t_tren, t_duoi = ve_phan_so(a[1], co, mau, dam)
+        m, m_tren, m_duoi = ve_phan_so(a[2], co, mau, dam)
+        truc_ = 0.32 * co
+        y_t, y_m = truc_ + 0.12 * co + t_duoi, truc_ - 0.12 * co - m_tren
+        for hinh_, y in ((t, y_t), (m, y_m)):
+            hinh_.shift(np.array([D(0.55 * co) - hinh_.get_left()[0], D(y), 0]))
+        cao, day = y_t + t_tren, y_m - m_duoi
+        ngoac = net([(0.42 * co, cao), (0.28 * co, cao - 0.12 * co), (0.25 * co, truc_ + 0.18 * co),
+                     (0.08 * co, truc_), (0.25 * co, truc_ - 0.18 * co), (0.28 * co, day + 0.12 * co),
+                     (0.42 * co, day)], co, mau)
+        return VGroup(ngoac, t, m), max(t.width, m.width) * 90 + 0.55 * co + 2, cao, -day
     if loai == "_":
         t, tren, duoi = ve_phan_so(dong, co * 0.7, mau, dam)
         t.shift(np.array([-t.get_left()[0], -D(0.2 * co), 0]))
@@ -284,7 +298,7 @@ def xuong_dong(s, co, rong, dam=False):
 
 # Biến số (một chữ cái) và tên điểm (1-4 chữ hoa) in nghiêng như công thức trong PowerPoint
 _CHU = r"[^\W\d_²³¹₀-₉]"  # chữ cái (số mũ, chỉ số không tính)
-_BIEN = re.compile(rf"(?<!{_CHU})(?<!/)(?:kt|(?<=\d)(?:ab|bc|ca)|bc(?=$| cos| sin)|xx|yy|[abcdhkprtquvwxyz]|[A-Z]{{1,4}})(?:′)?(?!{_CHU}|/)")
+_BIEN = re.compile(rf"(?<!{_CHU})(?<!/)(?:kt|kx|ky|xy|Oxy|Ox|Oy|(?<=\d)(?:ab|bc|ca)|bc(?=$| cos| sin)|xx|yy|[abcdhkprtquvwxyzıȷ]|[A-Z]{{1,4}})(?:′)?(?!{_CHU}|/)")
 _KHONG_NGHIENG = {"SGK", "II", "III", "IV", "VI"}
 
 

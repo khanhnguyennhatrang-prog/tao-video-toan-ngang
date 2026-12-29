@@ -268,5 +268,25 @@
       "giong": "giong_tich_vo_huong_p2",
       "tin": "Ban doc Bai 11 Tich vo huong cua hai vecto, phan 2, Toan 10 KNTT. Giong ai_nam.",
       "tags": "#toan10 #vecto #ketnoitrithuc #thaykhanhnguyen"
+  },
+  "toa_do_p1": {
+      "tep": "toa_do.py",
+      "canh": "ToaDo1",
+      "latex": false,
+      "nhac": true,
+      "loi": "loi_doc_toa_do_p1_toan10.md",
+      "giong": "giong_toa_do_p1",
+      "tin": "Ban doc Bai 12 Vecto trong mat phang toa do, phan 1, Toan 10 KNTT. Giong ai_nam.",
+      "tags": "#toan10 #vecto #ketnoitrithuc #thaykhanhnguyen"
+  },
+  "toa_do_p2": {
+      "tep": "toa_do.py",
+      "canh": "ToaDo2",
+      "latex": false,
+      "nhac": true,
+      "loi": "loi_doc_toa_do_p2_toan10.md",
+      "giong": "giong_toa_do_p2",
+      "tin": "Ban doc Bai 12 Vecto trong mat phang toa do, phan 2, Toan 10 KNTT. Giong ai_nam.",
+      "tags": "#toan10 #vecto #ketnoitrithuc #thaykhanhnguyen"
   }
 }
