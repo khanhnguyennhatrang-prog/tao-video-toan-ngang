@@ -61,10 +61,12 @@ không chia đều. Chỉ có với giọng `ai_nam`, `ai_nu`; giọng thu âm h
   Số thường cũng nên viết `[9,2|chín phẩy hai]`. Không lồng ngoặc, không xuống dòng trong cụm.
 - Vì vậy lời đọc bài mới không còn "chép thẳng vào Vbee" được.
 
-**Thumbnail** (`github/thumbnail.py`, PNG 1280×720): mỗi bài một tấm, bài hai video dùng chung, **không ghi số phần**.
-Tên bài ngắn (tối đa 3 dòng), lớp, logo, tên "Thầy Khánh Nguyên". Lưu `bai_hoc/thumbnail/<bai>.png`, xem lại ảnh,
-gửi người dùng cùng lời đọc, và thêm `"thumb": "thumbnail/<bai>.png"` vào mục phần 1 trong `bai.json` để workflow
-gửi Telegram. Ảnh chân dung: `--anh`, chỉ dùng khi người dùng đồng ý; kho công khai nên đừng tự đưa ảnh vào kho.
+**Thumbnail** (`github/thumbnail.py`, PNG 1280×720, theo mẫu "Toán Thầy Nguyên" người dùng chọn ngày 29/12/2026, đừng
+đổi bố cục): mỗi bài một tấm, bài hai video dùng chung, **không ghi số phần**.
+`--chuong "CHƯƠNG V • BÀI 15" --ten "DÒNG 1|DÒNG 2" --hinh <hình minh hoạ của bài> --ra bai_hoc/thumbnail/<bai>.png`
+(`--lop` khi khác Toán 10). Tên bài tối đa 2 dòng. Hình minh hoạ lấy hình bìa đã cắt, không lấy hình có đáp án.
+Xem lại ảnh, gửi người dùng cùng lời đọc, và thêm `"thumb": "thumbnail/<bai>.png"` vào mục phần 1 trong `bai.json`
+để workflow gửi Telegram.
 
 ## Intro, chuyển slide, outro (người dùng yêu cầu, áp dụng cho mọi video mới)
 
