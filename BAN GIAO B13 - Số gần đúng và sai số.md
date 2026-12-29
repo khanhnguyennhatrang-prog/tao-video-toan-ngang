@@ -1,6 +1,6 @@
 # BAN GIAO B13 - Số gần đúng và sai số
 
-Ngày 29/12/2026. Kho `tao-video-toan-ngang`, nhánh `claude/amazing-ramanujan-6844n0` (chưa gộp vào `main`).
+Ngày 29/12/2026. Kho `tao-video-toan-ngang`, đã gộp vào `main`.
 
 ## Đã làm
 Toán 10 (Kết nối tri thức), Bài 13, theo PPT 17 slide, chia hai video, 720p, giọng `ai_nam`, nhạc nền, âm thanh hiệu ứng, dừng 2 giây trước lời giải. Lời đọc đã được duyệt.
@@ -22,7 +22,13 @@ Hai run thành công, đã gửi Telegram. Phần 2 có lần gửi mất kết 
 - `bai_hoc/loi_doc_sai_so_p1_toan10.md`, `..._p2_toan10.md`.
 - `khung_ppt.py` thêm: gạch trên đầu `{~:a}`, căn bậc ba `{k:7}`.
 
+## Cập nhật sau khi dựng video
+- Skill: ô "Gợi ý" chứa đáp án; kí hiệu số đúng, sai số và cách đọc; thẻ thấp thì tách màn hình; số hàng nghìn không ngắt dòng; kí hiệu Hy Lạp và tên in đứng.
+- `xem_thu.py` báo thêm `GỘP phân số` (trước đó không hiện).
+- `trang_bia` tự thu nhỏ tên chương dài để không chạm logo (bài cũ có tên chương ngắn không đổi).
+
 ## Còn chờ
+- Video phần 1 đã gửi: ở trang bìa, nhãn chương chạm nhẹ chữ "Thầy Khánh Nguyên". Mã đã sửa, chưa dựng lại video.
 - Xem và nghe hai video (Claude chỉ soát hình dựng thử, không xem bản cuối, không nghe được âm thanh).
 - Khi đăng: gắn nhãn giọng AI; YouTube chọn "không dành cho trẻ em".
 - Bài tiếp theo: Bài 14, Các số đặc trưng đo xu thế trung tâm.

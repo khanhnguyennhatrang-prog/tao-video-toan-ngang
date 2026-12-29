@@ -31,7 +31,7 @@ for i in range(1, len(doan) + 1):
 kq = subprocess.run([sys.executable, "-m", "manim", "-ql", "-v", "WARNING", "--progress_bar", "none", tep, lop],
                     cwd=ra, env={**os.environ, "SLIDE": chon}, capture_output=True, text=True)
 for dong in kq.stdout.splitlines():
-    if "TRÀN" in dong or "SAI THỨ TỰ" in dong:
+    if "TRÀN" in dong or "SAI THỨ TỰ" in dong or "GỘP" in dong:
         print(dong)
 if kq.returncode:
     sys.exit(kq.stderr[-3000:])

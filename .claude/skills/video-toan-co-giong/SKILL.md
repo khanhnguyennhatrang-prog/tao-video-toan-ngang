@@ -87,6 +87,10 @@ python3 <thư mục skill>/scripts/trich_pptx.py bai.pptx <thư mục tạm>/anh
    - Hình vẽ bằng shape trong PPTX có đáp án: xoá nét và nhãn đó khỏi bản sao PPTX rồi chạy lại `cat_hinh.py` để ra bản `_de` (cách này sạch hơn tô trắng bằng PIL).
    - Hình vẽ sẵn mũi tên tổng, hiệu hay điểm cần tìm cũng là đáp án: chỉ hiện ở đoạn giải.
    - Hình đã vẽ sẵn điểm cần tìm (M, I, K, E, F), trụ đỡ, đường dựng phụ: làm thêm bản `h<slide>_de.png` bằng PIL (tô trắng phần thừa, hoặc vẽ lại đoạn thẳng, tam giác), hiện ở đoạn đề, rồi vẽ đè bản đầy đủ ở đoạn giải. Mở ảnh cắt ở cỡ gốc để lấy toạ độ, đừng ước lượng từ ảnh ghép.
+   - Ô "Gợi ý" trên slide mà thực ra là câu trả lời: tự viết gợi ý khác ở đoạn đề, nội dung ô đó chỉ hiện ở đoạn giải (đổi nhãn "Trả lời"), và nói rõ cho người dùng.
+   - Số đúng, sai số (PPT dùng `m:bar`, bản chữ làm mất gạch): viết `{~:a}`, đọc "a ngang"; Δₐ đọc "đen ta a", δₐ đọc "đen ta nhỏ a". Căn bậc ba `{k:7}`. LibreOffice mất chỉ số 3 của căn bậc ba: xem XML.
+   - Thẻ thấp (khoảng 100 pt) không chứa nổi phân số hai tầng: tách thành màn hình thứ hai cùng số trang (mẫu `s8b` trong `sai_so.py`).
+   - Số hàng nghìn ("3 574 625") đổi dấu cách thành dấu cách không ngắt (mẫu `muc()` trong `sai_so.py`).
    - LibreOffice có thể làm mất chữ vectơ (u, v, F) khi đổi sang PDF: lấy chữ theo `trich_pptx.py`, không theo ảnh.
    - Slide chỉ có lời giải nhưng trang chật: để đề và lời giải cùng chỗ, thẻ giải ở đoạn sau vẽ đè lên thẻ đề (mẫu `s12` trong `tong_hieu.py`).
    - Số có dấu cách ("22 148 N") có thể bị ngắt đôi ở cuối dòng: tách câu thành hai dòng trong thẻ.

@@ -32,7 +32,7 @@ def muc(d, ds):
 
 # ---------- Phần 1 ----------
 def s1():
-    ev = trang_bia("CHƯƠNG V: CÁC SỐ ĐẶC TRƯNG CỦA MẪU SỐ LIỆU KHÔNG GHÉP NHÓM", "BÀI 13 – PHẦN 1",
+    return trang_bia("CHƯƠNG V: CÁC SỐ ĐẶC TRƯNG CỦA MẪU SỐ LIỆU KHÔNG GHÉP NHÓM", "BÀI 13 – PHẦN 1",
                      "SỐ GẦN ĐÚNG\nVÀ SAI SỐ", "Nguồn: SGK Toán 10 Tập 1, trang 73 – 77",
                      ["Hiểu khái niệm số gần đúng, sai số tuyệt đối.",
                       "Xác định số gần đúng với độ chính xác cho trước.",
@@ -40,10 +40,6 @@ def s1():
                      "h1", "hôm nay", "bài mười ba",
                      cum_muc_tieu=["hiểu khái niệm", "xác định được số gần đúng", "xác định được sai số",
                                    "dùng được máy tính"])
-    # tên chương dài: thu nhỏ nhãn để không chạm logo
-    d, cum, _ = ev[1]
-    ev[1] = (d, cum, nhan("CHƯƠNG V: CÁC SỐ ĐẶC TRƯNG CỦA MẪU SỐ LIỆU KHÔNG GHÉP NHÓM", 91, 82, NGOC, 12))
-    return ev
 
 
 def s2():

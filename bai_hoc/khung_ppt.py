@@ -796,8 +796,11 @@ def nen_trang(ket=False):
 def trang_bia(chuong, so_bai, ten, nguon, muc_tieu, anh_bia, cum_chuong, cum_bai, cum_mon="môn Toán",
               bo_sach="Môn Toán 10 – Bộ sách Kết nối tri thức với cuộc sống", cum_muc_tieu=None):
     """muc_tieu = 4 chuỗi; anh_bia = tên ảnh trong thư mục hình."""
+    co_chuong = 14
+    while co_chuong > 11 and rong_px(chuong, co_chuong, True) + 30 > 540:  # tên chương dài: không chạm logo, tên thầy
+        co_chuong -= 0.5
     ev = [(0, "Chào các em", nen_trang()),
-          (0, cum_chuong, nhan(chuong, 91, 82, NGOC, 14)),
+          (0, cum_chuong, nhan(chuong, 91, 82, NGOC, co_chuong)),
           (0, cum_bai, VGroup(dat(khoi(so_bai, 32, 500, CAM, True), 91, 140),
                               dat(khoi(ten, 40, 690, XANH, True), 91, 200))),
           (0, cum_mon, VGroup(

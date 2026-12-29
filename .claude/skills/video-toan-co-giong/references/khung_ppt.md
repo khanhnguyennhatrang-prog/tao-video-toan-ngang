@@ -78,6 +78,9 @@ hiện ngay đầu đoạn). Cụm có nhiều cách viết thì ghi "A|B".
 
 Đồ thị, miền nghiệm tự vẽ: hàm `mp()` trong `bai_hoc/bpt_hai_an.py`.
 
+Kí hiệu Hy Lạp (π, δ, Δ) muốn ra font công thức, hoặc chữ hoa là tên ("dây chuyền A") không được in nghiêng:
+chỉnh `khung_ppt._BIEN`, `khung_ppt.khoang_nghieng` ngay trong tệp bài (mẫu đầu `bai_hoc/sai_so.py`), không sửa khung.
+
 ## Lệnh
 
 ```bash
@@ -86,7 +89,7 @@ python3 <skill>/scripts/cat_hinh.py bai.pptx bai_hoc/hinh_<bai>  # cắt mọi "
 python <skill>/scripts/xem_thu.py <bai>.py <Lop> loi_doc.md giong_<bai> <tạm>/thu 3,7   # chạy trong bai_hoc
 ```
 
-`xem_thu.py` báo `TRÀN` (chữ quá ô) và `SAI THỨ TỰ` (dòng trong thẻ hiện trước dòng trên). Số sau cùng là
+`xem_thu.py` báo `GỘP phân số`, `TRÀN` (chữ quá ô) và `SAI THỨ TỰ` (dòng trong thẻ hiện trước dòng trên). Số sau cùng là
 `trang_dau` + thứ tự hàm trong `slide` (đếm từ 0): thường trùng số trang, nhưng lệch sau khi tách một trang
 thành hai màn hình. Không khớp màn hình nào thì script báo lỗi `StopIteration`.
 
