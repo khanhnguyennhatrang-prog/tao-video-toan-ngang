@@ -17,7 +17,13 @@ config.background_color = "#F8FAFC"
 # Bộ đệm của Manim bỏ luôn âm thanh thêm ngay sau một cảnh lấy từ đệm: phải tắt, nếu không mất giọng
 config.disable_caching = True
 
-FONT = "DejaVu Sans"
+# PowerPoint dùng Arial và Cambria Math; hai font dưới đây miễn phí, cùng bề rộng chữ.
+# Cần gói fonts-liberation, fonts-crosextra-caladea.
+FONT = "Liberation Sans"
+FONT_TOAN = "Caladea"
+# Riêng tiêu đề chính của slide: PowerPoint dùng Segoe UI (có bản quyền); Open Sans có nét gần nhất, đủ dấu tiếng Việt.
+# Selawik (bản mở của Segoe UI) thiếu dấu tiếng Việt, đừng dùng. Cần gói fonts-open-sans.
+FONT_TIEU_DE = "Open Sans"
 _SO_THE = count()
 BAI = {}  # thông tin của bài, đặt bằng cai_dat()
 
@@ -54,8 +60,9 @@ def D(px):
 
 
 # ---------- Chữ ----------
-_FONT_DO = ImageFont.truetype("DejaVuSans.ttf", 100)
-_FONT_DAM = ImageFont.truetype("DejaVuSans-Bold.ttf", 100)
+_FONT_DO = ImageFont.truetype("LiberationSans-Regular.ttf", 100)
+_FONT_DAM = ImageFont.truetype("LiberationSans-Bold.ttf", 100)
+_FONT_TD = ImageFont.truetype("OpenSans-Bold.ttf", 100)
 _HE_SO = {}
 
 
@@ -103,7 +110,76 @@ def xuong_dong(s, co, rong, dam=False):
     return dong
 
 
-def ve_dong(dong, co, mau, dam):
+# Biến số (một chữ cái) và tên điểm (1-4 chữ hoa) in nghiêng như công thức trong PowerPoint
+_BIEN = re.compile(r"(?<![^\W\d_])(?<!/)(?:kt|[abcdkptquvxyz]|[A-Z]{1,4})(?:′)?(?![^\W\d_]|/)")
+_KHONG_NGHIENG = {"SGK", "II", "III", "IV", "VI"}
+
+
+def khoang_nghieng(s):
+    ra = []
+    for m in _BIEN.finditer(s):
+        a, b = m.span()
+        if m[0] in _KHONG_NGHIENG:
+            continue
+        if s[b:b + 1] == ")":
+            mo = 0  # số ngoặc đang mở trước chữ này
+            for c in s[:a]:
+                mo = mo + 1 if c == "(" else max(0, mo - 1) if c == ")" else mo
+            if not mo:
+                continue  # nhãn ý "a)", "b)"
+        if m[0] in ("N", "m") and re.search(r"\d\s$", s[:a]):
+            continue  # đơn vị
+        if m[0] == "A" and s[b:b + 2] == ", " and "Chọn" in s[:a]:
+            continue
+        ra.append((a, b))
+    return ra
+
+
+_DAU_TOAN = set("=+−≠≤≥<>⇔⇒√|·×÷≈⊥∈′°")
+
+
+def khoang_toan(s):
+    """Các đoạn là công thức (viết bằng font toán): cụm từ liền nhau chỉ gồm biến, số, dấu, có ít nhất một biến hay dấu."""
+    bien = khoang_nghieng(s)
+    cum, hien = [], []
+    for m in re.finditer(r"\S+", s):
+        a, b = m.span()
+        con = "".join(" " if any(x <= i < y for x, y in bien) else s[i] for i in range(a, b))
+        if re.search(r"[^\W\d_]", con):  # còn chữ cái ngoài biến: là lời văn
+            cum.append(hien)
+            hien = []
+        else:
+            hien.append((a, b))
+            if s[b - 1] in ".;,:?" :
+                cum.append(hien)
+                hien = []
+    cum.append(hien)
+    ra = []
+    for c in filter(None, cum):
+        a, b = c[0][0], c[-1][1]
+        while b > a and s[b - 1] in ".;,:?":
+            b -= 1
+        if any(x < b and y > a for x, y in bien) or _DAU_TOAN & set(s[a:b]):
+            ra.append((a, b))
+    return ra
+
+
+def tach_vec(s, vec):
+    """Áp dụng khoang_nghieng, khoang_toan khi có vectơ: ngắt tại hai đầu vectơ để "k⟨a⟩", "3⟨MB⟩" vẫn là công thức."""
+    moc = sorted({k for ab in vec for k in ab})
+    moi, vi_tri_cu = "", []
+    for i, c in enumerate(s):
+        if i in moc:
+            moi += "\u2009"  # khoảng trắng mảnh, chỉ dùng để dò, không vẽ
+            vi_tri_cu.append(i)
+        moi += c
+        vi_tri_cu.append(i)
+    vi_tri_cu.append(len(s))
+    doi = lambda ds: [(vi_tri_cu[a], vi_tri_cu[b]) for a, b in ds]
+    return doi(khoang_nghieng(moi)), doi(khoang_toan(moi))
+
+
+def ve_dong(dong, co, mau, dam, font=FONT):
     chuoi, t2c, t2w = "", {}, {}
     for w in dong:
         if chuoi:
@@ -129,8 +205,11 @@ def ve_dong(dong, co, mau, dam):
     moi.append(len(sach))
     doi = lambda k: "[%d:%d]" % tuple(moi[int(v)] for v in k[1:-1].split(":"))
     t2c, t2w = {doi(k): v for k, v in t2c.items()}, {doi(k): v for k, v in t2w.items()}
-    t = Text(sach, font=FONT, font_size=96, color=mau, weight=BOLD if dam else NORMAL,
-             t2c=t2c, t2w=t2w, disable_ligatures=bool(vec)).scale(co / 96)
+    nghieng, toan = ([], []) if dam else tach_vec(sach, vec)
+    t = Text(sach, font=font, font_size=96, color=mau, weight=BOLD if dam else NORMAL,
+             t2c=t2c, t2w=t2w, t2s={f"[{a}:{b}]": ITALIC for a, b in nghieng},
+             t2f={f"[{a}:{b}]": FONT_TOAN for a, b in toan},
+             disable_ligatures=bool(vec)).scale(co / 96)
     t.vec = []
     for k in duoi:
         if len(t) != len(sach):
@@ -156,14 +235,14 @@ def mui_ten(cac, co):
                       [[phai - dau, y + dau * 0.6, 0], [phai, y, 0], [phai - dau, y - dau * 0.6, 0]]))
 
 
-def khoi(s, co, rong, mau=MUC, dam=False, giua=False):
+def khoi(s, co, rong, mau=MUC, dam=False, giua=False, font=FONT):
     """Một đoạn chữ tự xuống dòng, góc trái trên ở (0, 0)."""
     nhom, y = VGroup(), 0
     for dong in xuong_dong(s, co, rong, dam):
         if not dong:  # ô trống trong bảng
             y += co * 1.5
             continue
-        t = ve_dong(dong, co, mau, dam)
+        t = ve_dong(dong, co, mau, dam, font)
         day = np.percentile([g.get_bottom()[1] for g in t], 70)  # đường chân chữ, bỏ dấu nặng
         t.shift(UP * (-D(y + co) - day))
         x = D(rong / 2) - t.width / 2 if giua else 0
@@ -243,7 +322,7 @@ def the(o, ten, mau, muc, co=22):
     khung = VGroup(hop(x, y, w, h, mau, NEN[mau]))
     if ten:
         khung.add(nhan(ten, x + 12, y + 7, mau, 15))
-    ra, yy = [], y + 41 + max(0, (h - 46 - tong) / 2)
+    ra, yy = [], y + 46  # chữ sát nhãn thẻ, như PowerPoint
     for k, (d, cum, _) in zip(cac, muc):
         ra.append((d, cum, dat(k, x + 16, yy)))
         yy += k.cao + 4
@@ -366,9 +445,9 @@ def khung(so, nhan_hd, ten, mau):
     t = chu(chay, 0, 33, 13, XAM)
     g.add(t.shift(RIGHT * (P(1227, 0)[0] - t.get_right()[0])))
     co = 30
-    while rong_px(ten, co, True) > 1060:
+    while _FONT_TD.getlength(ten) / 100 * co > 1000:  # một dòng, không chạm logo
         co -= 1
-    g.add(dat(khoi(ten, co, 1120, XANH, True), 53, 63))
+    g.add(dat(khoi(ten, co, 1180, XANH, True, font=FONT_TIEU_DE), 53, 63))
     g.add(Line(P(53, 680), P(1227, 680), color=VIEN, stroke_width=1.5))
     g.add(dat(khoi(BAI["chan"], 13, 700, XAM), 53, 688))
     t = chu(f"Trang {so} / {BAI['so_trang']}", 0, 699, 13, XANH, True)

@@ -34,6 +34,20 @@ Cách làm: viết "đề + gợi ý" và "lời giải" thành hai đoạn lờ
 
 Video có **nhạc nền nhẹ không vi phạm bản quyền**: thêm `"nhac": true` vào mục của bài trong `github/bai.json`; workflow trộn nhạc do `github/nhac_nen.py` tự tổng hợp. Dựng tại chỗ thì chạy `python github/nhac_nen.py video.mp4`.
 
+## Font và canh chữ (video theo PPT, theo yêu cầu người dùng)
+
+| Chỗ | PowerPoint | Trong video (miễn phí) |
+|---|---|---|
+| Tiêu đề chính, mỗi slide một cái ("Bài tập 4.11 và 4.12", "Sơ đồ tổng kết bài học") | Segoe UI | Open Sans đậm |
+| Mọi chữ còn lại | Arial | Liberation Sans (cùng bề rộng Arial) |
+| Công thức, biến số, tên điểm | Cambria Math | Caladea (cùng bề rộng Cambria), biến và tên điểm in nghiêng |
+
+- Chữ trong thẻ canh **sát dưới nhãn thẻ**, không canh giữa theo chiều dọc.
+- `khung_ppt.py` đã làm sẵn cả ba: cứ viết chữ thường, khung tự nhận ra công thức. Sau khi dựng thử, nhìn xem có chữ thường bị in nghiêng (hoặc biến bị bỏ sót) thì sửa `khoang_nghieng`.
+- Máy dựng cần `fonts-liberation fonts-crosextra-caladea fonts-open-sans` (workflow `dung_video.yml` đã cài). Thiếu font thì Pango lặng lẽ thay font khác.
+- Không chép Segoe UI, Cambria Math vào kho (có bản quyền). Selawik thiếu dấu tiếng Việt, không dùng.
+- Bài cũ (đến Bài 10) làm bằng DejaVu Sans; dựng lại bài cũ thì soát lại mọi slide vì chữ xuống dòng khác.
+
 ## Người dùng gửi PPTX bài giảng (slide có thẻ màu, nhãn hoạt động, bảng, hình)
 
 Dùng khung có sẵn, không viết lại. Đọc `references/khung_ppt.md` thay cho mã khung và bài mẫu.
@@ -103,7 +117,7 @@ Khi cài hay dựng, ghi nhật ký ra tệp và chỉ xem phần cuối khi l�
 Phiên Claude trên web (Ubuntu) chưa có manim; `pip install` thẳng bị lỗi, phải cài gói hệ thống trước rồi dùng venv:
 
 ```bash
-(apt-get update -qq && apt-get install -y -qq ffmpeg pkg-config libpango1.0-dev libcairo2-dev python3-dev fonts-dejavu && python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools wheel && /tmp/venv/bin/pip install -q manim==0.22.1) > /tmp/cai.log 2>&1 || tail -20 /tmp/cai.log
+(apt-get update -qq && apt-get install -y -qq ffmpeg pkg-config libpango1.0-dev libcairo2-dev python3-dev fonts-dejavu fonts-liberation fonts-crosextra-caladea fonts-open-sans && python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools wheel && /tmp/venv/bin/pip install -q manim==0.22.1) > /tmp/cai.log 2>&1 || tail -20 /tmp/cai.log
 ```
 
 ```bash

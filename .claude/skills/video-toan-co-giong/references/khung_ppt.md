@@ -3,6 +3,8 @@
 Toạ độ: ô `o = (x, y, rộng, cao)` tính bằng pt của slide (960 x 540), đúng số `trich_pptx.py` in ra.
 `pt(*o)` đổi sang px 1280 x 720; các hàm ghi "px" nhận số đã đổi.
 
+Font: tiêu đề Open Sans, chữ Liberation Sans (Arial), công thức Caladea (Cambria) tự nhận; chữ trong thẻ canh sát trên. Chi tiết ở SKILL.md.
+
 ## Tệp bài
 
 ```python

@@ -34,6 +34,9 @@ Hai run thành công, đã gửi Telegram. Run phần 1 mất kết nối khi g�
 - `SKILL.md`: tạo hình `_de` khi hình vẽ sẵn đáp án; PDF mất chữ vectơ thì theo chữ trích từ PPTX; mẫu lớp tạm xem trạng thái đề; báo thời gian dự kiến khi chạy workflow.
 - `references/khung_ppt.md`: tên thẻ sơ đồ 4 cột tối đa khoảng 18 chữ.
 
+## Đổi font cho các bài sau (ngày 29/12/2026)
+Theo PPT: tiêu đề chính Segoe UI, chữ Arial, công thức Cambria Math; video dùng Open Sans, Liberation Sans, Caladea. Chữ trong thẻ canh sát trên. Đã đưa vào `khung_ppt.py`, `SKILL.md`, `dung_video.yml`; soát bằng ảnh dựng thử Bài 10, chưa chạy trên GitHub. **Hai video Bài 10 đã gửi vẫn là kiểu cũ**, không dựng lại theo yêu cầu.
+
 ## Còn chờ
 - Xem và nghe hai video (Claude chỉ soát hình dựng thử, chưa xem bản cuối, không nghe được âm thanh).
 - Khi đăng: gắn nhãn giọng AI; YouTube chọn "không dành cho trẻ em".
