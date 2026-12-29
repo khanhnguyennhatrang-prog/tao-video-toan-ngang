@@ -22,7 +22,7 @@ Bài tập năm chấm mười một. Mỗi khẳng định sau đúng hay sai? 
 
 Bài tập năm chấm mười hai. Cho hai mẫu số liệu A và B được biểu diễn bằng biểu đồ chấm như hình. Không tính toán, hãy cho biết hai mẫu có cùng khoảng biến thiên, cùng số trung bình không? Mẫu nào có phương sai lớn hơn? Gợi ý: quan sát tính đối xứng, và xem mẫu nào có các chấm dồn vào giữa nhiều hơn.
 
-Trả lời. Có. Hai mẫu cùng có khoảng biến thiên bằng sáu, và số trung bình bằng sáu vì đều đối xứng qua sáu. Mẫu A phân tán hơn nên phương sai lớn hơn.
+Đáp án. Có. Hai mẫu cùng có khoảng biến thiên bằng sáu, và số trung bình bằng sáu vì đều đối xứng qua sáu. Mẫu A phân tán hơn nên phương sai lớn hơn.
 
 Bài tập năm chấm mười ba. Mẫu số liệu gồm mười số dương không hoàn toàn giống nhau. Các số đo độ phân tán, gồm khoảng biến thiên, khoảng tứ phân vị, độ lệch chuẩn, thay đổi thế nào nếu: câu a, nhân mỗi giá trị với hai; câu b, cộng mỗi giá trị với hai? Gợi ý: xem khoảng cách giữa các giá trị thay đổi ra sao.
 

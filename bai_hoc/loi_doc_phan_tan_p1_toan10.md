@@ -6,7 +6,7 @@ Hoạt động một, mở đầu. Ai học đều hơn? Điểm trung bình mô
 
 Một, khoảng biến thiên. Hoạt động một. Điểm số của hai câu lạc bộ trong năm mùa giải Ngoại hạng Anh, từ hai nghìn không trăm mười bốn đến hai nghìn không trăm mười chín. Leicester City: bốn mươi mốt; tám mươi mốt; bốn mươi bốn; bốn mươi bảy; năm mươi hai. Everton: bốn mươi bảy; bốn mươi bảy; sáu mươi mốt; bốn mươi chín; năm mươi tư. Có thể nói Everton thi đấu ổn định hơn Leicester City không? Vì sao? Gợi ý: hãy xem điểm của mỗi đội trải từ số nào đến số nào.
 
-Trả lời. Đồng ý. Leicester City có điểm từ bốn mươi mốt đến tám mươi mốt, còn Everton chỉ từ bốn mươi bảy đến sáu mươi mốt.
+Đáp án. Đồng ý. Leicester City có điểm từ bốn mươi mốt đến tám mươi mốt, còn Everton chỉ từ bốn mươi bảy đến sáu mươi mốt.
 
 Định nghĩa. Khoảng biến thiên, kí hiệu là R, là hiệu số giữa giá trị lớn nhất và giá trị nhỏ nhất trong mẫu số liệu. Ý nghĩa: khoảng biến thiên dùng để đo độ phân tán của mẫu số liệu. Khoảng biến thiên càng lớn thì mẫu số liệu càng phân tán.
 
