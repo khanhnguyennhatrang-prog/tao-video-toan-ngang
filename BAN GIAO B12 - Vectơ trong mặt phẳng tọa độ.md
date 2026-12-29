@@ -1,6 +1,6 @@
-# BAN GIAO B12 - Vectơ trong mặt phẳng toạ độ
+# BAN GIAO B12 - Vectơ trong mặt phẳng tọa độ
 
-Ngày 29/12/2026. Kho `tao-video-toan-ngang`, nhánh `claude/fervent-wozniak-0163kh` (chưa gộp vào `main`).
+Ngày 29/12/2026. Kho `tao-video-toan-ngang`, đã gộp vào `main`.
 
 ## Đã làm
 Toán 10 (Kết nối tri thức), Bài 12, theo PPT 20 slide, chia hai video, 720p, giọng `ai_nam`, nhạc nền, âm thanh hiệu ứng, dừng 2 giây trước lời giải. Lời đọc đã được duyệt.
@@ -22,6 +22,14 @@ Hai run thành công, đã gửi Telegram.
 - `bai_hoc/toa_do.py`, `bai_hoc/hinh_toa_do/` (bản `*_de.png`: xoá nét đáp án khỏi bản sao PPTX rồi `cat_hinh.py` lại).
 - `bai_hoc/loi_doc_toa_do_p1_toan10.md`, `..._p2_toan10.md`.
 - `khung_ppt.py`: thêm hệ hai phương trình `{h:dòng 1|dòng 2}`; in nghiêng `Ox`, `Oy`, `Oxy`, `kx`, `ky`, `xy`, `ı`, `ȷ`. Vectơ i, j viết `⟨ı⟩`, `⟨ȷ⟩` để dấu chấm không chạm mũi tên.
+
+## Sau khi gửi video
+- Người dùng yêu cầu nội dung trong bảng canh giữa ô. `khung_ppt.py` đã sửa, áp dụng từ video sau.
+- **Người dùng không muốn dựng lại video Bài 12** (lượt 52508832177 đã huỷ trước khi dựng). Bảng bài 4.21 trong video phần 2 đã gửi vẫn canh trái.
+- Skill cập nhật: bảng canh giữa; hệ phương trình có ngoặc nhọn; hình đề bỏ nét đáp án; thời gian dựng; không tự dựng lại video đã gửi.
+
+## Mở phiên mới
+Gửi PPTX và ghi: "Làm video ngang từ PPT này, giọng AI nam, theo quy ước trong kho."
 
 ## Còn chờ
 - Xem và nghe hai video (Claude chỉ soát hình dựng thử, chưa xem bản cuối, không nghe được âm thanh).

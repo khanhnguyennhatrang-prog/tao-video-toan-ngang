@@ -121,7 +121,7 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools whee
 - Commit và đẩy trước khi kết thúc lượt.
 
 ## Việc đang chờ
-- Bài 12: chờ người dùng xem hai video (chi tiết ở `BAN GIAO B12 - Vectơ trong mặt phẳng toạ độ.md`).
+- Bài 12: chờ người dùng xem hai video; không dựng lại (bảng canh giữa áp dụng từ bài sau) (chi tiết ở `BAN GIAO B12 - Vectơ trong mặt phẳng tọa độ.md`).
 - Bài 10, Bài 9: chờ người dùng xem các video.
 - Bài 8: chờ người dùng xem hai video.
 - Bài 7: chờ người dùng xem hai video và đối chiếu đề 3.10, 3.11 với SGK.

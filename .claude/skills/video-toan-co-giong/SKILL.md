@@ -186,6 +186,8 @@ Nhiều phiên làm song song trên kho này: trước khi gộp vào `main` th�
 
 ## 6. Sau mỗi video
 
+**Video đã gửi:** người dùng góp ý trình bày thì sửa khung cho các video sau và **hỏi trước khi dựng lại** video cũ (Bài 12: không muốn dựng lại).
+
 **Bàn giao:** ghi tệp `BAN GIAO B<số> - <tên bài>.md` ở gốc kho (ví dụ `BAN GIAO B11 - Tích vô hướng của hai vectơ.md`), thêm một dòng vào `BAN_GIAO.md`, rồi gửi tệp cho người dùng.
 
 **Logo:** `bai_hoc/logo/logo_thay_khanh.png` là hình thầy đứng (cả người), người dùng muốn giữ hình này (29/12/2026). Đã làm sạch viền răng cưa và thêm viền trắng. Logo mờ là do hiển thị quá nhỏ và thu nhỏ lúc dựng: khung PPT đặt cao 80 px (tên bên trái), thu sẵn bằng `anh_logo()`. Đừng thu nhỏ lại.
