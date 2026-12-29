@@ -8,6 +8,9 @@ import re
 
 CUM = re.compile(r"\[([^\[\]|]+)\|([^\[\]|]+)\]([^\s\[]*)")
 
+# trong chữ hiện, ngoặc vuông viết ［ ］ (ví dụ nửa khoảng), đổi lại khi lên phụ đề
+_NGOAC = str.maketrans("［］", "[]")
+
 
 def tach(van):
     """Trả (chữ để đọc, [(chữ hiện, vị trí đầu, vị trí cuối) trong chữ đọc])."""
@@ -22,7 +25,7 @@ def tach(van):
 
     for m in CUM.finditer(van):
         thuong(van[dau:m.start()])
-        tu.append((m[1] + m[3], len(doc), len(doc) + len(m[2])))
+        tu.append((m[1].translate(_NGOAC) + m[3], len(doc), len(doc) + len(m[2])))
         doc += m[2] + m[3]
         dau = m.end()
     thuong(van[dau:])
