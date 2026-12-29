@@ -58,6 +58,7 @@ Video có **nhạc nền nhẹ không vi phạm bản quyền**: thêm `"nhac": 
 | Công thức, biến số, tên điểm | Cambria Math | Caladea (cùng bề rộng Cambria), biến và tên điểm in nghiêng |
 
 - Chữ trong thẻ canh **sát dưới nhãn thẻ**, không canh giữa theo chiều dọc.
+- Nội dung **trong bảng canh giữa ô**, cả ngang lẫn dọc, kể cả dòng tiêu đề (người dùng yêu cầu 29/12/2026). `bang`, `bang_giai` trong `khung_ppt.py` đã làm sẵn; bảng tự vẽ cũng canh giữa.
 - `khung_ppt.py` đã làm sẵn cả ba: cứ viết chữ thường, khung tự nhận ra công thức. Sau khi dựng thử, nhìn xem có chữ thường bị in nghiêng (hoặc biến bị bỏ sót) thì sửa `khoang_nghieng`.
 - Máy dựng cần `fonts-liberation fonts-crosextra-caladea fonts-open-sans` (workflow `dung_video.yml` đã cài). Thiếu font thì Pango lặng lẽ thay font khác.
 - Không chép Segoe UI, Cambria Math vào kho (có bản quyền). Selawik thiếu dấu tiếng Việt, không dùng.
@@ -81,7 +82,9 @@ python3 <thư mục skill>/scripts/trich_pptx.py bai.pptx <thư mục tạm>/anh
    - Hình, bảng trên slide có sẵn đáp án (vận tốc đã tính, ô Đ/S): chỉ cho hiện ở đoạn giải (`bang_giai`, `hinh_o` đoạn giải).
    - Vectơ viết `⟨AB⟩`, `⟨v_a⟩`; không chép kí hiệu từ `trich_pptx.py` (mất mũi tên), đối chiếu ảnh slide. Lời đọc viết "vectơ A B".
    - Hình slide có chữ hiện lỗi kiểu "v_a" thì vẽ đè nhãn bằng PIL lên ảnh đã cắt.
-   - Một trang có ba bài tập trở lên: tách hai màn hình cùng số trang.
+   - Một trang có ba bài tập trở lên, hoặc thẻ phải thu chữ dưới cỡ 18: tách hai màn hình cùng số trang (đề ở lại cùng lời giải).
+   - Hệ phương trình viết có ngoặc nhọn hai dòng `{h:x = 5|y = 0}`, không viết liền bằng dấu chấm phẩy.
+   - Hình vẽ bằng shape trong PPTX có đáp án: xoá nét và nhãn đó khỏi bản sao PPTX rồi chạy lại `cat_hinh.py` để ra bản `_de` (cách này sạch hơn tô trắng bằng PIL).
    - Hình vẽ sẵn mũi tên tổng, hiệu hay điểm cần tìm cũng là đáp án: chỉ hiện ở đoạn giải.
    - Hình đã vẽ sẵn điểm cần tìm (M, I, K, E, F), trụ đỡ, đường dựng phụ: làm thêm bản `h<slide>_de.png` bằng PIL (tô trắng phần thừa, hoặc vẽ lại đoạn thẳng, tam giác), hiện ở đoạn đề, rồi vẽ đè bản đầy đủ ở đoạn giải. Mở ảnh cắt ở cỡ gốc để lấy toạ độ, đừng ước lượng từ ảnh ghép.
    - LibreOffice có thể làm mất chữ vectơ (u, v, F) khi đổi sang PDF: lấy chữ theo `trich_pptx.py`, không theo ảnh.
@@ -174,7 +177,7 @@ gh api -X POST repos/<chủ>/<kho>/actions/workflows/dung_video.yml/dispatches -
 ```
 
 Chờ workflow bằng một lệnh Bash chạy nền (lặp `gh api .../actions/runs/<id>` mỗi 60 giây tới khi `completed`),
-không hỏi liên tục. Vừa bấm chạy thì **báo người dùng thời gian dự kiến**: khoảng 11 phút, và có thể thêm 10 phút mỗi lần bước gửi Telegram mất kết nối. Đang chờ mà người dùng hỏi thì xem `steps` trong `actions/runs/<id>/jobs` để nói đang ở bước nào. Mỗi video 7–10 phút dựng khoảng 10–15 phút; hai phần chạy song song được. Trong nhật ký, dòng `::error::Video hon 50 MB` là
+không hỏi liên tục. Vừa bấm chạy thì **báo người dùng thời gian dự kiến**: video 11–13 phút, giọng tạo mới, mất khoảng 25 phút (đo ở Bài 12, hai phần chạy song song); dựng lại khi giọng đã lưu thì ngắn hơn; có thể thêm 10 phút mỗi lần bước gửi Telegram mất kết nối. Đang chờ mà người dùng hỏi thì xem `steps` trong `actions/runs/<id>/jobs` để nói đang ở bước nào. Mỗi video 7–10 phút dựng khoảng 10–15 phút; hai phần chạy song song được. Trong nhật ký, dòng `::error::Video hon 50 MB` là
 chữ của script được in lại, không phải lỗi; xem `conclusion` và dòng `ls -l` của tệp mp4.
 
 Phiên web có thể không tải được Artifacts (máy chủ `blob.core.windows.net` bị chặn): đừng thử vòng, soát bằng ảnh `xem_thu.py`, xem nhật ký job để biết đã gửi Telegram, và nói rõ chưa xem bản cuối. Nhật ký có "mat ket noi, thu lai" ở bước gửi thì báo người dùng có thể bị gửi trùng.
@@ -182,6 +185,8 @@ Phiên web có thể không tải được Artifacts (máy chủ `blob.core.wind
 Nhiều phiên làm song song trên kho này: trước khi gộp vào `main` thì `git fetch`, trộn `main` vào nhánh. Nếu `khung_ppt.py` có thay đổi từ hai phía, dựng `xem_thu.py` mọi bài theo PPT ở cả `main` lẫn bản đã trộn rồi so ảnh; không đẩy đè.
 
 ## 6. Sau mỗi video
+
+**Video đã gửi:** người dùng góp ý trình bày thì sửa khung cho các video sau và **hỏi trước khi dựng lại** video cũ (Bài 12: không muốn dựng lại).
 
 **Bàn giao:** ghi tệp `BAN GIAO B<số> - <tên bài>.md` ở gốc kho (ví dụ `BAN GIAO B11 - Tích vô hướng của hai vectơ.md`), thêm một dòng vào `BAN_GIAO.md`, rồi gửi tệp cho người dùng.
 
