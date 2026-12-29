@@ -80,6 +80,13 @@ không chia đều. Chỉ có với giọng `ai_nam`, `ai_nu`; giọng thu âm h
 Xem lại ảnh, gửi người dùng cùng lời đọc, và thêm `"thumb": "thumbnail/<bai>.png"` vào mục phần 1 trong `bai.json`
 để workflow gửi Telegram.
 
+## Chữ trên slide chạy theo giọng đọc (đang thử ở Bài 16, thay ô phụ đề)
+
+Người dùng yêu cầu ngày 29/12/2026: không tạo ô phụ đề riêng; chữ có sẵn trên slide hiện từng từ theo giọng đọc và
+tô vàng từ đang đọc. Lớp bài đặt `chu_chay = True` (`bai_hoc/chu_chay.py`), mục trong `bai.json` để `"phu_de": false`.
+Tiêu đề, chân trang, bảng và hình hiện nguyên khối. Lời đọc càng sát chữ trên slide thì tô sáng càng khớp.
+Người dùng xem và đồng ý thì dùng cho mọi bài mới.
+
 ## Intro, chuyển slide, outro (người dùng yêu cầu, áp dụng cho mọi video mới)
 
 Đoạn phim ở `github/clip/` (`intro`, `chuyen`, `outro`); workflow ghép bằng `github/ghep_clip.py` khi mục trong `bai.json`

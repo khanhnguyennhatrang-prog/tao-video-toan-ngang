@@ -348,7 +348,7 @@ def s15():
     dong = VGroup(*[dat(khoi(t, 20, w - 100), x + 100, y + 124 + 32 * i) for i, t in enumerate(
         ("10 nếu 0 < x ≤ 0,6;", "13x + 2,2 nếu 0,6 < x ≤ 25;", "11x + 52,2 nếu x > 25."))])
     ngoac = Brace(dong, LEFT, buff=D(6), color=MUC)
-    ev.append((2, "Nếu", VGroup(dong, ngoac, dat(khoi("y =", 20, 60), x + 36, y + 156))))
+    ev.append((2, "Nếu", VGroup(dat(khoi("y =", 20, 60), x + 36, y + 156), ngoac, dong)))
     ev.append((3, "Câu c", dat(khoi("c) Hàm số không đổi trên (0; 0,6), {g:đồng biến} trên (0,6; +∞); không có khoảng nghịch biến.", 19, w - 32), x + 16, y + 232)))
     ev.append(hinh_o(3, "Câu c", "h15b", (588, 270, 333, 231)))
     return ev
@@ -475,6 +475,7 @@ class HamSo1(BaiGiang):
     so_doan = [1, 3, 4, 2, 3, 3, 2, 2, 2, 3, 4, 1, 2]
     loi_doc, giong = "loi_doc_ham_so_p1_toan10.md", "giong_ham_so_p1"
     ket, hieu_ung = False, True
+    chu_chay = True
 
 
 class HamSo2(BaiGiang):
@@ -483,3 +484,4 @@ class HamSo2(BaiGiang):
     loi_doc, giong = "loi_doc_ham_so_p2_toan10.md", "giong_ham_so_p2"
     bia, ket, hieu_ung = False, True, True
     trang_dau = 12
+    chu_chay = True

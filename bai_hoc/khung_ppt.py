@@ -10,6 +10,7 @@ import re
 from itertools import count
 from pathlib import Path
 
+import chu_chay
 from manim import *
 from PIL import Image, ImageFilter, ImageFont
 
@@ -435,6 +436,9 @@ def mui_ten(cac, co):
 def khoi(s, co, rong, mau=MUC, dam=False, giua=False, font=FONT):
     """Một đoạn chữ tự xuống dòng, góc trái trên ở (0, 0)."""
     nhom, y = VGroup(), 0
+    nhom.dong_tu = []  # (hình dòng, [từ], [bề rộng], khoảng cách): cho chu_chay.py
+    ghi = lambda t, dong: nhom.dong_tu.append(
+        (t, [chu_chay.chu_cua(w) for w in dong], [rong_tu(w, co, dam) for w in dong], rong_px(" ", co, dam)))
     for dong in xuong_dong(s, co, rong, dam):
         if not dong:  # ô trống trong bảng
             y += co * 1.5
@@ -444,6 +448,7 @@ def khoi(s, co, rong, mau=MUC, dam=False, giua=False, font=FONT):
             x = D(rong / 2) - t.width / 2 if giua else 0
             t.shift(np.array([x - t.get_left()[0], -D(y + tren + 0.1 * co), 0]))
             nhom.add(t)
+            ghi(t, dong)
             y += tren + duoi + 0.35 * co
             continue
         t = ve_dong(dong, co, mau, dam, font)
@@ -452,6 +457,7 @@ def khoi(s, co, rong, mau=MUC, dam=False, giua=False, font=FONT):
         x = D(rong / 2) - t.width / 2 if giua else 0
         t.shift(RIGHT * (x - t.get_left()[0]))
         nhom.add(t)
+        ghi(t, dong)
         for chu_vec in t.vec:
             nhom.add(mui_ten(chu_vec, co))
         y += co * 1.5
@@ -564,6 +570,8 @@ def bang(x, y, cot, dau, hang, co=20, cao=None, mau=XANH):
     def mot_hang(o, yy, la_dau, nen, h_min):
         cac = [khoi(s, co, w - 20, WHITE if la_dau else MUC, la_dau, giua=True) for s, w in zip(o, cot)]
         h = max([k.cao + 8 for k in cac] + [h_min])
+        for k in cac:  # bảng hiện ngay, không chạy chữ
+            k.dong_tu = []
         ra, xx = [], x
         for k, w in zip(cac, cot):
             chu_ = dat(k, xx + 10, yy)  # giua=True đã canh giữa ngang; canh giữa dọc theo nét chữ thật
@@ -677,6 +685,8 @@ def khung(so, nhan_hd, ten, mau):
     g.add(dat(khoi(ten, co, 1180, XANH, True, font=FONT_TIEU_DE), 53, 63))
     g.add(Line(P(53, 680), P(1227, 680), color=VIEN, stroke_width=1.5))
     g.add(dat(khoi(BAI["chan"], 13, 700, XAM), 53, 688))
+    for m in g.get_family():  # tiêu đề, chân trang hiện ngay, không chạy chữ
+        m.dong_tu = []
     t = chu(f"Trang {so} / {BAI['so_trang']}", 0, 699, 13, XANH, True)
     g.add(t.shift(RIGHT * (P(1227, 0)[0] - t.get_right()[0])))
     return g
@@ -846,8 +856,12 @@ class BaiGiang(Scene):
     """
     slide, so_doan, loi_doc, giong = [], [], "", ""
     bia, ket = True, None  # bia=False: không có trang bìa; ket=True: slide cuối của lớp là trang cảm ơn
+    chu_chay = False  # chữ trên slide hiện từng từ theo giọng đọc (chu_chay.py), thay ô phụ đề
     hieu_ung = False  # âm thanh khi chuyển cảnh, chuyển câu (am_hieu_ung.py)
     trang_dau = 1  # số trang của slide đầu, dùng khi chia một bài thành nhiều video
+
+    def hien(self, m):
+        return FadeIn(m)
 
     def cho_toi(self, giay):
         con = giay - self.time
@@ -857,6 +871,7 @@ class BaiGiang(Scene):
     def construct(self):
         moc = json.load(open(f"{self.giong}/moc.json"))
         loi = re.split(r"\n\s*\n", Path(self.loi_doc).read_text(encoding="utf-8").strip())
+        loi_goc = loi
         loi = [re.sub(r"\[[^\[\]|]+\|([^\[\]|]+)\]", r"\1", v) for v in loi]  # [chữ hiện|chữ đọc] → chữ đọc
         phu = []
         assert sum(self.so_doan) == len(loi) and len(self.so_doan) == len(self.slide), "Số đoạn lời đọc không khớp"
@@ -911,6 +926,11 @@ class BaiGiang(Scene):
                             truoc = c
                     if nghi_sau(i) == 2.0:
                         self.add_sound(am.TICH_TAC, time_offset=tt["dai"] + 0.1)
+                if self.chu_chay:
+                    mt = chu_chay.moc_doc(loi_goc[i], tt)
+                    chu_chay.chay(self, [(chu_chay.giay_cua(mt, pos, tt["dai"]), m) for pos, _, m in ev],
+                                  mt, tt["dai"], t0)
+                    ev = []
                 nhom = {}
                 for pos, _, m in ev:
                     nhom.setdefault(pos, []).append(m)
