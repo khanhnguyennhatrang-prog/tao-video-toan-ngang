@@ -167,3 +167,5 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools whee
 - Xoá nhánh thử `claude/thu-luong-pptx` trên GitHub (phiên Claude không xoá được).
 - Hai tệp `manim-toan-ngang.skill`, `manim-toan-doc.skill` đã gửi để người dùng tự lưu lên claude.ai, chưa rõ đã lưu chưa.
 - Bản plugin `tao-video-tu-html` trên tài khoản chưa có tính năng dừng 2 giây.
+
+**Bài 15 Các số đặc trưng đo độ phân tán** (29/12/2026): xem `BAN GIAO B15 - Các số đặc trưng đo độ phân tán.md`.

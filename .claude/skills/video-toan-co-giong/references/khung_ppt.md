@@ -113,3 +113,5 @@ thành hai màn hình. Không khớp màn hình nào thì script báo lỗi `Sto
 ## Bảng không có dòng tiêu đề
 
 `bang` cần dòng tiêu đề; lưới số trần (điểm của một lớp) dùng hàm `luoi()` trong `bai_hoc/xu_the.py`.
+- Biến `s` (độ lệch chuẩn) không có sẵn trong danh sách biến: thêm như `n`, `m` (mẫu `bai_hoc/phan_tan.py`).
+- Chữ "Δ_Q" nằm trong hình cắt: vẽ đè bằng PIL. Caladea thiếu chữ Δ (ra ô vuông), dùng DejaVu Serif nghiêng cho Δ.
