@@ -81,7 +81,7 @@ def tach_nhom(s):
     """Tách chuỗi theo ngoặc nhọn ngoài cùng: [(là_nhóm, mảnh)]."""
     ra, sau, mo, dau = [], 0, 0, 0
     for i, c in enumerate(s):
-        if c == "{" and (mo or re.match(r"[\w^]:", s[i + 1:i + 3])):
+        if c == "{" and (mo or re.match(r"[\w^~]:", s[i + 1:i + 3])):
             if not mo:
                 dau = i
             mo += 1
@@ -126,7 +126,7 @@ def tu_cua(s, mau=None):
         elif phan[0] in "fh":  # phân số {f:tử|mẫu}, hệ hai dòng có ngoặc nhọn {h:dòng 1|dòng 2}
             tren, duoi = chia_phan_so(phan[2:])
             hien.append(((phan[0], tu_cua(tren, mau), tu_cua(duoi, mau)), mau))
-        elif phan[0] in "_^c":
+        elif phan[0] in "_^ck~":
             hien.append(((phan[0], tu_cua(phan[2:], mau)), mau))
         else:
             for k, w in enumerate(tu_cua(phan[2:], TO[phan[0]])):
@@ -167,7 +167,7 @@ def rong_tu(w, co, dam):
             elif a[0] == "h":
                 ra += max(trong, rong_dong(a[2], co, d)) + 0.55 * co + 2
             else:
-                ra += trong * 0.7 if a[0] == "_" else trong + (0.55 * co + 4 if a[0] == "c" else 0)
+                ra += trong * 0.7 if a[0] == "_" else trong + (0.55 * co + 4 if a[0] in "ck" else 0)
         else:
             ra += rong_px(a, co, d)
     return ra
@@ -248,7 +248,7 @@ def net(diem, co, mau):
 
 
 def ve_ky_hieu(a, co, mau, dam):
-    """Chỉ số dưới "_", mũ góc "^", căn "c", hệ "h". Trả (hình, rộng, cao trên, sâu dưới) tính bằng px."""
+    """Chỉ số dưới "_", mũ góc "^", gạch trên "~", căn "c", căn bậc ba "k", hệ "h". Trả (hình, rộng, cao trên, sâu dưới) tính bằng px."""
     loai, dong = a[0], a[1]
     if loai == "h":
         t, t_tren, t_duoi = ve_phan_so(a[1], co, mau, dam)
@@ -274,11 +274,20 @@ def ve_ky_hieu(a, co, mau, dam):
         mu = net([(rong / 2 - nua, dinh + 0.1 * co), (rong / 2, dinh + 0.27 * co),
                   (rong / 2 + nua, dinh + 0.1 * co)], co, mau)
         return VGroup(t, mu), rong, max(tren, dinh + 0.3 * co), duoi
+    if loai == "~":  # gạch ngang trên đầu: số đúng a ngang
+        t.shift(np.array([-t.get_left()[0], 0, 0]))
+        cao_ = dinh + 0.13 * co
+        gach = net([(0.08 * rong, cao_), (rong + 1, cao_)], co, mau)
+        return VGroup(t, gach), rong + 1, max(tren, dinh + 0.18 * co), duoi
     goc, dinh = 0.55 * co, max(dinh, 0.72 * co) + 0.16 * co
     t.shift(np.array([D(goc + 1) - t.get_left()[0], 0, 0]))
     can = net([(1, 0.33 * co), (0.13 * co, 0.4 * co), (0.29 * co, -0.04 * co), (0.5 * co, dinh),
                (goc + rong + 3, dinh)], co, mau)
-    return VGroup(can, t), goc + rong + 4, max(tren, dinh + 0.05 * co), duoi
+    nhom = VGroup(can, t)
+    if loai == "k":  # căn bậc ba
+        so = Text("3", font=FONT_TOAN, font_size=96, color=mau).scale(co * 0.55 / 96)
+        nhom.add(so.move_to(np.array([D(0.17 * co), D(0.72 * co), 0])))
+    return nhom, goc + rong + 4, max(tren, dinh + 0.05 * co), duoi
 
 
 def xuong_dong(s, co, rong, dam=False):

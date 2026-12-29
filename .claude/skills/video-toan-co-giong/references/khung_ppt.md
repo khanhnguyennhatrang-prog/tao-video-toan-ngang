@@ -60,6 +60,8 @@ Chỉ số dưới `{_:IBC}`, mũ góc `{^:BMC}`, căn có gạch trên `{c:500 
 **Mọi tên góc phải có mũ** (`cos {^:A}`, `{^:B} = 40°`), xem quy ước trong `SKILL.md`. Trước khi chạy workflow,
 tìm trong tệp bài các chỗ còn thiếu: `grep -nE "góc [A-Z]|(sin|cos|tan|cot) [A-Z]|\b[A-Z] = [0-9]+°" <bai>.py`.
 
+Gạch ngang trên đầu (số đúng) `{~:a}`, căn bậc ba `{k:7}`.
+
 Phân số: `{f:tử|mẫu}` (lồng và tô màu được). Khung vẽ hai tầng, thẻ không đủ chỗ mới tự gộp `tử/mẫu` và in
 `GỘP phân số`; gặp dòng đó thì nới thẻ hoặc tách màn hình trước khi chịu gộp.
 
