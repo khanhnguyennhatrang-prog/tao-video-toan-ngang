@@ -38,9 +38,10 @@ class TenBai(BaiGiang):
 | `de_giai(d, o_de, ten, [(cụm, chữ)], o_giai, [(cụm, chữ)], mau, ten_giai, co)` | thẻ đề (đoạn d) + thẻ giải (đoạn d+1) |
 | `buoc(y, cao, [(cụm, chữ)]*3, d=0, co=19)` | ba thẻ BƯỚC có mũi tên |
 | `trac_nghiem([(đề, gợi ý, [4 p.án], đáp án 0-3, giải, cụm đề, cụm giải)]*2)` | trang 2 câu, đoạn 0-3 |
-| `trang_bia(chuong, so_bai, ten, nguon, [4 mục tiêu], anh_bia, cum_chuong, cum_bai)` | trang bìa, 1 đoạn |
+| `trang_bia(chuong, so_bai, ten, nguon, [4 mục tiêu], anh_bia, cum_chuong, cum_bai, cum_muc_tieu=None)` | trang bìa, 1 đoạn; lời đọc không có "Mục tiêu một…" thì truyền 4 cụm vào `cum_muc_tieu` |
 | `trang_ket([(cụm, chữ)])` | trang dặn dò + cảm ơn, 1 đoạn |
 | `hinh_o(đoạn, cụm, tep, o)` | khung trắng + ảnh, trả một sự kiện (thêm bằng `ev.append`) |
+| `bang_giai(d, (x, y, [cột]), đầu, [(cụm đề, cụm giải, [ô])], số_cột_đề, co, mau, cao)` | pt; bảng có đáp án: cột đề hiện ở đoạn d, ô đáp án hiện ở đoạn d + 1 |
 | `so_do(gốc, [(cụm, tên, màu, [dòng])] * 3 hoặc 4, cụm_gốc)` | sơ đồ tổng kết: ô gốc, các thẻ, mũi tên (cộng thêm `khung`) |
 | `hinh(tep, o)` | ảnh `hinh/<tep>.png` vào ô o |
 | `bang(x, y, cột, đầu, hàng, co=20, cao=None, mau)` | px; trả `(tiêu_đề, [[(nền, chữ)...]...])`, không tự co |
@@ -49,6 +50,9 @@ class TenBai(BaiGiang):
 | `tron`, `bau_duc`, `ven`, `truc` | hình tròn, elip, biểu đồ Ven, trục số |
 
 Màu: `XANH NGOC CAM TIM LUC DO MUC XAM VANG`. Tô chữ: `{r:..} {g:..} {b:..} {o:..} {n:..} {t:..}`.
+Vectơ: `⟨AB⟩` vẽ mũi tên trên đầu; `⟨v_a⟩` thêm chỉ số dưới (một ký tự).
+
+`trac_nghiem` tự thu chữ khi đề dài hai dòng hoặc phương án không vừa một dòng.
 
 Chỉ số dưới `{_:IBC}`, mũ góc `{^:BMC}`, căn có gạch trên `{c:500 + 200{c:2}}`.
 
@@ -71,4 +75,19 @@ python <skill>/scripts/xem_thu.py <bai>.py <Lop> loi_doc.md giong_<bai> <tạm>/
 ```
 
 `xem_thu.py` báo `TRÀN` (chữ quá ô) và `SAI THỨ TỰ` (dòng trong thẻ hiện trước dòng trên). Số sau cùng là
-thứ tự hàm trong `slide`, không phải số trang.
+`trang_dau` + thứ tự hàm trong `slide` (đếm từ 0): thường trùng số trang, nhưng lệch sau khi tách một trang
+thành hai màn hình. Không khớp màn hình nào thì script báo lỗi `StopIteration`.
+
+## Bố cục đã dùng được (mẫu: `bai_hoc/gtg.py`)
+
+- Một bài: hình trái `(40,94,362,407)`, đề và lời giải bên phải rộng 506: hàm `vi_du` trong `gtg.py`.
+- Slide chỉ có lời giải, thiếu đề: tách thành hai màn hình cùng số trang (`s12a`, `s12b`).
+- Đo đạc nhiều bước: hàng trên hình, đề, "vì sao"; hàng dưới bốn thẻ BƯỚC (`s7`).
+- Sơ đồ tổng kết kèm "Em có biết?": `so_do` cao cố định nên không còn chỗ, tự ghép bằng `the` + `Arrow` (`s14`).
+
+## Lỗi không được báo `TRÀN`, phải nhìn ảnh
+
+- Tiêu đề quá khoảng 50 ký tự chạm logo góc phải: bỏ bớt "(SGK trang …)".
+- Nhãn thẻ dài tràn khỏi thẻ hẹp (rộng 285 pt chỉ vừa khoảng 22 chữ hoa).
+- `so_do` 4 thẻ: tên thẻ tối đa khoảng 18 chữ ("TRUNG ĐIỂM, TRỌNG TÂM" bị tràn).
+- Dòng `nguon` ở trang bìa dài quá bị rớt xuống dòng.

@@ -51,12 +51,39 @@ python3 <thư mục skill>/scripts/trich_pptx.py bai.pptx <thư mục tạm>/anh
 ```
 
 2. Viết `bai_hoc/loi_doc_<bai>.md`, gửi và **chờ người dùng duyệt** (không bỏ bước này, kể cả khi giọng miễn phí). Bài dài hơn 10 phút (khoảng 9000 ký tự) thì đề nghị chia hai video. Với ví dụ, bài tập: "đề + gợi ý" và "lời giải" là hai đoạn; đoạn giải mở đầu bằng "Lời giải", "Đáp án" hoặc "Đáp số" để khung tự dừng 2 giây.
+   Slide thiếu đề bài (chỉ có lời giải): viết đề theo SGK để đọc và hiện đủ, và **nói rõ cho người dùng đối chiếu**.
+   Những điều rút ra từ các bài đã làm:
+   - Slide không có gợi ý thì tự viết (không lộ đáp án), và nói rõ cho người dùng.
+   - Slide ghi "Trả lời" hoặc "Giải" thì lời đọc vẫn mở đầu "Lời giải" hoặc "Đáp án", nếu không sẽ không dừng 2 giây.
+   - Hình, bảng trên slide có sẵn đáp án (vận tốc đã tính, ô Đ/S): chỉ cho hiện ở đoạn giải (`bang_giai`, `hinh_o` đoạn giải).
+   - Vectơ viết `⟨AB⟩`, `⟨v_a⟩`; không chép kí hiệu từ `trich_pptx.py` (mất mũi tên), đối chiếu ảnh slide. Lời đọc viết "vectơ A B".
+   - Hình slide có chữ hiện lỗi kiểu "v_a" thì vẽ đè nhãn bằng PIL lên ảnh đã cắt.
+   - Một trang có ba bài tập trở lên: tách hai màn hình cùng số trang.
+   - Hình vẽ sẵn mũi tên tổng, hiệu hay điểm cần tìm cũng là đáp án: chỉ hiện ở đoạn giải.
+   - Hình đã vẽ sẵn điểm cần tìm (M, I, K, E, F), trụ đỡ, đường dựng phụ: làm thêm bản `h<slide>_de.png` bằng PIL (tô trắng phần thừa, hoặc vẽ lại đoạn thẳng, tam giác), hiện ở đoạn đề, rồi vẽ đè bản đầy đủ ở đoạn giải. Mở ảnh cắt ở cỡ gốc để lấy toạ độ, đừng ước lượng từ ảnh ghép.
+   - LibreOffice có thể làm mất chữ vectơ (u, v, F) khi đổi sang PDF: lấy chữ theo `trich_pptx.py`, không theo ảnh.
+   - Slide chỉ có lời giải nhưng trang chật: để đề và lời giải cùng chỗ, thẻ giải ở đoạn sau vẽ đè lên thẻ đề (mẫu `s12` trong `tong_hieu.py`).
+   - Số có dấu cách ("22 148 N") có thể bị ngắt đôi ở cuối dòng: tách câu thành hai dòng trong thẻ.
+   - Công thức hay nhận xét trên slide chưa đúng về toán: giữ theo slide, nói rõ cho người dùng khi gửi lời đọc.
 3. Cắt hình bằng `scripts/cat_hinh.py`, rồi viết `bai_hoc/<bai>.py` theo `references/khung_ppt.md`, ưu tiên khối ghép sẵn (`trang_bia`, `de_giai`, `buoc`, `trac_nghiem`, `trang_ket`).
+   Ảnh cắt xong phải ghép lại xem: khung hình sát chữ làm xén tên đỉnh (cắt lại rộng hơn bằng PIL); nhãn chỉ số dưới hiện thành "v_r" thì vẽ đè.
 4. Khung slide khác (màu, chân trang, vị trí tiêu đề) thì sửa trong `khung_ppt.py`.
-5. Xem thử (trong `bai_hoc`, bằng Python có manim), rồi mở các ảnh `luoi*.png`; sửa xong chỉ dựng lại slide đó:
+5. Xem thử (trong `bai_hoc`, bằng Python có manim), rồi mở các ảnh `luoi*.png`; sửa xong chỉ dựng lại slide đó (số là thứ tự màn hình, lệch số trang nếu có trang tách đôi):
 
 ```bash
 python <thư mục skill>/scripts/xem_thu.py <bai>.py <Lop> loi_doc_<bai>.md giong_<bai> <thư mục tạm>/thu 14,17
+```
+
+   `xem_thu.py` chỉ chụp trạng thái cuối mỗi màn hình. Màn hình có thẻ hay hình vẽ đè thì xem riêng trạng thái đề, gộp mọi màn hình như vậy vào một lớp tạm rồi xoá tệp tạm (đừng tự tạo thư mục giọng tạm, `xem_thu.py` tự tạo):
+
+```python
+from <bai> import *
+def loc(f, d):  # chỉ giữ đoạn d
+    return lambda: [(0, c, m) for k, c, m in f() if k == d]
+class De(BaiGiang):
+    slide, so_doan = [loc(s2, 0), loc(s3, 0)], [1, 1]
+    loi_doc, giong = "_de.md", "_de_giong"   # _de.md: đúng các đoạn đề đó
+    bia, ket, trang_dau = False, False, 2
 ```
 
 6. Thêm bài vào `github/bai.json` (`"nhac": true`), `options` của `dung_video.yml`, tạo thư mục giọng có tệp ghi chú.
@@ -121,6 +148,14 @@ Chạy workflow từ phiên Claude (được cả trên nhánh chưa gộp); m�
 ```bash
 gh api -X POST repos/<chủ>/<kho>/actions/workflows/dung_video.yml/dispatches -f ref=<nhánh> -f 'inputs[video]=<bài>' -f 'inputs[giong]=ai_nam' -f 'inputs[chat_luong]=720p' -f 'inputs[tieu_de]=...'
 ```
+
+Chờ workflow bằng một lệnh Bash chạy nền (lặp `gh api .../actions/runs/<id>` mỗi 60 giây tới khi `completed`),
+không hỏi liên tục. Vừa bấm chạy thì **báo người dùng thời gian dự kiến**: khoảng 11 phút, và có thể thêm 10 phút mỗi lần bước gửi Telegram mất kết nối. Đang chờ mà người dùng hỏi thì xem `steps` trong `actions/runs/<id>/jobs` để nói đang ở bước nào. Mỗi video 7–10 phút dựng khoảng 10–15 phút; hai phần chạy song song được. Trong nhật ký, dòng `::error::Video hon 50 MB` là
+chữ của script được in lại, không phải lỗi; xem `conclusion` và dòng `ls -l` của tệp mp4.
+
+Phiên web có thể không tải được Artifacts (máy chủ `blob.core.windows.net` bị chặn): đừng thử vòng, soát bằng ảnh `xem_thu.py`, xem nhật ký job để biết đã gửi Telegram, và nói rõ chưa xem bản cuối. Nhật ký có "mat ket noi, thu lai" ở bước gửi thì báo người dùng có thể bị gửi trùng.
+
+Nhiều phiên làm song song trên kho này: trước khi gộp vào `main` thì `git fetch`, trộn `main` vào nhánh. Nếu `khung_ppt.py` có thay đổi từ hai phía, dựng `xem_thu.py` mọi bài theo PPT ở cả `main` lẫn bản đã trộn rồi so ảnh; không đẩy đè.
 
 ## 6. Sau mỗi video
 

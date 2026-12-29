@@ -61,6 +61,8 @@ _HE_SO = {}
 
 def rong_px(s, co, dam=False):
     """Bề rộng (px) của một chuỗi khi vẽ bằng Manim, ước lượng bằng PIL."""
+    s = re.sub(r"⟨([^⟩]*)⟩", lambda m: m[1].replace("_", ""), s)
+    s = s.replace("⟨", "").replace("⟩", "")
     if dam not in _HE_SO:
         mau = "Mệnh đề là câu khẳng định đúng hoặc sai"
         t = Text(mau, font=FONT, font_size=96, weight=BOLD if dam else NORMAL)
@@ -182,6 +184,8 @@ def ve_phan_so(dong, co, mau, dam):
         t.remove(moc)
         t.shift(np.array([D(x) - t.get_left()[0], -chan, 0]))
         nhom.add(t)
+        for chu_vec in t.vec:
+            nhom.add(mui_ten(chu_vec, co))
         x += t.width * 90
         cum = []
 
@@ -281,8 +285,47 @@ def ve_dong(dong, co, mau, dam):
                 khoang = f"[{len(chuoi)}:{len(chuoi) + len(a)}]"
                 t2c[khoang], t2w[khoang] = c, BOLD
             chuoi += a
-    return Text(chuoi, font=FONT, font_size=96, color=mau, weight=BOLD if dam else NORMAL,
-                t2c=t2c, t2w=t2w).scale(co / 96)
+    # ⟨AB⟩: vectơ, vẽ mũi tên phía trên; bỏ dấu ngoặc và dời các khoảng tô màu theo
+    vec, sach, moi, mo, duoi, trong = [], "", [], 0, [], False
+    for ky_tu in chuoi:
+        moi.append(len(sach))
+        if ky_tu == "⟨":
+            mo, trong = len(sach), True
+        elif ky_tu == "⟩":
+            vec.append((mo, len(sach)))
+            trong = False
+        elif ky_tu == "_" and trong:  # ⟨v_a⟩: chữ sau "_" là chỉ số dưới
+            duoi.append(len(sach))
+        else:
+            sach += ky_tu
+    moi.append(len(sach))
+    doi = lambda k: "[%d:%d]" % tuple(moi[int(v)] for v in k[1:-1].split(":"))
+    t2c, t2w = {doi(k): v for k, v in t2c.items()}, {doi(k): v for k, v in t2w.items()}
+    t = Text(sach, font=FONT, font_size=96, color=mau, weight=BOLD if dam else NORMAL,
+             t2c=t2c, t2w=t2w, disable_ligatures=bool(vec)).scale(co / 96)
+    t.vec = []
+    for k in duoi:
+        if len(t) != len(sach):
+            k = len(sach[:k].replace(" ", ""))
+        g = t[k]
+        g.scale(0.75, about_edge=DL).shift(DOWN * D(co * 0.16))
+    for a, b in vec:
+        if len(t) != len(sach):  # Manim bỏ khoảng trắng khỏi danh sách nét chữ
+            a, b = (len(sach[:k].replace(" ", "")) for k in (a, b))
+        t.vec.append(list(t)[a:b])
+    return t
+
+
+def mui_ten(cac, co):
+    """Mũi tên trên đầu một cụm chữ (kí hiệu vectơ)."""
+    trai = min(g.get_left()[0] for g in cac)
+    phai = max(g.get_right()[0] for g in cac) + D(co * 0.06)
+    y = max(g.get_top()[1] for g in cac) + D(co * 0.17)
+    mau, day = cac[0].get_color(), max(1.2, co * 0.09)
+    dau = D(co * 0.2)
+    return VGroup(Line([trai, y, 0], [phai, y, 0], color=mau, stroke_width=day),
+                  VMobject(color=mau, stroke_width=day).set_points_as_corners(
+                      [[phai - dau, y + dau * 0.6, 0], [phai, y, 0], [phai - dau, y - dau * 0.6, 0]]))
 
 
 def khoi(s, co, rong, mau=MUC, dam=False, giua=False):
@@ -305,6 +348,8 @@ def khoi(s, co, rong, mau=MUC, dam=False, giua=False):
         x = D(rong / 2) - t.width / 2 if giua else 0
         t.shift(RIGHT * (x - t.get_left()[0]))
         nhom.add(t)
+        for chu_vec in t.vec:
+            nhom.add(mui_ten(chu_vec, co))
         y += co * 1.5
     nhom.cao = y + co * 0.15
     return nhom
@@ -424,6 +469,21 @@ def bang(x, y, cot, dau, hang, co=20, cao=None, mau=XANH):
     return tieu, ds
 
 
+def bang_giai(d, o, dau, hang, so_cot_de, co=19, mau=XANH, cao=40):
+    """Bảng tại (x, y, các cột) tính bằng pt. Đề hiện ở đoạn d, các ô đáp án hiện ở đoạn d + 1.
+
+    hang = [(cụm đề, cụm giải, [chữ các ô])].
+    """
+    x, y, cot = o
+    tieu, ds = bang(*pt(x, y), pt(*cot), dau, [h[2] for h in hang], co, cao, mau)
+    ev = [(d, hang[0][0], tieu)]
+    for (cum_de, cum_giai, _), o_hang in zip(hang, ds):
+        nen = VGroup(*[VGroup(*c) for c in o_hang[:so_cot_de]], *[c[0] for c in o_hang[so_cot_de:]])
+        ev.append((d, cum_de, nen))
+        ev.append((d + 1, cum_giai, VGroup(*[c[1] for c in o_hang[so_cot_de:]])))
+    return ev
+
+
 def khung_hinh(o):
     return hop(*pt(*o))
 
@@ -525,7 +585,7 @@ def hinh_o(d, cum, tep, o):
 def so_do(goc, cot, cum_goc, d=0, co=21):
     """Sơ đồ tổng kết: ô gốc và 3-4 thẻ có mũi tên. cot = [(cụm, tên, màu, [dòng])]."""
     n = len(cot)
-    w_goc = rong_px(goc, 18, True) * 3 / 4 + 45  # pt
+    w_goc = max(rong_px(goc, 18, True) * 3 / 4 + 45, 300)  # pt; ô hẹp quá thì mũi tên ngoài bị hở
     ev = [(d, cum_goc, VGroup(hop(*pt(480 - w_goc / 2, 94, w_goc, 43), "#0F172A", "#0F172A"),
                               chu(goc, 640, 154, 18, WHITE, True)))]
     w = (881 - 12 * (n - 1)) / n
@@ -558,6 +618,14 @@ def buoc(y, cao, muc, d=0, co=19):
     return ev
 
 
+def _phuong_an(s, rong):
+    """Chữ một phương án: thu nhỏ cho tới khi nằm trên một dòng."""
+    co = 23
+    while (m := khoi(s, co, rong)).cao > co * 2 and co > 14:
+        co -= 1
+    return m
+
+
 def trac_nghiem(cac):
     """Hai câu trắc nghiệm. Mỗi câu: (đề, gợi ý, [4 phương án], số thứ tự đáp án 0-3,
     lời giải, cụm đọc đề, cụm đọc lời giải). Câu 1 dùng đoạn 0, 1; câu 2 dùng đoạn 2, 3.
@@ -568,21 +636,25 @@ def trac_nghiem(cac):
     for j, (de, gy, lua, dung, giai, cum_de, cum_giai) in enumerate(cac):
         k, y, mau = 2 * j, [94, 303][j], [XANH, NGOC][j]
         x, yy, w, h = pt(40, y, 881, 82)
+        cau = khoi(f"{{b:Câu {j + 1}.}} {de}", 21, w - 30)
+        dai = cau.cao > 21 * 2  # đề dài hai dòng: thu chữ, đẩy gợi ý xuống
+        if dai:
+            cau = khoi(f"{{b:Câu {j + 1}.}} {de}", 19, w - 30)
         ev.append((k, cum_de, VGroup(hop(x, yy, w, h, mau, NEN[mau]),
-                                     dat(khoi(f"{{b:Câu {j + 1}.}} {de}", 21, w - 30), x + 16, yy + 18))))
-        ev.append((k, "Gợi ý", dat(khoi(GY + gy, 19, w - 30), x + 16, yy + 66)))
+                                     dat(cau, x + 16, yy + (10 if dai else 18)))))
+        ev.append((k, "Gợi ý", dat(khoi(GY + gy, 17 if dai else 19, w - 30), x + 16, yy + (78 if dai else 66))))
         o, vt = VGroup(), []
         for i, s in enumerate(lua):
             bx, by, bw, bh = pt(50 + i * 217.7, y + 90, 207, 41)
             vt.append((bx, by, bw, bh))
             o.add(hop(bx, by, bw, bh), Dot(P(bx + 28, by + bh / 2), radius=D(15), color=mau),
                   chu("ABCD"[i], bx + 28, by + bh / 2, 17, WHITE, True),
-                  dat(khoi(s, 23, bw - 60), bx + 54, by + 10))
+                  dat(_phuong_an(s, bw - 60), bx + 54, by + 10))
         ev.append((k, "A, ", o))
         bx, by, bw, bh = vt[dung]
         ev.append((k + 1, "Chọn|Đáp án", VGroup(hop(bx, by, bw, bh, LUC, "#6EE7B7", day=4),
             Dot(P(bx + 28, by + bh / 2), radius=D(15), color=LUC), chu("✓", bx + 28, by + bh / 2, 20, WHITE, True),
-            dat(khoi(lua[dung], 23, bw - 60), bx + 54, by + 10))))
+            dat(_phuong_an(lua[dung], bw - 60), bx + 54, by + 10))))
         x, yy, w, h = pt(40, y + 141, 881, 57 if "{f:" in giai else 50)
         k_giai = khoi("{g:Giải.} " + giai, 19 if "{f:" in giai else 21, w - 30)
         cao_ = 17
@@ -607,7 +679,7 @@ def nen_trang(ket=False):
 
 
 def trang_bia(chuong, so_bai, ten, nguon, muc_tieu, anh_bia, cum_chuong, cum_bai, cum_mon="môn Toán",
-              bo_sach="Môn Toán 10 – Bộ sách Kết nối tri thức với cuộc sống"):
+              bo_sach="Môn Toán 10 – Bộ sách Kết nối tri thức với cuộc sống", cum_muc_tieu=None):
     """muc_tieu = 4 chuỗi; anh_bia = tên ảnh trong thư mục hình."""
     ev = [(0, "Chào các em", nen_trang()),
           (0, cum_chuong, nhan(chuong, 91, 82, NGOC, 14)),
@@ -619,7 +691,7 @@ def trang_bia(chuong, so_bai, ten, nguon, muc_tieu, anh_bia, cum_chuong, cum_bai
               dat(khoi(nguon, 17, 690, XAM), 91, 466))),
           (0, cum_mon, Group(khung_hinh((590, 65, 324, 295)), hinh(anh_bia, (592, 67, 320, 291))))]
     for i, (s, mau, so) in enumerate(zip(muc_tieu, [XANH, NGOC, CAM, LUC], ["một", "hai", "ba", "bốn"])):
-        ev += the((68 + i * 216.3, 392, 203, 118), f"MỤC TIÊU {i + 1}", mau, [(0, f"Mục tiêu {so}", s)], 20)
+        ev += the((68 + i * 216.3, 392, 203, 118), f"MỤC TIÊU {i + 1}", mau, [(0, cum_muc_tieu[i] if cum_muc_tieu else f"Mục tiêu {so}", s)], 20)
     return ev
 
 

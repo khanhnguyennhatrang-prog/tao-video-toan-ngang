@@ -168,5 +168,85 @@
     "giong": "giong_htl_p2",
     "tin": "Ban doc Bai 6 He thuc luong trong tam giac, phan 2, Toan 10 KNTT. Giong ai_nam.",
     "tags": "#toan10 #hethucluong #ketnoitrithuc #thaykhanhnguyen"
+  },
+  "gtg_p1": {
+    "tep": "gtg.py",
+    "canh": "GTG1",
+    "latex": false,
+    "nhac": true,
+    "loi": "loi_doc_gtg_p1_toan10.md",
+    "giong": "giong_gtg_p1",
+    "tin": "Ban doc Bai 7 Giai tam giac va ung dung thuc te, phan 1, Toan 10 KNTT. Giong ai_nam.",
+    "tags": "#toan10 #giaitamgiac #ketnoitrithuc #thaykhanhnguyen"
+  },
+  "gtg_p2": {
+    "tep": "gtg.py",
+    "canh": "GTG2",
+    "latex": false,
+    "nhac": true,
+    "loi": "loi_doc_gtg_p2_toan10.md",
+    "giong": "giong_gtg_p2",
+    "tin": "Ban doc Bai 7 Giai tam giac va ung dung thuc te, phan 2, Toan 10 KNTT. Giong ai_nam.",
+    "tags": "#toan10 #giaitamgiac #ketnoitrithuc #thaykhanhnguyen"
+  },
+  "vecto_p1": {
+      "tep": "vecto.py",
+      "canh": "Vecto1",
+      "latex": false,
+      "nhac": true,
+      "loi": "loi_doc_vecto_p1_toan10.md",
+      "giong": "giong_vecto_p1",
+      "tin": "Ban doc Bai 8 Cac khai niem mo dau ve vecto, phan 1, Toan 10 KNTT. Giong ai_nam.",
+      "tags": "#toan10 #vecto #ketnoitrithuc #thaykhanhnguyen"
+  },
+  "vecto_p2": {
+      "tep": "vecto.py",
+      "canh": "Vecto2",
+      "latex": false,
+      "nhac": true,
+      "loi": "loi_doc_vecto_p2_toan10.md",
+      "giong": "giong_vecto_p2",
+      "tin": "Ban doc Bai 8 Cac khai niem mo dau ve vecto, phan 2, Toan 10 KNTT. Giong ai_nam.",
+      "tags": "#toan10 #vecto #ketnoitrithuc #thaykhanhnguyen"
+  },
+  "tong_hieu_p1": {
+      "tep": "tong_hieu.py",
+      "canh": "TongHieu1",
+      "latex": false,
+      "nhac": true,
+      "loi": "loi_doc_tong_hieu_p1_toan10.md",
+      "giong": "giong_tong_hieu_p1",
+      "tin": "Ban doc Bai 9 Tong va hieu cua hai vecto, phan 1, Toan 10 KNTT. Giong ai_nam.",
+      "tags": "#toan10 #vecto #ketnoitrithuc #thaykhanhnguyen"
+  },
+  "tong_hieu_p2": {
+      "tep": "tong_hieu.py",
+      "canh": "TongHieu2",
+      "latex": false,
+      "nhac": true,
+      "loi": "loi_doc_tong_hieu_p2_toan10.md",
+      "giong": "giong_tong_hieu_p2",
+      "tin": "Ban doc Bai 9 Tong va hieu cua hai vecto, phan 2, Toan 10 KNTT. Giong ai_nam.",
+      "tags": "#toan10 #vecto #ketnoitrithuc #thaykhanhnguyen"
+  },
+  "tich_vecto_p1": {
+      "tep": "tich_vecto.py",
+      "canh": "TichVecto1",
+      "latex": false,
+      "nhac": true,
+      "loi": "loi_doc_tich_vecto_p1_toan10.md",
+      "giong": "giong_tich_vecto_p1",
+      "tin": "Ban doc Bai 10 Tich cua mot vecto voi mot so, phan 1, Toan 10 KNTT. Giong ai_nam.",
+      "tags": "#toan10 #vecto #ketnoitrithuc #thaykhanhnguyen"
+  },
+  "tich_vecto_p2": {
+      "tep": "tich_vecto.py",
+      "canh": "TichVecto2",
+      "latex": false,
+      "nhac": true,
+      "loi": "loi_doc_tich_vecto_p2_toan10.md",
+      "giong": "giong_tich_vecto_p2",
+      "tin": "Ban doc Bai 10 Tich cua mot vecto voi mot so, phan 2, Toan 10 KNTT. Giong ai_nam.",
+      "tags": "#toan10 #vecto #ketnoitrithuc #thaykhanhnguyen"
   }
 }

@@ -30,7 +30,7 @@ Chi tiết ở skill `.claude/skills/video-toan-co-giong/`. Những điều skil
 - Bài dài hơn 10 phút (khoảng 9000 ký tự lời đọc) thì đề nghị chia hai video.
 
 ## Làm video từ PPTX
-- Khung dùng chung: `bai_hoc/khung_ppt.py`. Bảng tra: `.claude/skills/video-toan-co-giong/references/khung_ppt.md` (đọc bảng này, không đọc mã). Mẫu bài mới nhất: `bai_hoc/he_bpt.py`.
+- Khung dùng chung: `bai_hoc/khung_ppt.py`. Bảng tra: `.claude/skills/video-toan-co-giong/references/khung_ppt.md` (đọc bảng này, không đọc mã). Mẫu bài mới nhất: `bai_hoc/gtg.py`.
 - Bài có miền nghiệm, đồ thị đường thẳng: xem hàm `mp()` trong `bai_hoc/bpt_hai_an.py`. Đổi PPTX sang PDF bằng `soffice` để xem hình slide.
 - Chia một bài thành hai video: hai lớp cùng tệp, lớp sau đặt `trang_dau`; mỗi phần một mục trong `bai.json`.
 - `scripts/trich_pptx.py` trích chữ gọn; `scripts/xem_thu.py` dựng thử bằng giọng câm và báo tràn chữ.
@@ -45,6 +45,10 @@ Chi tiết ở skill `.claude/skills/video-toan-co-giong/`. Những điều skil
 - **Toán 10, Bài 3: Bất phương trình bậc nhất hai ẩn** (`bpt_p1`, `bpt_p2`, cùng tệp `bpt_hai_an.py`, giọng nam, có nhạc nền): đã gửi Telegram ngày 26/12, chưa có phản hồi. Mã đã gộp vào `main`. Có hàm `mp()` vẽ miền nghiệm trên mặt phẳng toạ độ; chia nhiều video dùng `trang_dau`.
 - **Toán 10, Bài 5: Giá trị lượng giác 0°–180°** (`gtlg_p1`, `gtlg_p2`, tệp `gtlg.py`, giọng nam, có nhạc nền và âm thanh hiệu ứng): đã gửi Telegram ngày 26/12 (bản sửa tiếng: run 51975265818, 51975268253), mã đã gộp vào `main`, chưa có phản hồi. Slide 7 gốc ghi sai 20°13′7″, video sửa thành 6″.
 - **Toán 10, Bài 6: Hệ thức lượng trong tam giác** (`htl_p1`, `htl_p2`, tệp `htl.py`, giọng nam, có nhạc nền và âm thanh hiệu ứng): đã gửi Telegram ngày 28/12 (run 52290499698, 52290503108, mỗi run 14–16 phút), chưa có phản hồi. Video phần 1 đã gửi bị xén chữ đỉnh A, B ở hình Luyện tập 1 và 2 (trang 5, 8); đã sửa hình. Ngày 29/12 sửa công thức đúng như PPT và dựng lại cả hai; bản đang dùng tiêu đề "bản chỉ số" (run 52473344438, 52472587292). Mã đã gộp vào `main`. Chi tiết: `Bàn giao b6 - Hệ thức lượng.md`.
+- **Toán 10, Bài 7: Giải tam giác và ứng dụng thực tế** (`gtg_p1`, `gtg_p2`, tệp `gtg.py`, giọng nam, có nhạc nền và âm thanh hiệu ứng): đã gửi Telegram ngày 28/12 (run 52297421437, 52297424743), chưa có phản hồi. Đề bài 3.10, 3.11 viết theo trí nhớ SGK, cần người dùng đối chiếu. Mã đã gộp vào `main`. Chi tiết: `Bàn giao b7 - Giải tam giác và ứng dụng thực tế.md`.
+- **Toán 10, Bài 8: Các khái niệm mở đầu về vectơ** (`vecto_p1`, `vecto_p2`, tệp `vecto.py`, giọng nam, có nhạc nền và âm thanh hiệu ứng): đã gửi Telegram ngày 28/12 (run 52301152897, 52301156639), chưa có phản hồi. Khung có thêm kí hiệu vectơ `⟨AB⟩`. Mã đã gộp vào `main`. Chi tiết: `Bàn giao b8 - Các khái niệm mở đầu về vectơ.md`.
+- **Toán 10, Bài 9: Tổng và hiệu của hai vectơ** (`tong_hieu_p1`, `tong_hieu_p2`): đã gửi Telegram ngày 28/12, chưa có phản hồi. Chi tiết: `Bàn giao b9 - Tổng và hiệu của hai vectơ.md`.
+- **Toán 10, Bài 10: Tích của một vectơ với một số** (`tich_vecto_p1`, `tich_vecto_p2`, tệp `tich_vecto.py`): đã gửi Telegram ngày 28/12 (run 52309029328, 52309032678), phần 1 có thể bị gửi trùng. Chi tiết: `Bàn giao b10 - Tích của một vectơ với một số.md`.
 - **Âm thanh chuyển cảnh, chuyển câu:** đặt `hieu_ung = True` trong lớp bài (`am_hieu_ung.py`, tự tổng hợp).
 - **Toán 10, Bài 4: Hệ bất phương trình bậc nhất hai ẩn** (`he_bpt_p1`, `he_bpt_p2`, chung `he_bpt.py`, giọng nam, có nhạc nền): đã gửi Telegram ngày 26/12 (run 51954972285, 51954974306, mỗi run khoảng 17 phút). Chờ người dùng xem; mã đã gộp vào `main`. Dựng trước khi tắt bộ đệm Manim, nhưng nhật ký không có cảnh nào lấy từ đệm nên không bị mất giọng. Chia hai video thì đặt `bia`/`ket` = False ở lớp `BaiGiang`.
 - `dau_vao/Sample.tex` (đề 22 câu): đã gửi vào bot, chạy khoảng 38 phút. Chưa có nhận xét; chưa rà toán trong đề.
@@ -115,6 +119,9 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools whee
 - Commit và đẩy trước khi kết thúc lượt.
 
 ## Việc đang chờ
+- Bài 10, Bài 9: chờ người dùng xem các video.
+- Bài 8: chờ người dùng xem hai video.
+- Bài 7: chờ người dùng xem hai video và đối chiếu đề 3.10, 3.11 với SGK.
 - Bài 6: chờ người dùng xem hai video.
 - Bài 3: chờ người dùng xem hai video.
 - Người dùng xem lại câu 3 HK1 nếu cần; sửa chữ đè, tràn mép khi họ báo.
