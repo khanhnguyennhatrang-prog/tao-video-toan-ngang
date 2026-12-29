@@ -32,6 +32,16 @@ Gửi file cho người dùng duyệt. Kiểm tra toán xong mới gửi, để 
 
 Cách làm: viết "đề + gợi ý" và "lời giải" thành hai đoạn lời đọc riêng; đoạn đầu dùng `self.doan(n, nghi=2)`. Không để lộ lời giải trên màn hình trước khi hết 2 giây.
 
+**Công thức trên màn hình viết như trong PPT:**
+- Phân số viết tử trên, gạch ngang, mẫu dưới (`{f:tử|mẫu}`), kể cả ½. Chỉ gộp một dòng khi hết chỗ.
+- **Tên góc luôn có mũ trên đầu** (Â, B̂, góc BAC đội mũ), người dùng yêu cầu: `{^:A} = 60°`, `sin {^:A}`,
+  `{^:BAC}`; cảnh Manim thuần dùng `MathTex` với `\widehat{A}`. Áp dụng cho mọi chỗ chữ chỉ **góc** (đề, gợi ý,
+  lời giải, trắc nghiệm, thẻ công thức), kể cả khi slide hoặc đề gõ thiếu mũ. Chữ chỉ đỉnh, điểm, cạnh thì không
+  ("tam giác ABC", "tại A", "cạnh a"). Chữ góc tự vẽ trên hình cũng theo quy ước này. Lời đọc giữ "góc A".
+- Dấu nhân: PPT viết liền thì viết liền (`2bc cos A`, `2R sin A`), không tự thêm `·` trước sin, cos.
+- **PPT ghi sao ghi vậy:** chỉ số dưới `{_:IBC}` (S của tam giác IBC), mũ góc `{^:A}`, căn `{c:...}`. Không viết `S(IBC)`, `góc BMC`, `√(...)`.
+- Trước khi viết cảnh, đọc công thức gốc trong PPTX (`m:f`, `m:sSub`, `m:acc`, `m:rad`); bản chữ của `trich_pptx.py` làm mất các ký hiệu này.
+
 Video có **nhạc nền nhẹ không vi phạm bản quyền**: thêm `"nhac": true` vào mục của bài trong `github/bai.json`; workflow trộn nhạc do `github/nhac_nen.py` tự tổng hợp. Dựng tại chỗ thì chạy `python github/nhac_nen.py video.mp4`.
 
 ## Font và canh chữ (video theo PPT, theo yêu cầu người dùng)
@@ -145,6 +155,10 @@ python3 <thư mục skill>/scripts/ghep_khung.py video.mp4 khung.json luoi.png
 
 Xem: chữ chồng nhau, tràn mép, sai dấu, sai số. Chỉ khi một ô khó đọc mới trích riêng khung đó ở cỡ lớn. Claude không nghe được âm thanh, nên nói rõ điều đó và nhờ người dùng xem một lượt.
 
+Bài theo PPT: trước khi chạy workflow, đối chiếu từng công thức trên khung hình với slide gốc (phân số, chỉ số dưới, mũ góc, căn, dấu nhân). Người dùng muốn giống hệt; lỗi một loại thì rà hết loại đó ở cả hai phần, đừng chỉ sửa chỗ họ chỉ.
+
+Thời gian chạy workflow: lần đầu khoảng 15 phút mỗi video (tạo giọng), dựng lại khi lời đọc không đổi khoảng 5 phút. Đặt `tieu_de` ghi rõ bản sửa để người dùng phân biệt trong Telegram.
+
 Đã sửa ảnh, `khung_ppt.py` hay script cắt hình thì xem lại **mọi slide** dùng tới nó, cả hai phần, trước khi chạy workflow; chỉ xem vài slide từng làm lọt hình bị xén vào video đã gửi.
 
 Chạy workflow từ phiên Claude (được cả trên nhánh chưa gộp); mỗi lần chạy gửi một video vào Telegram:
@@ -158,6 +172,8 @@ không hỏi liên tục. Vừa bấm chạy thì **báo người dùng thời g
 chữ của script được in lại, không phải lỗi; xem `conclusion` và dòng `ls -l` của tệp mp4.
 
 Phiên web có thể không tải được Artifacts (máy chủ `blob.core.windows.net` bị chặn): đừng thử vòng, soát bằng ảnh `xem_thu.py`, xem nhật ký job để biết đã gửi Telegram, và nói rõ chưa xem bản cuối. Nhật ký có "mat ket noi, thu lai" ở bước gửi thì báo người dùng có thể bị gửi trùng.
+
+Nhiều phiên làm song song trên kho này: trước khi gộp vào `main` thì `git fetch`, trộn `main` vào nhánh. Nếu `khung_ppt.py` có thay đổi từ hai phía, dựng `xem_thu.py` mọi bài theo PPT ở cả `main` lẫn bản đã trộn rồi so ảnh; không đẩy đè.
 
 ## 6. Sau mỗi video
 

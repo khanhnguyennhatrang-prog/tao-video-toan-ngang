@@ -36,9 +36,9 @@ def s2():
     ev += the((429, 94, 492, 198), "TÌNH HUỐNG", XANH, [
         (0, "Tình huống", "Ngắm Tháp Rùa từ bờ, chỉ với những {b:dụng cụ đơn giản}, ta cũng có thể xác định được khoảng cách từ vị trí ta đứng tới Tháp Rùa. Em có biết vì sao?")], 23)
     ev += the((429, 304, 492, 197), "ÔN LẠI CÔNG CỤ", NGOC, [
-        (0, "Định lí côsin", "• Định lí côsin: a² = b² + c² − 2bc·cos A."),
-        (0, "Định lí sin", "• Định lí sin: a/sin A = b/sin B = c/sin C = 2R."),
-        (0, "Tổng ba góc", "• Tổng ba góc: A + B + C = 180°.")], 22)
+        (0, "Định lí côsin", "• Định lí côsin: a² = b² + c² − 2bc·cos {^:A}."),
+        (0, "Định lí sin", "• Định lí sin: {f:a|sin {^:A}} = {f:b|sin {^:B}} = {f:c|sin {^:C}} = 2R."),
+        (0, "Tổng ba góc", "• Tổng ba góc: {^:A} + {^:B} + {^:C} = 180°.")], 22)
     return ev
 
 
@@ -64,35 +64,35 @@ def s3():
 def s4():
     return vi_du(4, H2, "Ví dụ 3. Biết một cạnh và hai góc", NGOC, "h4",
                  (414, 94, 506, 127), "ĐỀ BÀI",
-                 [("Giải tam giác", "Giải tam giác ABC, biết c = 14, A = 60°, B = 40°."),
-                  ("Gợi ý", GY + "tính góc C trước, rồi dùng định lí sin.")],
+                 [("Giải tam giác", "Giải tam giác ABC, biết c = 14, {^:A} = 60°, {^:B} = 40°."),
+                  ("Gợi ý", GY + "tính góc {^:C} trước, rồi dùng định lí sin.")],
                  (414, 233, 506, 268),
-                 [("Góc C bằng", "• C = 180° − (60° + 40°) = 80°."),
-                  ("Theo định lí", "• Định lí sin: a/sin 60° = b/sin 40° = 14/sin 80°."),
-                  ("Vậy a bằng", "• a = 14·sin 60° / sin 80° ≈ {g:12,31}."),
-                  ("b bằng mười", "• b = 14·sin 40° / sin 80° ≈ {g:9,14}.")], "Ví dụ ba")
+                 [("Góc C bằng", "• {^:C} = 180° − (60° + 40°) = 80°."),
+                  ("Theo định lí", "• Định lí sin: {f:a|sin 60°} = {f:b|sin 40°} = {f:14|sin 80°}."),
+                  ("Vậy a bằng", "• a = {f:14·sin 60°|sin 80°} ≈ {g:12,31}."),
+                  ("b bằng mười", "• b = {f:14·sin 40°|sin 80°} ≈ {g:9,14}.")], "Ví dụ ba")
 
 
 def s5():
     return vi_du(5, H2, "Luyện tập 3. Biết hai cạnh và góc xen giữa", NGOC, "h5",
                  (414, 94, 506, 127), "ĐỀ BÀI",
-                 [("Giải tam giác", "Giải tam giác ABC, biết b = 32, c = 45, A = 87°."),
-                  ("Gợi ý", GY + "tính cạnh a bằng định lí côsin, rồi tính cos B.")],
+                 [("Giải tam giác", "Giải tam giác ABC, biết b = 32, c = 45, {^:A} = 87°."),
+                  ("Gợi ý", GY + "tính cạnh a bằng định lí côsin,\nrồi tính cos {^:B}.")],
                  (414, 233, 506, 268),
-                 [("a bình phương", "• a² = 32² + 45² − 2·32·45·cos 87°, suy ra {g:a ≈ 53,8}."),
-                  ("Côsin B bằng", "• cos B = (a² + c² − b²)/(2ac) ≈ 0,805, suy ra {g:B ≈ 36°25′}."),
-                  ("Góc C bằng", "• C = 180° − A − B ≈ {g:56°35′}.")], "Luyện tập ba")
+                 [("a bình phương", "• a² = 32² + 45² − 2·32·45·cos 87°, suy ra {g:a\u00a0≈\u00a053,8}."),
+                  ("Côsin B bằng", "• cos {^:B} = {f:a² + c² − b²|2ac} ≈ 0,805,\nsuy ra {g:{^:B} ≈ 36°25′}."),
+                  ("Góc C bằng", "• {^:C} = 180° − {^:A} − {^:B} ≈ {g:56°35′}.")], "Luyện tập ba")
 
 
 def s6():
     return vi_du(6, H2, "Trường hợp biết ba cạnh", NGOC, "h6",
                  (414, 94, 506, 127), "VÍ DỤ BỔ SUNG",
                  [("Giải tam giác", "Giải tam giác ABC, biết a = 7, b = 6, c = 4."),
-                  ("Gợi ý", GY + "tính A và B bằng hệ quả định lí côsin, rồi suy ra C.")],
+                  ("Gợi ý", GY + "tính {^:A} và {^:B} bằng hệ quả định lí côsin, rồi suy ra {^:C}.")],
                  (414, 233, 506, 268),
-                 [("Côsin A bằng", "• cos A = (6² + 4² − 7²)/(2·6·4) = 1/16, {g:A ≈ 86°25′}."),
-                  ("Côsin B bằng", "• cos B = (7² + 4² − 6²)/(2·7·4) = 29/56, {g:B ≈ 58°49′}."),
-                  ("Góc C xấp", "• C ≈ 180° − 86°25′ − 58°49′ = {g:34°46′}.")], "Ví dụ bổ sung")
+                 [("Côsin A bằng", "• cos {^:A} = {f:6² + 4² − 7²|2·6·4} = {f:1|16}, {g:{^:A} ≈ 86°25′}."),
+                  ("Côsin B bằng", "• cos {^:B} = {f:7² + 4² − 6²|2·7·4} = {f:29|56}, {g:{^:B} ≈ 58°49′}."),
+                  ("Góc C xấp", "• {^:C} ≈ 180° − 86°25′ − 58°49′ = {g:34°46′}.")], "Ví dụ bổ sung")
 
 
 def s7():
@@ -102,14 +102,14 @@ def s7():
         (0, "Ví dụ bốn", "Đo khoảng cách từ điểm A trên bờ tới Tháp Rùa giữa hồ, khi không thể đo trực tiếp."),
         (0, "Gợi ý", GY + "chọn thêm điểm B trên bờ để tạo thành một tam giác.")], 19)
     ev += the((614, 94, 307, 237), "VÌ SAO TÍNH ĐƯỢC?", LUC, [
-        (1, "Vì sao tính", "Tam giác ABC đã biết cạnh AB và hai góc A, B:"),
-        (1, "Góc C bằng", "• C = 180° − (A + B)"),
-        (1, "A C chia sin B", "• AC/sin B = AB/sin C"),
-        (1, "Suy ra A C", "• {g:AC = AB·sin B / sin(A + B)}")], 19)
+        (1, "Vì sao tính", "Tam giác ABC đã biết cạnh AB và hai góc {^:A}, {^:B}:"),
+        (1, "Góc C bằng", "• {^:C} = 180° − ({^:A} + {^:B})"),
+        (1, "A C chia sin B", "• {f:AC|sin {^:B}} = {f:AB|sin {^:C}}"),
+        (1, "Suy ra A C", "• {g:AC = {f:AB·sin {^:B}|sin({^:A} + {^:B})}}")], 19)
     cum = ["Bước một", "Bước hai", "Bước ba", "Bước bốn"]
     nd = ["Đặt cọc tiêu tại A và tại B trên bờ. Đo khoảng cách AB.",
-          "Đứng tại A, ngắm Tháp Rùa và cọc tiêu B, đo góc A.",
-          "Đứng tại B, ngắm cọc tiêu A và Tháp Rùa, đo góc B.",
+          "Đứng tại A, ngắm Tháp Rùa và cọc tiêu B, đo góc {^:A}.",
+          "Đứng tại B, ngắm cọc tiêu A và Tháp Rùa, đo góc {^:B}.",
           "Gọi C là vị trí Tháp Rùa. Dùng định lí sin tính AC."]
     for i, mau in enumerate([XANH, NGOC, CAM, TIM]):
         ev += the((40 + i * 227.7, 344, 198, 157), f"BƯỚC {i + 1}", mau, [(1, cum[i], nd[i])], 19)
@@ -124,10 +124,10 @@ def s8():
         (0, "Gợi ý", GY + "chọn hai vị trí quan sát A, B, rồi giải các tam giác.")], 20)
     ev += the((429, 254, 492, 247), "MỘT CÁCH ĐO", LUC, [
         (1, "Chọn A, B", "• Chọn A, B cùng quan sát được C, D; đo AB."),
-        (1, "Tại A, B đo", "• Tại A, B đo các góc CAB, DAB, CBA, DBA và góc CAD."),
+        (1, "Tại A, B đo", "• Tại A, B đo các góc {^:CAB}, {^:DAB}, {^:CBA}, {^:DBA} và góc {^:CAD}."),
         (1, "Dùng định lí sin", "• Dùng định lí sin trong tam giác ABC, ABD tính AC, AD."),
         (1, "Cuối cùng", "• Dùng định lí côsin trong tam giác ACD:"),
-        (1, "C D bình", "{g:CD² = AC² + AD² − 2AC·AD·cos CAD}")], 20)
+        (1, "C D bình", "{g:CD² = AC² + AD² − 2AC·AD·cos {^:CAD}}")], 20)
     return ev
 
 
@@ -135,13 +135,13 @@ def s8():
 def s9():
     return vi_du(9, H3, "Bài tập 3.7 (SGK trang 42)", XANH, "h9",
                  (414, 94, 506, 157), "ĐỀ BÀI",
-                 [("Giải tam giác", "Giải tam giác ABC và tính diện tích của tam giác đó, biết A = 15°, B = 130°, c = 6."),
-                  ("Gợi ý", GY + "tính C, dùng định lí sin tính a, b, rồi S = ½bc·sin A.")],
+                 [("Giải tam giác", "Giải tam giác ABC và tính diện tích của tam giác đó, biết {^:A} = 15°, {^:B} = 130°, c = 6."),
+                  ("Gợi ý", GY + "tính {^:C}, dùng định lí sin tính a, b, rồi tính\nS = {f:1|2}bc·sin {^:A}.")],
                  (414, 263, 506, 238),
-                 [("Góc C bằng", "• C = 180° − (15° + 130°) = 35°."),
-                  ("a bằng sáu", "• a = 6·sin 15° / sin 35° ≈ {g:2,71}."),
-                  ("b bằng sáu", "• b = 6·sin 130° / sin 35° ≈ {g:8,01}."),
-                  ("Diện tích S", "• S = ½bc·sin A ≈ ½·8,01·6·sin 15° ≈ {g:6,22}.")], "Bài tập ba")
+                 [("Góc C bằng", "• {^:C} = 180° − (15° + 130°) = 35°."),
+                  ("a bằng sáu", "• a = {f:6·sin 15°|sin 35°} ≈ {g:2,71}."),
+                  ("b bằng sáu", "• b = {f:6·sin 130°|sin 35°} ≈ {g:8,01}."),
+                  ("Diện tích S", "• S = {f:1|2}bc·sin {^:A} ≈ {f:1|2}·8,01·6·sin 15° ≈ {g:6,22}.")], "Bài tập ba")
 
 
 def s10():
@@ -151,11 +151,11 @@ def s10():
         (0, "Quy ước", "Hướng Sα°E tạo với hướng nam góc α° và với hướng đông góc 90° − α°.")], 19)
     ev += the((414, 94, 506, 200), "ĐỀ BÀI", XANH, [
         (0, "Tàu đi từ", "Tàu đi từ cảng A theo hướng S70°E, vận tốc 70 km/h. Sau 90 phút động cơ hỏng, tàu trôi theo hướng nam với vận tốc 8 km/h. Sau 2 giờ, tàu neo vào hòn đảo C. Tính AC và hướng từ A tới đảo."),
-        (0, "Gợi ý", GY + "gọi B là nơi động cơ hỏng, tính AB, BC và góc ABC.")], 18)
+        (0, "Gợi ý", GY + "gọi B là nơi động cơ hỏng, tính AB, BC và góc {^:ABC}.")], 18)
     ev += the((414, 305, 506, 196), "LỜI GIẢI", LUC, [
-        (1, "A B bằng bảy", "• AB = 70·1,5 = 105 km; BC = 8·2 = 16 km; góc ABC = 110°."),
+        (1, "A B bằng bảy", "• AB = 70·1,5 = 105 km; BC = 8·2 = 16 km; góc {^:ABC} = 110°."),
         (1, "A C bình", "• AC² = 105² + 16² − 2·105·16·cos 110°, {g:AC ≈ 111,5 km}."),
-        (1, "Sin góc B A C", "• sin BAC = 16·sin 110° / AC, góc BAC ≈ 7,75°."),
+        (1, "Sin góc B A C", "• sin {^:BAC} = {f:16·sin 110°|AC}, góc {^:BAC} ≈ 7,75°."),
         (1, "Hướng từ A", "• Hướng từ A tới đảo: 70° − 7,75° ≈ 62,25°, tức khoảng {g:S62,25°E}.")], 18)
     return ev
 
@@ -165,10 +165,10 @@ def s11():
                  (414, 94, 506, 206), "ĐỀ BÀI",
                  [("Trên nóc", "Trên nóc toà nhà có cột ăng-ten BC cao 5 m. Từ vị trí A cao 7 m so với mặt đất, nhìn đỉnh B và chân C với các góc 50° và 40° so với phương nằm ngang."),
                   ("Câu a", "a) Tính các góc của tam giác ABC. b) Tính chiều cao toà nhà."),
-                  ("Gợi ý", GY + "góc BAC là hiệu hai góc nhìn; dùng định lí sin tính AC.")],
+                  ("Gợi ý", GY + "góc {^:BAC} là hiệu hai góc nhìn; dùng định lí sin tính AC.")],
                  (414, 312, 506, 189),
-                 [("Câu a: góc", "a) BAC = 50° − 40° = 10°; ABC = 90° − 50° = 40°; ACB = 130°."),
-                  ("Câu b: A C", "b) AC = 5·sin 40° / sin 10° ≈ 18,5 (m)."),
+                 [("Câu a: góc", "a) {^:BAC} = 50° − 40° = 10°; {^:ABC} = 90° − 50° = 40°; {^:ACB} = 130°."),
+                  ("Câu b: A C", "b) AC = {f:5·sin 40°|sin 10°} ≈ 18,5 (m)."),
                   ("Độ cao của C", "Độ cao của C so với A: AC·sin 40° ≈ 11,9 (m)."),
                   ("Chiều cao toà nhà là", "Chiều cao toà nhà: 11,9 + 7 ≈ {g:18,9 (m)}.")], "Bài tập ba", 18)
 
@@ -188,12 +188,12 @@ def s12b():
     return vi_du(12, H3, "Bài tập 3.11. Đường hầm xuyên núi", XANH, "h12b",
                  (414, 94, 506, 220), "BÀI 3.11",
                  [("Để tránh núi", "Để tránh núi, đường hiện tại phải đi vòng A → B → C → D. Người ta dự định làm đường hầm nối thẳng từ A tới D."),
-                  ("Biết A B", "AB = 8, BC = 6, CD = 12 (km); B = 105°, C = 135°."),
+                  ("Biết A B", "AB = 8, BC = 6, CD = 12 (km); {^:B} = 105°, {^:C} = 135°."),
                   ("Hỏi độ dài", "Hỏi đường mới giảm bao nhiêu kilômét so với đường cũ?"),
-                  ("Gợi ý", GY + "tính AC, rồi góc ACD để tìm AD.")],
+                  ("Gợi ý", GY + "tính AC, rồi góc {^:ACD} để tìm AD.")],
                  (414, 326, 506, 175),
                  [("A C bình", "• AC² = 8² + 6² − 2·8·6·cos 105°, AC ≈ 11,17."),
-                  ("Góc A C B", "• Góc ACB ≈ 43,8°, góc ACD ≈ 91,2°, AD ≈ 16,57."),
+                  ("Góc A C B", "• Góc {^:ACB} ≈ 43,8°, góc {^:ACD} ≈ 91,2°, AD ≈ 16,57."),
                   ("Đường mới", "• Giảm được 8 + 6 + 12 − 16,57 ≈ {g:9,43 (km)}.")], "Bài tập ba", 19)
 
 
@@ -206,7 +206,7 @@ def s13():
          "Định lí côsin cho cạnh thứ ba.", "Câu một", "Định lí côsin cho"),
         ("Hai tàu cùng rời cảng, đi theo hai hướng tạo với nhau góc 60° với vận tốc 30 km/h và 40 km/h. Sau 1 giờ, hai tàu cách nhau khoảng",
          "đó là cạnh thứ ba của một tam giác.", ["36,1 km", "50 km", "60,8 km", "70 km"], 0,
-         "d = √(30² + 40² − 2·30·40·cos 60°) = √1300 ≈ 36,1 (km).", "Câu hai", "d bằng")])
+         "d = {c:30² + 40² − 2·30·40·cos 60°} = {c:1300} ≈ 36,1 (km).", "Câu hai", "d bằng")])
 
 
 def s14():
