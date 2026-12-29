@@ -41,7 +41,7 @@ Toán 10 (Kết nối tri thức), Bài 7: Giải tam giác và ứng dụng th�
 
 ## Quy ước thêm ngày 29/12 (cho video mới)
 - Tên góc luôn có mũ trên đầu (Â, B̂): viết `{^:A}`. Đã ghi vào skill Manim và bảng tra khung.
-- Người dùng chọn **không sửa lại** video Bài 7, nên video này vẫn viết "A = 60°".
+- Lúc đầu người dùng chọn không sửa video Bài 7, sau đó đổi ý: đã thêm mũ góc vào `gtg.py` và dựng lại cả hai video ngày 29/12 (tiêu đề ghi "bản góc có mũ"). Dùng bản này.
 
 ## Còn chờ
 - Bạn xem và nghe hai video (Claude không nghe được âm thanh), nhất là cách đọc "S bảy mươi độ E" và số đo độ, phút.
