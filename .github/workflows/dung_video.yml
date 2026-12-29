@@ -136,6 +136,9 @@ jobs:
       - name: Tron nhac nen (neu bai can)
         if: env.NHAC == 'co'
         run: python ../github/nhac_nen.py "video_${VIDEO}.mp4"
+      - name: Ghep intro, chuyen slide, outro (neu bai can)
+        if: env.CLIP == 'co'
+        run: python ../github/ghep_clip.py "video_${VIDEO}.mp4" "$CHUYEN"
       - name: Nen lai neu video hon 40 MB (bot Telegram gui toi da 50 MB)
         run: |
           F="video_${VIDEO}.mp4"

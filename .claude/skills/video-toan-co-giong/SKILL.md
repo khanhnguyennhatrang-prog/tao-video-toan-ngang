@@ -66,6 +66,13 @@ Tên bài ngắn (tối đa 3 dòng), lớp, logo, tên "Thầy Khánh Nguyên".
 gửi người dùng cùng lời đọc, và thêm `"thumb": "thumbnail/<bai>.png"` vào mục phần 1 trong `bai.json` để workflow
 gửi Telegram. Ảnh chân dung: `--anh`, chỉ dùng khi người dùng đồng ý; kho công khai nên đừng tự đưa ảnh vào kho.
 
+## Intro, chuyển slide, outro (người dùng yêu cầu, áp dụng cho mọi video mới)
+
+Đoạn phim ở `github/clip/` (`intro`, `chuyen`, `outro`); workflow ghép bằng `github/ghep_clip.py` khi mục trong `bai.json`
+có `"clip": true`. **Mỗi video chỉ một đoạn chuyển**, đặt giữa video (mặc định) hoặc ngay sau khi giải xong một màn hình
+khó: thêm `"chuyen": <số màn hình>` (đếm như `xem_thu.py`). Phụ đề và nhạc nền không đè lên ba đoạn phim.
+Phụ đề không bao giờ che màn hình bài giảng (người dùng nhấn mạnh): slide thu vào phía trên, phụ đề ở dải riêng bên dưới.
+
 ## Font và canh chữ (video theo PPT; người dùng đã duyệt ngày 29/12/2026, không hỏi lại)
 
 | Chỗ | PowerPoint | Trong video (miễn phí) |
@@ -136,7 +143,7 @@ class De(BaiGiang):
     bia, ket, trang_dau = False, False, 2
 ```
 
-6. Thêm bài vào `github/bai.json` (`"nhac": true`, `"phu_de": true`, phần 1 thêm `"thumb"`), `options` của `dung_video.yml`, tạo thư mục giọng có tệp ghi chú.
+6. Thêm bài vào `github/bai.json` (`"nhac": true`, `"phu_de": true`, `"clip": true`, phần 1 thêm `"thumb"`), `options` của `dung_video.yml`, tạo thư mục giọng có tệp ghi chú.
 
 Workflow lưu giọng AI theo từng đoạn (chạy lại chỉ tạo đoạn bị sửa), nén video xuống dưới 40 MB. Chỉ bước gửi Telegram lỗi thì chạy lại với `gui_lai` = số run cũ, không dựng lại.
 
