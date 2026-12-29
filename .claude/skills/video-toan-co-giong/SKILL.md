@@ -7,6 +7,10 @@ description: Làm video bài giảng toán tiếng Việt bằng Manim, có gi�
 
 Làm theo thứ tự. Lời đọc được chốt trước khi dựng hình, vì giọng đọc quyết định thời lượng, và sửa chữ sau khi tạo giọng làm người dùng tốn credit lần nữa.
 
+## 0. Đầu phiên: lấy bản mới nhất
+
+Nhiều phiên cùng sửa kho này. Trước khi đọc skill hay viết gì, chạy `git fetch origin && git merge --no-edit origin/main` trên nhánh đang làm, rồi **đọc lại skill này và `references/khung_ppt.md`** nếu chúng đổi (`git diff HEAD@{1} -- .claude`).
+
 ## 1. Hỏi và viết lời đọc
 
 Cần biết: chủ đề, lớp, độ dài. Chưa rõ lớp thì nêu giả định.
@@ -84,6 +88,7 @@ python3 <thư mục skill>/scripts/trich_pptx.py bai.pptx <thư mục tạm>/anh
    - Slide chỉ có lời giải nhưng trang chật: để đề và lời giải cùng chỗ, thẻ giải ở đoạn sau vẽ đè lên thẻ đề (mẫu `s12` trong `tong_hieu.py`).
    - Số có dấu cách ("22 148 N") có thể bị ngắt đôi ở cuối dòng: tách câu thành hai dòng trong thẻ.
    - Công thức hay nhận xét trên slide chưa đúng về toán: giữ theo slide, nói rõ cho người dùng khi gửi lời đọc.
+   - Hình cắt từ ảnh SGK có thể dính mẩu tiêu đề bên cạnh (tô trắng); hình có nhiều khoảng trắng giữa hình và chú thích thì dồn lại bằng PIL. Sửa tay xong đừng chạy lại `cat_hinh.py` đè lên (cắt lại thì xuất ra thư mục tạm).
 3. Cắt hình bằng `scripts/cat_hinh.py`, rồi viết `bai_hoc/<bai>.py` theo `references/khung_ppt.md`, ưu tiên khối ghép sẵn (`trang_bia`, `de_giai`, `buoc`, `trac_nghiem`, `trang_ket`).
    Ảnh cắt xong phải ghép lại xem: khung hình sát chữ làm xén tên đỉnh (cắt lại rộng hơn bằng PIL); nhãn chỉ số dưới hiện thành "v_r" thì vẽ đè.
 4. Khung slide khác (màu, chân trang, vị trí tiêu đề) thì sửa trong `khung_ppt.py`.
@@ -177,6 +182,10 @@ Phiên web có thể không tải được Artifacts (máy chủ `blob.core.wind
 Nhiều phiên làm song song trên kho này: trước khi gộp vào `main` thì `git fetch`, trộn `main` vào nhánh. Nếu `khung_ppt.py` có thay đổi từ hai phía, dựng `xem_thu.py` mọi bài theo PPT ở cả `main` lẫn bản đã trộn rồi so ảnh; không đẩy đè.
 
 ## 6. Sau mỗi video
+
+**Bàn giao:** ghi tệp `BAN GIAO B<số> - <tên bài>.md` ở gốc kho (ví dụ `BAN GIAO B11 - Tích vô hướng của hai vectơ.md`), thêm một dòng vào `BAN_GIAO.md`, rồi gửi tệp cho người dùng.
+
+**Logo:** `bai_hoc/logo/logo_thay_khanh.png` là hình thầy đứng (cả người), người dùng muốn giữ hình này (29/12/2026). Đã làm sạch viền răng cưa và thêm viền trắng. Logo mờ là do hiển thị quá nhỏ và thu nhỏ lúc dựng: khung PPT đặt cao 80 px (tên bên trái), thu sẵn bằng `anh_logo()`. Đừng thu nhỏ lại.
 
 Luôn gửi file lời đọc cho người dùng.
 

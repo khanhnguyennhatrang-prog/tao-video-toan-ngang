@@ -11,7 +11,7 @@ from itertools import count
 from pathlib import Path
 
 from manim import *
-from PIL import ImageFont
+from PIL import Image, ImageFilter, ImageFont
 
 config.background_color = "#F8FAFC"
 # Bộ đệm của Manim bỏ luôn âm thanh thêm ngay sau một cảnh lấy từ đệm: phải tắt, nếu không mất giọng
@@ -460,6 +460,15 @@ def anh(tep, x, y, w, h):
     return m.move_to(P(x + w / 2, y + h / 2))
 
 
+def anh_logo(cao):
+    """Logo cao `cao` px (khung 720p), thu nhỏ sẵn bằng Lanczos đúng số điểm ảnh để nét."""
+    goc = Image.open("logo/logo_thay_khanh.png").convert("RGBA")
+    h = round(cao * config.pixel_height / 720)
+    nho = goc.resize((round(goc.width * h / goc.height), h), Image.LANCZOS)
+    nho = nho.filter(ImageFilter.UnsharpMask(radius=0.6, percent=80, threshold=2))
+    return ImageMobject(np.array(nho)).scale_to_fit_height(D(cao))
+
+
 def vi_tri(van, cum):
     """Vị trí ký tự của cụm từ trong đoạn lời đọc (không phân biệt hoa thường).
 
@@ -821,7 +830,7 @@ class BaiGiang(Scene):
         moc = json.load(open(f"{self.giong}/moc.json"))
         loi = re.split(r"\n\s*\n", Path(self.loi_doc).read_text(encoding="utf-8").strip())
         assert sum(self.so_doan) == len(loi) and len(self.so_doan) == len(self.slide), "Số đoạn lời đọc không khớp"
-        logo = ImageMobject("logo/logo_thay_khanh.png").scale_to_fit_height(D(52))
+        logo = anh_logo(80)
         ten = Text("Thầy Khánh Nguyên", font=FONT, font_size=96, color=XANH).scale(13 / 96)
         logo_nhom = Group(logo, ten).set_z_index(10)
         moc_khung, moc_slide = [], {}
@@ -838,9 +847,12 @@ class BaiGiang(Scene):
             # logo góc trên phải, dưới tên bài chạy; trang bìa để giữa
             dau_bai = so == 1 and self.bia
             cuoi_bai = so == BAI["so_trang"] if self.ket is None else self.ket and so == self.trang_dau + len(self.slide) - 1
-            x, y = (708, 62) if dau_bai else (1195, 45) if cuoi_bai else (1195, 72)
+            x, y = (708, 68) if dau_bai else (1200, 50) if cuoi_bai else (1200, 83)
             logo.move_to(P(x, y))
-            ten.move_to(P(x - (0 if dau_bai else 8), y + 37))
+            if dau_bai:  # trang bìa: tên dưới logo; các trang khác: tên bên trái để logo được to
+                ten.move_to(P(x, y + 52))
+            else:
+                ten.move_to(P(x, y + 18)).shift(LEFT * (ten.get_right()[0] - logo.get_left()[0] + D(6)))
             self.add(logo_nhom)
             su_kien = tao()
             if self.hieu_ung:
