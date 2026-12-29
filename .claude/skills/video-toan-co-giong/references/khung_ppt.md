@@ -50,6 +50,8 @@ class TenBai(BaiGiang):
 
 Màu: `XANH NGOC CAM TIM LUC DO MUC XAM VANG`. Tô chữ: `{r:..} {g:..} {b:..} {o:..} {n:..} {t:..}`.
 
+Chỉ số dưới `{_:IBC}`, mũ góc `{^:BMC}`, căn có gạch trên `{c:500 + 200{c:2}}`.
+
 Phân số: `{f:tử|mẫu}` (lồng và tô màu được). Khung vẽ hai tầng, thẻ không đủ chỗ mới tự gộp `tử/mẫu` và in
 `GỘP phân số`; gặp dòng đó thì nới thẻ hoặc tách màn hình trước khi chịu gộp.
 

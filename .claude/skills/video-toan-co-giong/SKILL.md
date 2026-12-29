@@ -35,7 +35,8 @@ Cách làm: viết "đề + gợi ý" và "lời giải" thành hai đoạn lờ
 **Công thức trên màn hình viết như trong PPT:**
 - Phân số viết tử trên, gạch ngang, mẫu dưới (`{f:tử|mẫu}`), kể cả ½. Chỉ gộp một dòng khi hết chỗ.
 - Dấu nhân: PPT viết liền thì viết liền (`2bc cos A`, `2R sin A`), không tự thêm `·` trước sin, cos.
-- Xem công thức gốc trong PPTX (phần `m:f`), đừng chép theo bản chữ một dòng của `trich_pptx.py`.
+- **PPT ghi sao ghi vậy:** chỉ số dưới `{_:IBC}` (S của tam giác IBC), mũ góc `{^:A}`, căn `{c:...}`. Không viết `S(IBC)`, `góc BMC`, `√(...)`.
+- Trước khi viết cảnh, đọc công thức gốc trong PPTX (`m:f`, `m:sSub`, `m:acc`, `m:rad`); bản chữ của `trich_pptx.py` làm mất các ký hiệu này.
 
 Video có **nhạc nền nhẹ không vi phạm bản quyền**: thêm `"nhac": true` vào mục của bài trong `github/bai.json`; workflow trộn nhạc do `github/nhac_nen.py` tự tổng hợp. Dựng tại chỗ thì chạy `python github/nhac_nen.py video.mp4`.
 

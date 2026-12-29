@@ -33,6 +33,8 @@ Toán 10 (Kết nối tri thức), Bài 6: Hệ thức lượng trong tam giác,
 ## Sửa ngày 29/12: phân số và dấu nhân
 Phân số hiện hai tầng như PPT, bỏ dấu nhân trước sin, cos. Lời đọc giữ nguyên. Dựng lại cả hai phần (tiêu đề "bản phân số"); các bản trước xoá, không đăng.
 
+Cùng ngày: thêm chỉ số dưới (S của IBC, ICA, IAB), mũ góc và căn có gạch trên như PPT. Đã dựng lại phần 2 (tiêu đề "bản chỉ số"); phần 1 chưa dựng lại.
+
 ## Còn chờ
 - Bạn xem và nghe hai video (Claude không nghe được âm thanh).
 - Khi đăng: gắn nhãn giọng AI; YouTube chọn "không dành cho trẻ em".

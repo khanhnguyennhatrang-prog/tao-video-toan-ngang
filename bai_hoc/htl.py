@@ -64,27 +64,27 @@ def s4():
     ev += the((40, 359, 881, 142), "CÂU HỎI", TIM, [
         (0, "Câu hỏi", "Định lí Pythagore có phải là một trường hợp đặc biệt của định lí côsin không?"),
         (0, "Gợi ý", GY + "thử cho góc A bằng 90°."),
-        (1, "có", "{t:Có.} Khi A = 90° thì cos A = 0, định lí côsin trở thành a² = b² + c².")], 22)
+        (1, "có", "{t:Có.} Khi {^:A} = 90° thì cos A = 0, định lí côsin trở thành a² = b² + c².")], 22)
     return ev
 
 
 def s5():
     ev = [(0, "Ví dụ một", khung(5, H2, "Ví dụ 1 và Luyện tập 1", NGOC))]
     ev += the((40, 94, 434, 262), "VÍ DỤ 1", XANH, [
-        (0, "Tam giác", "Tam giác ABC có A = 120°, AB = 5, AC = 8. Tính BC."),
+        (0, "Tam giác", "Tam giác ABC có {^:A} = 120°, AB = 5, AC = 8. Tính BC."),
         (0, "Gợi ý", GY + "biết hai cạnh và góc xen giữa."),
         (1, "B C bình", "BC² = AB² + AC² − 2AB·AC·cos 120°"),
         (1, "Bằng năm", "= 5² + 8² − 2·5·8·(−{f:1|2}) = 129"),
-        (1, "Vậy B C", "Vậy {g:BC = √129}.")], 20)
+        (1, "Vậy B C", "Vậy {g:BC = {c:129}}.")], 20)
     ev.append(hinh_o(0, "Tam giác", "h5a", (40, 366, 434, 135)))
     ev += the((486, 94, 434, 262), "LUYỆN TẬP 1", NGOC, [
-        (2, "Tam giác", "Tam giác ABC có AB = 5, AC = 8, A = 45°. Tính cạnh và các góc còn lại."),
+        (2, "Tam giác", "Tam giác ABC có AB = 5, AC = 8, {^:A} = 45°. Tính cạnh và các góc còn lại."),
         (2, "Gợi ý", GY + "tính BC, rồi cos C, rồi dùng tổng ba góc."),
-        (3, "B C bình", "BC² = 25 + 64 − 80 cos 45° = 89 − 40√2"),
+        (3, "B C bình", "BC² = 25 + 64 − 80 cos 45° = 89 − 40{c:2}"),
         (3, "Suy ra", "BC ≈ 5,69"),
         (3, "Côsin C", "cos C = {f:BC² + AC² − AB²|2·BC·AC} ≈ 0,784"),
-        (3, "Góc C xấp", "{g:C ≈ 38°23′}"),
-        (3, "Góc B bằng", "{g:B = 180° − A − C ≈ 96°37′}")], 20)
+        (3, "Góc C xấp", "{g:{^:C} ≈ 38°23′}"),
+        (3, "Góc B bằng", "{g:{^:B} = 180° − {^:A} − {^:C} ≈ 96°37′}")], 20)
     ev.append(hinh_o(2, "Tam giác", "h5b", (486, 366, 434, 135)))
     return ev
 
@@ -99,9 +99,9 @@ def s6():
     ev += the((443, 94, 477, 407), "LỜI GIẢI", LUC, [
         (1, "Sau một giờ", "• Sau 1 giờ: AB = 20 km."),
         (1, "Đi tiếp", "• Đi tiếp 0,5 giờ: BC = 10 km."),
-        (1, "Hướng đông nam", "• Hướng đông nam tạo với hướng đông góc 45° nên góc ABC = 180° − 45° = 135°."),
-        (1, "A C bình", "• AC² = 20² + 10² − 2·20·10·cos 135° = 500 + 200√2"),
-        (1, "A C bằng căn", "• AC = √(500 + 200√2) ≈ 28 (km)."),
+        (1, "Hướng đông nam", "• Hướng đông nam tạo với hướng đông góc 45° nên {^:ABC} = 180° − 45° = 135°."),
+        (1, "A C bình", "• AC² = 20² + 10² − 2·20·10·cos 135° = 500 + 200{c:2}"),
+        (1, "A C bằng căn", "• AC = {c:500 + 200{c:2}} ≈ 28 (km)."),
         (1, "Vậy tàu", "Vậy tàu cách cảng Vân Phong khoảng {g:28 km}.")], 22)
     return ev
 
@@ -111,9 +111,9 @@ def s7():
     ev.append(hinh_o(0, "Cho tam giác", "h7a", (40, 94, 249, 271)))
     ev.append(hinh_o(0, "Trường hợp góc A tù", "h7b", (302, 94, 249, 271)))
     ev += the((564, 94, 356, 271), "HĐ3. TÍNH R", XANH, [
-        (0, "Kẻ đường kính", "Kẻ đường kính BM = 2R thì góc BCM = 90°."),
-        (0, "Trường hợp góc A nhọn", "a) Góc A = góc BMC nên a = 2R sin A."),
-        (0, "Trường hợp góc A tù", "b) Góc BMC = 180° − A nên sin BMC = sin A, ta cũng có a = 2R sin A.")], 20)
+        (0, "Kẻ đường kính", "Kẻ đường kính BM = 2R thì {^:BCM} = 90°."),
+        (0, "Trường hợp góc A nhọn", "a) {^:A} = {^:BMC} nên a = 2R sin A."),
+        (0, "Trường hợp góc A tù", "b) {^:BMC} = 180° − {^:A} nên sin {^:BMC} = sin A, ta cũng có a = 2R sin A.")], 20)
     ev += the((40, 378, 434, 123), "ĐỊNH LÍ SIN", NGOC, [
         (0, "Định lí sin", "Trong tam giác ABC:"),
         (0, "a chia sin A", "{n:{f:a|sin A} = {f:b|sin B} = {f:c|sin C} = 2R}")], 23)
@@ -126,21 +126,21 @@ def s7():
 def s8():
     ev = [(0, "Ví dụ hai", khung(8, H2, "Ví dụ 2 và Luyện tập 2", NGOC))]
     ev += the((40, 94, 434, 278), "VÍ DỤ 2", XANH, [
-        (0, "Tam giác", "Tam giác ABC có A = 135°, C = 15°, b = 12. Tính a, c, R và góc B."),
+        (0, "Tam giác", "Tam giác ABC có {^:A} = 135°, {^:C} = 15°, b = 12. Tính a, c, R và {^:B}."),
         (0, "Gợi ý", GY + "tính góc B trước, rồi dùng định lí sin."),
-        (1, "Góc B bằng", "B = 180° − (135° + 15°) = 30°"),
+        (1, "Góc B bằng", "{^:B} = 180° − (135° + 15°) = 30°"),
         (1, "Theo định lí", "{f:a|sin 135°} = {f:12|sin 30°} = {f:c|sin 15°} = 2R"),
-        (1, "a bằng mười hai", "{g:a = 12√2}"),
+        (1, "a bằng mười hai", "{g:a = 12{c:2}}"),
         (1, "c bằng hai mươi", "{g:c = 24 sin 15° ≈ 6,21}"),
         (1, "và R bằng", "{g:R = 12}")], 20)
     ev.append(hinh_o(0, "Tam giác", "h8a", (40, 381, 434, 120)))
     ev += the((486, 94, 434, 278), "LUYỆN TẬP 2", NGOC, [
-        (2, "Tam giác", "Tam giác ABC có b = 8, c = 5, B = 80°. Tính các góc, R và cạnh còn lại."),
+        (2, "Tam giác", "Tam giác ABC có b = 8, c = 5, {^:B} = 80°. Tính các góc, R và cạnh còn lại."),
         (2, "Gợi ý", GY + "tính 2R từ b và góc B, rồi sin C. Chú ý c < b."),
         (3, "Hai R bằng", "2R = {f:8|sin 80°} nên {g:R ≈ 4,06}."),
         (3, "Sin C bằng", "sin C = {f:5 sin 80°|8} ≈ 0,6155"),
-        (3, "Vì c nhỏ", "Vì c < b nên C nhọn: {g:C ≈ 37°59′}."),
-        (3, "Góc A xấp", "{g:A ≈ 62°1′}"),
+        (3, "Vì c nhỏ", "Vì c < b nên C nhọn: {g:{^:C} ≈ 37°59′}."),
+        (3, "Góc A xấp", "{g:{^:A} ≈ 62°1′}"),
         (3, "a bằng hai R", "{g:a = 2R sin A ≈ 7,17}")], 20)
     ev.append(hinh_o(2, "Tam giác", "h8b", (486, 381, 434, 120)))
     return ev
@@ -151,7 +151,7 @@ def s9():
     ev = [(0, "Phần ba", khung(9, H2, "3. Công thức tính diện tích tam giác", NGOC))]
     ev += the((40, 94, 313, 219), "HĐ4. THEO BÁN KÍNH NỘI TIẾP", XANH, [
         (0, "Hoạt động bốn", "Gọi I là tâm đường tròn nội tiếp."),
-        (0, "Câu a", "a) S = S(IBC) + S(ICA) + S(IAB)"),
+        (0, "Câu a", "a) S = S{_:IBC} + S{_:ICA} + S{_:IAB}"),
         (0, "Câu b", "b) S = {f:1|2}ar + {f:1|2}br + {f:1|2}cr = {f:(a + b + c)r|2} = pr")], 20)
     ev.append(hinh_o(0, "Hoạt động bốn", "h9", (366, 94, 228, 219)))
     ev += the((607, 94, 313, 219), "HĐ5. HAI CẠNH VÀ GÓC XEN GIỮA", XANH, [
@@ -160,25 +160,25 @@ def s9():
     ev += the((40, 325, 881, 176), "CÁC CÔNG THỨC TÍNH DIỆN TÍCH TAM GIÁC ABC", NGOC, [
         (1, "S bằng một phần hai b c", "S = {f:1|2}bc sin A = {f:1|2}ca sin B = {f:1|2}ab sin C"),
         (1, "S bằng p r", "S = pr = {f:(a + b + c)r|2};     S = {f:abc|4R}"),
-        (1, "Công thức Heron", "Công thức Heron:  {n:S = √( p(p − a)(p − b)(p − c) )}")], 23)
+        (1, "Công thức Heron", "Công thức Heron:  {n:S = {c:p(p − a)(p − b)(p − c)}}")], 23)
     return ev
 
 
 def s10():
     ev = [(0, "Ví dụ năm", khung(10, H2, "Ví dụ 5 và Luyện tập 4", NGOC))]
     ev += the((40, 94, 434, 258), "VÍ DỤ 5", XANH, [
-        (0, "Tính diện tích", "Tính diện tích tam giác ABC có c = 4, b = 6, A = 150°."),
+        (0, "Tính diện tích", "Tính diện tích tam giác ABC có c = 4, b = 6, {^:A} = 150°."),
         (0, "Gợi ý", GY + "đã biết hai cạnh và góc xen giữa."),
         (1, "S bằng một phần", "S = {f:1|2}bc sin A = {f:1|2}·6·4·sin 150°"),
         (1, "bằng sáu.", "{g:S = 6}")], 21)
     ev.append(hinh_o(0, "Tính diện tích", "h10a", (40, 362, 434, 139)))
     ev += the((486, 94, 434, 258), "LUYỆN TẬP 4", NGOC, [
-        (2, "Tính diện tích", "Tính diện tích tam giác ABC có b = 2, B = 30°, C = 45°."),
+        (2, "Tính diện tích", "Tính diện tích tam giác ABC có b = 2, {^:B} = 30°, {^:C} = 45°."),
         (2, "Gợi ý", GY + "tính cạnh c bằng định lí sin, rồi góc A."),
-        (3, "c chia sin C", "{f:c|sin C} = {f:b|sin B} nên c = {f:2 sin 45°|sin 30°} = 2√2"),
-        (3, "Góc A bằng", "A = 105°"),
-        (3, "S bằng một phần", "S = {f:1|2}bc sin A = {f:1|2}·2·2√2·sin 105°"),
-        (3, "bằng một cộng", "{g:S = 1 + √3 ≈ 2,73}")], 21)
+        (3, "c chia sin C", "{f:c|sin C} = {f:b|sin B} nên c = {f:2 sin 45°|sin 30°} = 2{c:2}"),
+        (3, "Góc A bằng", "{^:A} = 105°"),
+        (3, "S bằng một phần", "S = {f:1|2}bc sin A = {f:1|2}·2·2{c:2}·sin 105°"),
+        (3, "bằng một cộng", "{g:S = 1 + {c:3} ≈ 2,73}")], 21)
     ev.append(hinh_o(2, "Tính diện tích", "h10b", (486, 362, 434, 139)))
     return ev
 
@@ -193,11 +193,11 @@ def s11():
     ev.append(hinh_o(0, "Tam giác", "h11", (559, 94, 362, 219)))
     ev += the((40, 325, 434, 176), "CÂU a", LUC, [
         (1, "côsin A bằng", "cos A = {f:b² + c² − a²|2bc} = {f:14² + 15² − 13²|420} = 0,6"),
-        (1, "Sin A bằng", "{g:sin A = √(1 − cos² A) = 0,8}")], 21)
+        (1, "Sin A bằng", "{g:sin A = {c:1 − cos² A} = 0,8}")], 21)
     ev += the((486, 325, 434, 176), "CÂU b", LUC, [
         (1, "Cách một", "{g:Cách 1.}  S = {f:1|2}bc sin A = 84."),
         (1, "Cách hai", "{g:Cách 2.}  p = {f:13 + 14 + 15|2} = 21,"),
-        (1, "S bằng căn", "S = √(21·8·7·6) = 84.")], 21)
+        (1, "S bằng căn", "S = {c:21·8·7·6} = 84.")], 21)
     return ev
 
 
@@ -209,15 +209,15 @@ def s12():
     ev += the((40, 276, 434, 225), "LỜI GIẢI", LUC, [
         (1, "Côsin A", "• cos A = {f:5² + 8² − 6²|2·5·8} = {f:53|80}"),
         (1, "p bằng", "• p = {f:6 + 5 + 8|2} = 9,5"),
-        (1, "S bằng căn", "• S = √(9,5·3,5·4,5·1,5) ≈ 14,98"),
+        (1, "S bằng căn", "• S = {c:9,5·3,5·4,5·1,5} ≈ 14,98"),
         (1, "r bằng S", "• r = {f:S|p} ≈ 1,58")], 21)
     ev += the((486, 94, 434, 170), "BÀI 3.6", NGOC, [
-        (2, "Cho tam giác", "Cho tam giác ABC có a = 10, A = 45°, B = 70°. Tính R, b, c."),
+        (2, "Cho tam giác", "Cho tam giác ABC có a = 10, {^:A} = 45°, {^:B} = 70°. Tính R, b, c."),
         (2, "Gợi ý", GY + "định lí sin và tổng ba góc.")], 20)
     ev += the((486, 276, 434, 225), "LỜI GIẢI", LUC, [
-        (3, "R bằng mười", "• R = {f:10|2 sin 45°} = 5√2 ≈ 7,07"),
+        (3, "R bằng mười", "• R = {f:10|2 sin 45°} = 5{c:2} ≈ 7,07"),
         (3, "b bằng hai R", "• b = 2R sin 70° ≈ 13,29"),
-        (3, "Góc C bằng", "• C = 65°"),
+        (3, "Góc C bằng", "• {^:C} = 65°"),
         (3, "nên c bằng", "• c = 2R sin 65° ≈ 12,82")], 21)
     return ev
 
@@ -242,8 +242,8 @@ def s14():
     cau = trac_nghiem([
         ("Tam giác ABC có a = 7, b = 5, c = 8. Số đo góc A là", "tính cos A từ ba cạnh.",
          ["30°", "45°", "60°", "120°"], 2, "cos A = {f:25 + 64 − 49|2·5·8} = {f:1|2}.", "Câu một", "Côsin A bằng"),
-        ("Tam giác ABC có BC = 6, A = 30°. Bán kính đường tròn ngoại tiếp là", "dùng định lí sin.",
-         ["3", "6", "12", "3√3"], 1, "R = {f:BC|2 sin A} = {f:6|2·{f:1|2}} = 6.", "Câu hai", "R bằng B C")])
+        ("Tam giác ABC có BC = 6, {^:A} = 30°. Bán kính đường tròn ngoại tiếp là", "dùng định lí sin.",
+         ["3", "6", "12", "3{c:3}"], 1, "R = {f:BC|2 sin A} = {f:6|2·{f:1|2}} = 6.", "Câu hai", "R bằng B C")])
     return ev + cau
 
 
@@ -253,7 +253,7 @@ def s15():
         ("Định lí côsin:", "ĐỊNH LÍ CÔSIN", XANH, ["a² = b² + c² − 2bc cos A", "cos A = {f:b² + c² − a²|2bc}",
                                                    "• Biết hai cạnh và góc xen giữa, hoặc ba cạnh."]),
         ("Định lí sin:", "ĐỊNH LÍ SIN", NGOC, ["{f:a|sin A} = {f:b|sin B} = {f:c|sin C} = 2R", "• Biết một cạnh và hai góc."]),
-        ("Diện tích:", "DIỆN TÍCH", CAM, ["S = {f:1|2}ab sin C = {f:abc|4R} = pr", "S = √( p(p − a)(p − b)(p − c) )"])], "Sơ đồ")
+        ("Diện tích:", "DIỆN TÍCH", CAM, ["S = {f:1|2}ab sin C = {f:abc|4R} = pr", "S = {c:p(p − a)(p − b)(p − c)}"])], "Sơ đồ")
 
 
 def s16():

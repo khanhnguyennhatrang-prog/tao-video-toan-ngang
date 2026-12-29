@@ -72,7 +72,7 @@ def tach_nhom(s):
     """Tách chuỗi theo ngoặc nhọn ngoài cùng: [(là_nhóm, mảnh)]."""
     ra, sau, mo, dau = [], 0, 0, 0
     for i, c in enumerate(s):
-        if c == "{" and (mo or re.match(r"\w:", s[i + 1:i + 3])):
+        if c == "{" and (mo or re.match(r"[\w^]:", s[i + 1:i + 3])):
             if not mo:
                 dau = i
             mo += 1
@@ -97,7 +97,7 @@ def chia_phan_so(s):
 def tu_cua(s, mau=None):
     """'Mệnh đề {r:sai}.' -> [[(mảnh, màu)], ...] theo từng từ.
 
-    Phân số {f:tử|mẫu} là một mảnh ("f", từ của tử, từ của mẫu), không bị ngắt dòng.
+    Phân số {f:tử|mẫu}, chỉ số dưới {_:IBC}, mũ góc {^:A}, căn {c:2} là một mảnh ("f"..), không bị ngắt dòng.
     """
     tu, hien = [], []
 
@@ -117,6 +117,8 @@ def tu_cua(s, mau=None):
         elif phan[0] == "f":
             tren, duoi = chia_phan_so(phan[2:])
             hien.append((("f", tu_cua(tren, mau), tu_cua(duoi, mau)), mau))
+        elif phan[0] in "_^c":
+            hien.append(((phan[0], tu_cua(phan[2:], mau)), mau))
         else:
             for k, w in enumerate(tu_cua(phan[2:], TO[phan[0]])):
                 if k or phan[2:].startswith(" "):
@@ -133,7 +135,8 @@ def gop(s):
     def boc(x):
         return f"({x})" if re.search(r" |·|^\d+[A-Za-z]", x) else x
     while True:
-        moi = re.sub(r"\{f:([^{}|]*)\|([^{}|]*)\}", lambda m: f"{boc(m[1])}/{boc(m[2])}", s)
+        trong = r"((?:[^{}|]|\{[^{}]*\})*)"
+        moi = re.sub(r"\{f:" + trong + r"\|" + trong + r"\}", lambda m: f"{boc(m[1])}/{boc(m[2])}", s)
         if moi == s:
             return s
         s = moi
@@ -149,7 +152,11 @@ def rong_tu(w, co, dam):
     for a, c in w:
         d = dam or bool(c)
         if isinstance(a, tuple):
-            ra += max(rong_dong(a[1], co, dam), rong_dong(a[2], co, dam)) + 8
+            trong = rong_dong(a[1], co, d)
+            if a[0] == "f":
+                ra += max(trong, rong_dong(a[2], co, d)) + 8
+            else:
+                ra += trong * 0.7 if a[0] == "_" else trong + (0.55 * co + 4 if a[0] == "c" else 0)
         else:
             ra += rong_px(a, co, d)
     return ra
@@ -160,7 +167,7 @@ def rong_dong(dong, co, dam):
 
 
 def ve_phan_so(dong, co, mau, dam):
-    """Một dòng có phân số. Trả (hình, cao trên, sâu dưới) tính bằng px; gốc ở đầu đường chân chữ."""
+    """Một dòng có phân số, chỉ số dưới, mũ góc hoặc căn. Trả (hình, cao trên, sâu dưới) tính bằng px; gốc ở đầu đường chân chữ."""
     nhom, x, tren, duoi, cum = VGroup(), 0.0, 0.8 * co, 0.25 * co, []
     cach = rong_px(" ", co, dam)
 
@@ -194,8 +201,16 @@ def ve_phan_so(dong, co, mau, dam):
                 continue
             co_cach = bool(cum) and not cum[-1]
             xa()
-            if co_cach:
-                x += cach
+            if co_cach:  # chữ đã bị cắt sát nét, bù thêm khoảng hở của dấu phẩy, dấu bằng
+                x += cach + 0.1 * co
+            if a[0] != "f":
+                hinh_, rong, cao_tren, sau = ve_ky_hieu(a, co, c or mau, dam or bool(c))
+                hinh_.shift(np.array([D(x), 0, 0]))
+                nhom.add(hinh_)
+                tren, duoi = max(tren, cao_tren), max(duoi, sau)
+                x += rong + 0.04 * co
+                moi = True
+                continue
             t, t_tren, t_duoi = ve_phan_so(a[1], co, c or mau, dam or bool(c))
             m, m_tren, m_duoi = ve_phan_so(a[2], co, c or mau, dam or bool(c))
             rong = max(t.width, m.width) * 90 + 8
@@ -211,6 +226,34 @@ def ve_phan_so(dong, co, mau, dam):
             moi = True
     xa()
     return nhom, tren, duoi
+
+
+def net(diem, co, mau):
+    """Đường gấp khúc qua các điểm (px, gốc ở đầu đường chân chữ)."""
+    v = VMobject(color=mau, stroke_width=max(1.6, co / 12))
+    return v.set_points_as_corners([np.array([D(x), D(y), 0]) for x, y in diem])
+
+
+def ve_ky_hieu(a, co, mau, dam):
+    """Chỉ số dưới "_", mũ góc "^", căn "c". Trả (hình, rộng, cao trên, sâu dưới) tính bằng px."""
+    loai, dong = a
+    if loai == "_":
+        t, tren, duoi = ve_phan_so(dong, co * 0.7, mau, dam)
+        t.shift(np.array([-t.get_left()[0], -D(0.2 * co), 0]))
+        return t, t.width * 90 + 1, tren, duoi + 0.2 * co
+    t, tren, duoi = ve_phan_so(dong, co, mau, dam)
+    rong, dinh = t.width * 90, t.get_top()[1] * 90
+    if loai == "^":
+        t.shift(np.array([-t.get_left()[0], 0, 0]))
+        nua = min(rong * 0.5, max(0.3 * co, rong * 0.42))
+        mu = net([(rong / 2 - nua, dinh + 0.1 * co), (rong / 2, dinh + 0.27 * co),
+                  (rong / 2 + nua, dinh + 0.1 * co)], co, mau)
+        return VGroup(t, mu), rong, max(tren, dinh + 0.3 * co), duoi
+    goc, dinh = 0.55 * co, max(dinh, 0.72 * co) + 0.16 * co
+    t.shift(np.array([D(goc + 1) - t.get_left()[0], 0, 0]))
+    can = net([(1, 0.33 * co), (0.13 * co, 0.4 * co), (0.29 * co, -0.04 * co), (0.5 * co, dinh),
+               (goc + rong + 3, dinh)], co, mau)
+    return VGroup(can, t), goc + rong + 4, max(tren, dinh + 0.05 * co), duoi
 
 
 def xuong_dong(s, co, rong, dam=False):
