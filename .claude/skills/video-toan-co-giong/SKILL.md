@@ -94,6 +94,8 @@ python3 <thư mục skill>/scripts/trich_pptx.py bai.pptx <thư mục tạm>/anh
    - LibreOffice có thể làm mất chữ vectơ (u, v, F) khi đổi sang PDF: lấy chữ theo `trich_pptx.py`, không theo ảnh.
    - Slide chỉ có lời giải nhưng trang chật: để đề và lời giải cùng chỗ, thẻ giải ở đoạn sau vẽ đè lên thẻ đề (mẫu `s12` trong `tong_hieu.py`).
    - Số có dấu cách ("22 148 N") có thể bị ngắt đôi ở cuối dòng: tách câu thành hai dòng trong thẻ.
+   - Slide hoạt động thiếu câu hỏi (chỉ có đáp án a, b) hoặc "Vận dụng" không có đề: viết đề, hiện thành thẻ đề trên màn hình, và nói rõ cho người dùng.
+   - Hàng "Cộng dồn", cột "đã sắp xếp" trong bảng cũng là lời giải: hiện ở đoạn giải (`bang_giai` với `so_cot_de=0` nếu cột đầu là đáp án).
    - Công thức hay nhận xét trên slide chưa đúng về toán: giữ theo slide, nói rõ cho người dùng khi gửi lời đọc.
    - Hình cắt từ ảnh SGK có thể dính mẩu tiêu đề bên cạnh (tô trắng); hình có nhiều khoảng trắng giữa hình và chú thích thì dồn lại bằng PIL. Sửa tay xong đừng chạy lại `cat_hinh.py` đè lên (cắt lại thì xuất ra thư mục tạm).
 3. Cắt hình bằng `scripts/cat_hinh.py`, rồi viết `bai_hoc/<bai>.py` theo `references/khung_ppt.md`, ưu tiên khối ghép sẵn (`trang_bia`, `de_giai`, `buoc`, `trac_nghiem`, `trang_ket`).
@@ -181,7 +183,8 @@ gh api -X POST repos/<chủ>/<kho>/actions/workflows/dung_video.yml/dispatches -
 ```
 
 Chờ workflow bằng một lệnh Bash chạy nền (lặp `gh api .../actions/runs/<id>` mỗi 60 giây tới khi `completed`),
-không hỏi liên tục. Vừa bấm chạy thì **báo người dùng thời gian dự kiến**: video 11–13 phút, giọng tạo mới, mất khoảng 25 phút (đo ở Bài 12, hai phần chạy song song); dựng lại khi giọng đã lưu thì ngắn hơn; có thể thêm 10 phút mỗi lần bước gửi Telegram mất kết nối. Đang chờ mà người dùng hỏi thì xem `steps` trong `actions/runs/<id>/jobs` để nói đang ở bước nào. Mỗi video 7–10 phút dựng khoảng 10–15 phút; hai phần chạy song song được. Trong nhật ký, dòng `::error::Video hon 50 MB` là
+không hỏi liên tục. Vừa bấm chạy thì **báo người dùng thời gian dự kiến**: video 11–13 phút, giọng tạo mới, mất khoảng 25 phút (đo ở Bài 12, hai phần chạy song song); dựng lại khi giọng đã lưu thì ngắn hơn; có thể thêm 10 phút mỗi lần bước gửi Telegram mất kết nối. Đang chờ mà người dùng hỏi thì xem `steps` trong `actions/runs/<id>/jobs` để nói đang ở bước nào. Mỗi video 7–10 phút dựng khoảng 10–15 phút; hai phần chạy song song được. Giọng mới cho lời đọc khoảng 10 000 ký tự mỗi phần thì
+lâu hơn: Bài 14 mất 21 và 27 phút (bước tạo giọng chiếm phần lớn), nên báo 30 phút. Trong nhật ký, dòng `::error::Video hon 50 MB` là
 chữ của script được in lại, không phải lỗi; xem `conclusion` và dòng `ls -l` của tệp mp4.
 
 Phiên web có thể không tải được Artifacts (máy chủ `blob.core.windows.net` bị chặn): đừng thử vòng, soát bằng ảnh `xem_thu.py`, xem nhật ký job để biết đã gửi Telegram, và nói rõ chưa xem bản cuối. Nhật ký có "mat ket noi, thu lai" ở bước gửi thì báo người dùng có thể bị gửi trùng.
@@ -189,6 +192,8 @@ Phiên web có thể không tải được Artifacts (máy chủ `blob.core.wind
 Nhiều phiên làm song song trên kho này: trước khi gộp vào `main` thì `git fetch`, trộn `main` vào nhánh. Nếu `khung_ppt.py` có thay đổi từ hai phía, dựng `xem_thu.py` mọi bài theo PPT ở cả `main` lẫn bản đã trộn rồi so ảnh; không đẩy đè.
 
 ## 6. Sau mỗi video
+
+**Báo ngay bằng thông báo đẩy:** khi workflow xong hoặc lỗi, gọi `PushNotification` (tải bằng `ToolSearch`) rồi mới viết trong khung chat. Người dùng không theo dõi khung chat (Bài 14: trách vì không được báo).
 
 **Video đã gửi:** người dùng góp ý trình bày thì sửa khung cho các video sau và **hỏi trước khi dựng lại** video cũ (Bài 12: không muốn dựng lại).
 

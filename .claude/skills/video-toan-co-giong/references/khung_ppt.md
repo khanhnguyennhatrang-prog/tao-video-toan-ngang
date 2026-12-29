@@ -106,3 +106,10 @@ thành hai màn hình. Không khớp màn hình nào thì script báo lỗi `Sto
 - Nhãn thẻ dài tràn khỏi thẻ hẹp (rộng 285 pt chỉ vừa khoảng 22 chữ hoa).
 - `so_do` 4 thẻ: tên thẻ tối đa khoảng 18 chữ ("TRUNG ĐIỂM, TRỌNG TÂM" bị tràn).
 - Dòng `nguon` ở trang bìa dài quá bị rớt xuống dòng.
+- Chữ bị in nghiêng nhầm: "V" trong "Chương V" ở chân trang, "A", "B" là tên lớp, "IQ", "VFF". Ngược lại `n`, `m` không có
+  sẵn trong danh sách biến. Ghi đè trong tệp bài (mẫu đầu `bai_hoc/xu_the.py`), không sửa khung.
+- Ảnh cắt đã có sẵn chú thích (chân dung, "Hình 5.3a") thì đừng viết thêm chú thích.
+
+## Bảng không có dòng tiêu đề
+
+`bang` cần dòng tiêu đề; lưới số trần (điểm của một lớp) dùng hàm `luoi()` trong `bai_hoc/xu_the.py`.

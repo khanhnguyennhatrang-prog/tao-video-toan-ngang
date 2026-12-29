@@ -11,6 +11,19 @@
 - Trang 13: slide không có đề, thêm thẻ đề.
 - Hình, hàng, cột có sẵn đáp án chỉ hiện ở đoạn lời giải.
 
-## Chưa làm
+## Thời gian chạy
+- Phần 1 khoảng 27 phút, phần 2 khoảng 21 phút (tạo giọng mới).
+
+## Đã cập nhật skill `video-toan-co-giong`
+- Gửi thông báo đẩy khi workflow xong hoặc lỗi.
+- Slide thiếu câu hỏi hoặc thiếu đề; hàng, cột bảng có sẵn đáp án.
+- Chữ in nghiêng nhầm, biến `n`, `m`; chú thích ảnh bị lặp; lưới số không tiêu đề.
+- Ước lượng thời gian chạy khi lời đọc dài.
+
+## Trạng thái
+- Đã gộp vào `main`.
 - Mới soát ảnh cuối từng màn hình ở bản dựng thử, chưa xem và nghe video hoàn chỉnh. Chờ người dùng xem.
-- Chưa gộp nhánh `claude/determined-pascal-9w5wsq` vào `main`.
+
+## Làm tiếp
+- Người dùng góp ý thì sửa `bai_hoc/xu_the.py` hoặc lời đọc rồi chạy lại workflow (giọng đoạn không đổi được lưu lại).
+- Bài sau: Bài 15, các số đặc trưng đo độ phân tán.
