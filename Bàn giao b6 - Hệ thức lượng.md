@@ -12,10 +12,10 @@ Toán 10 (Kết nối tri thức), Bài 6: Hệ thức lượng trong tam giác,
 
 | Phần | Slide | Nội dung | Video đang dùng |
 |---|---|---|---|
-| 1 (`htl_p1`) | 1–8 | Mở đầu, định lí côsin, định lí sin | run 52294504367, tiêu đề "bản sửa hình" |
-| 2 (`htl_p2`) | 9–16 | Diện tích, luyện tập, trắc nghiệm, tổng kết | run 52290503108 |
+| 1 (`htl_p1`) | 1–8 | Mở đầu, định lí côsin, định lí sin | "Phần 1, bản chỉ số" (run 52473344438) |
+| 2 (`htl_p2`) | 9–16 | Diện tích, luyện tập, trắc nghiệm, tổng kết | "Phần 2, bản chỉ số" (run 52472587292) |
 
-- Cả hai đã gửi Telegram. Bản phần 1 đầu tiên (run 52290499698) bị xén chữ A, B ở trang 5 và 8: xoá, không đăng.
+- Cả hai đã gửi Telegram. Mọi bản Bài 6 gửi trước đó có lỗi hình hoặc công thức: xoá, không đăng.
 - Lời đọc đã được duyệt. Số liệu trên slide đã tính lại, đều đúng.
 - Thêm ngoài slide: các câu "Gợi ý", đề bài cho Vận dụng 1, câu hỏi dẫn HĐ2, lời chào và câu chuyển phần.
 
@@ -30,10 +30,8 @@ Toán 10 (Kết nối tri thức), Bài 6: Hệ thức lượng trong tam giác,
 - `cat_hinh.py`: tự bỏ lề trắng (tắt bằng `--giu-le`), nhận ô tên "Khung <số>".
 - Skill Manim: lệnh cài trên phiên web, lệnh chạy workflow, soát lại mọi slide sau khi sửa hình, không hỏi lại giọng với bài theo PPT.
 
-## Sửa ngày 29/12: phân số và dấu nhân
-Phân số hiện hai tầng như PPT, bỏ dấu nhân trước sin, cos. Lời đọc giữ nguyên. Dựng lại cả hai phần (tiêu đề "bản phân số"); các bản trước xoá, không đăng.
-
-Cùng ngày: thêm chỉ số dưới (S của IBC, ICA, IAB), mũ góc và căn có gạch trên như PPT. Đã dựng lại phần 2 (tiêu đề "bản chỉ số"); phần 1 cũng đã dựng lại (run 52473344438, tiêu đề "bản chỉ số"). Video đang dùng: hai bản "bản chỉ số", thay cho bảng ở trên.
+## Sửa ngày 29/12: công thức đúng như PPT
+Phân số hai tầng, không thêm dấu nhân trước sin, cos, chỉ số dưới (S của IBC, ICA, IAB), mũ góc, căn có gạch trên. Lời đọc giữ nguyên. Đã dựng lại cả hai phần.
 
 ## Còn chờ
 - Bạn xem và nghe hai video (Claude không nghe được âm thanh).

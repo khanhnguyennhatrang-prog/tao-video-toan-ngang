@@ -110,6 +110,10 @@ python3 <thư mục skill>/scripts/ghep_khung.py video.mp4 khung.json luoi.png
 
 Xem: chữ chồng nhau, tràn mép, sai dấu, sai số. Chỉ khi một ô khó đọc mới trích riêng khung đó ở cỡ lớn. Claude không nghe được âm thanh, nên nói rõ điều đó và nhờ người dùng xem một lượt.
 
+Bài theo PPT: trước khi chạy workflow, đối chiếu từng công thức trên khung hình với slide gốc (phân số, chỉ số dưới, mũ góc, căn, dấu nhân). Người dùng muốn giống hệt; lỗi một loại thì rà hết loại đó ở cả hai phần, đừng chỉ sửa chỗ họ chỉ.
+
+Thời gian chạy workflow: lần đầu khoảng 15 phút mỗi video (tạo giọng), dựng lại khi lời đọc không đổi khoảng 5 phút. Đặt `tieu_de` ghi rõ bản sửa để người dùng phân biệt trong Telegram.
+
 Đã sửa ảnh, `khung_ppt.py` hay script cắt hình thì xem lại **mọi slide** dùng tới nó, cả hai phần, trước khi chạy workflow; chỉ xem vài slide từng làm lọt hình bị xén vào video đã gửi.
 
 Chạy workflow từ phiên Claude (được cả trên nhánh chưa gộp); mỗi lần chạy gửi một video vào Telegram:
