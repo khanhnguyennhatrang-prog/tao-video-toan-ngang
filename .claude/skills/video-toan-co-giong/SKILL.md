@@ -10,7 +10,7 @@ description: Làm video bài giảng toán tiếng Việt bằng Manim, có gi�
 **Một bài từ PPTX, trọn vòng** (người dùng gửi PPTX và nói "làm video ngang, giọng AI nam, theo quy ước trong kho"):
 1. Lấy bản mới nhất (mục 0). 2. Trích chữ, xem ảnh slide, kiểm tra toán. 3. Viết lời đọc (công thức dạng
 `[hiện|đọc]`), dựng thumbnail, gửi cả hai và **chờ duyệt**. 4. Cắt hình, viết cảnh, `xem_thu.py`, xem cả trạng thái đề.
-5. `bai.json`: `"nhac": true, "phu_de": true, "clip": true`, phần 1 thêm `"thumb"`, thêm `"chuyen"` nếu muốn đoạn chuyển
+5. `bai.json`: `"nhac": true, "phu_de": false, "clip": true` (lớp bài đặt `chu_chay = True`), phần 1 thêm `"thumb"`, thêm `"chuyen"` nếu muốn đoạn chuyển
 sau một màn hình khó. 6. Chạy workflow, đặt lệnh chờ chạy nền. 7. Báo đẩy, bàn giao, **hỏi trước khi gộp vào `main`**.
 
 Làm theo thứ tự. Lời đọc được chốt trước khi dựng hình, vì giọng đọc quyết định thời lượng, và sửa chữ sau khi tạo giọng làm người dùng tốn credit lần nữa.
@@ -24,7 +24,7 @@ Nhiều phiên cùng sửa kho này. Trước khi đọc skill hay viết gì, c
 Cần biết: chủ đề, lớp, độ dài. Chưa rõ lớp thì nêu giả định.
 
 Viết `loi_doc_<chu_de>.md`:
-- Chỉ có lời đọc, không tiêu đề hay bảng. Công thức viết `[chữ hiện|chữ đọc]` (xem "Phụ đề theo giọng đọc").
+- Chỉ có lời đọc, không tiêu đề hay bảng. Công thức viết `[chữ hiện|chữ đọc]` (xem "Chữ trên slide chạy theo giọng đọc").
 - Số và công thức viết thành chữ ("sáu phẩy một", "h bình phương").
 - Mỗi đoạn là một cảnh, các đoạn cách nhau một dòng trống.
 - Khoảng 900 ký tự cho một phút giọng đọc.
@@ -57,17 +57,19 @@ Cách làm: viết "đề + gợi ý" và "lời giải" thành hai đoạn lờ
 
 Video có **nhạc nền nhẹ không vi phạm bản quyền**: thêm `"nhac": true` vào mục của bài trong `github/bai.json`; workflow trộn nhạc do `github/nhac_nen.py` tự tổng hợp. Dựng tại chỗ thì chạy `python github/nhac_nen.py video.mp4`.
 
-## Phụ đề theo giọng đọc và thumbnail (người dùng yêu cầu 29/12/2026, áp dụng cho mọi bài mới, không hỏi lại)
+## Chữ trên slide chạy theo giọng đọc (người dùng duyệt 29/12/2026, áp dụng cho mọi bài mới, không hỏi lại)
 
-**Phụ đề** (`github/phu_de.py`, workflow tự chạy khi mục trong `bai.json` có `"phu_de": true`): chữ hiện từng từ đúng lúc
-đọc, từ đang đọc nền vàng chữ đậm tối, đọc rồi về chữ trắng; khung xanh đậm hơi trong, viền vàng, tối đa 2 dòng.
-Slide tự thu còn 5/6, phụ đề nằm ở dải dưới nên không che gì. Mốc từng từ do edge-tts trả về (`tao_giong_ai.py`),
-không chia đều. Chỉ có với giọng `ai_nam`, `ai_nu`; giọng thu âm hay Vbee thì không có phụ đề, phải báo người dùng.
+**Không tạo ô phụ đề riêng.** Chữ có sẵn trên slide hiện từng từ theo giọng đọc và tô vàng từ đang đọc: lớp bài đặt
+`chu_chay = True` (`bai_hoc/chu_chay.py`), mục trong `bai.json` để `"phu_de": false`. Tiêu đề, chân trang, bảng và hình
+hiện nguyên khối. Lời đọc càng sát chữ trên slide thì tô sáng càng khớp. Mốc từng từ do edge-tts trả về
+(`tao_giong_ai.py`); giọng thu âm hay Vbee không có mốc thì ước theo số ký tự, phải báo người dùng.
 - Trong lời đọc, **mọi công thức, kí hiệu** viết `[chữ hiện|chữ đọc]`, ví dụ `[s²|s bình phương]`,
-  `[Q₃ − Q₁|Q ba trừ Q một]`, `[Δ_Q = 64|…]` viết bằng kí tự Unicode (`ΔQ`, `x̄`, `√`, `₁`, `²`), không dùng cú pháp `{f:..}`.
-  Giọng đọc "chữ đọc", phụ đề hiện và tô sáng cả cụm. Cụm trong `the(...)` vẫn viết theo chữ đọc.
-  Số thường cũng nên viết `[9,2|chín phẩy hai]`. Không lồng ngoặc, không xuống dòng trong cụm.
+  `[Q₃ − Q₁|Q ba trừ Q một]`, viết bằng kí tự Unicode (`ΔQ`, `x̄`, `√`, `₁`, `²`), không dùng cú pháp `{f:..}`.
+  Giọng đọc "chữ đọc", "chữ hiện" dùng để khớp với chữ trên slide. Cụm trong `the(...)` vẫn viết theo chữ đọc.
+  Số thường cũng nên viết `[9,2|chín phẩy hai]`. Không lồng ngoặc, không xuống dòng trong cụm; ngoặc vuông trong
+  chữ hiện viết `［ ］`.
 - Vì vậy lời đọc bài mới không còn "chép thẳng vào Vbee" được. Người dùng cần giọng Vbee thì đưa bản chỉ còn chữ đọc.
+- Thử trong phiên bằng giọng câm: `moc.json` thêm `"tu": [[giây đầu, giây cuối, chữ hiện], ...]` theo `moc_tu.tach`.
 - Thử `tao_giong_ai.py` ngay trong phiên: mạng phải cho `speech.platform.bing.com` (môi trường `tao-video-toan-ngang`),
   và phải cho edge-tts tin chứng chỉ của proxy (gán `edge_tts.communicate._SSL_CTX` bằng
   `ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")`). Qua proxy hay lỗi và thử lại nên chậm; trên
@@ -80,19 +82,11 @@ không chia đều. Chỉ có với giọng `ai_nam`, `ai_nu`; giọng thu âm h
 Xem lại ảnh, gửi người dùng cùng lời đọc, và thêm `"thumb": "thumbnail/<bai>.png"` vào mục phần 1 trong `bai.json`
 để workflow gửi Telegram.
 
-## Chữ trên slide chạy theo giọng đọc (đang thử ở Bài 16, thay ô phụ đề)
-
-Người dùng yêu cầu ngày 29/12/2026: không tạo ô phụ đề riêng; chữ có sẵn trên slide hiện từng từ theo giọng đọc và
-tô vàng từ đang đọc. Lớp bài đặt `chu_chay = True` (`bai_hoc/chu_chay.py`), mục trong `bai.json` để `"phu_de": false`.
-Tiêu đề, chân trang, bảng và hình hiện nguyên khối. Lời đọc càng sát chữ trên slide thì tô sáng càng khớp.
-Người dùng xem và đồng ý thì dùng cho mọi bài mới.
-
 ## Intro, chuyển slide, outro (người dùng yêu cầu, áp dụng cho mọi video mới)
 
 Đoạn phim ở `github/clip/` (`intro`, `chuyen`, `outro`); workflow ghép bằng `github/ghep_clip.py` khi mục trong `bai.json`
 có `"clip": true`. **Mỗi video chỉ một đoạn chuyển**, đặt giữa video (mặc định) hoặc ngay sau khi giải xong một màn hình
-khó: thêm `"chuyen": <số màn hình>` (đếm như `xem_thu.py`). Phụ đề và nhạc nền không đè lên ba đoạn phim.
-Phụ đề không bao giờ che màn hình bài giảng (người dùng nhấn mạnh): slide thu vào phía trên, phụ đề ở dải riêng bên dưới.
+khó: thêm `"chuyen": <số màn hình>` (đếm như `xem_thu.py`). Nhạc nền không đè lên ba đoạn phim.
 
 ## Font và canh chữ (video theo PPT; người dùng đã duyệt ngày 29/12/2026, không hỏi lại)
 
@@ -164,7 +158,7 @@ class De(BaiGiang):
     bia, ket, trang_dau = False, False, 2
 ```
 
-6. Thêm bài vào `github/bai.json` (`"nhac": true`, `"phu_de": true`, `"clip": true`, phần 1 thêm `"thumb"`), `options` của `dung_video.yml`, tạo thư mục giọng có tệp ghi chú.
+6. Thêm bài vào `github/bai.json` (`"nhac": true`, `"phu_de": false`, `"clip": true`, phần 1 thêm `"thumb"`), `options` của `dung_video.yml`, tạo thư mục giọng có tệp ghi chú.
 
 Workflow lưu giọng AI theo từng đoạn (chạy lại chỉ tạo đoạn bị sửa), nén video xuống dưới 40 MB. Chỉ bước gửi Telegram lỗi thì chạy lại với `gui_lai` = số run cũ, không dựng lại.
 

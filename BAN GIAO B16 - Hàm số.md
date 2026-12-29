@@ -17,6 +17,6 @@
 - Đã gửi Telegram: phần 1 run 52556448446, phần 2 run 52558124875. Chờ người dùng xem độ khớp.
 
 ## Trạng thái
-- Nhánh `video-ham-so` (đã trộn `main`, có `github/clip/`), chưa gộp vào `main`.
+- Đã gộp vào `main` (29/12/2026).
 - Đã gửi Telegram bản đầy đủ (run 52551640496, 52551643499); trước đó có bản không intro (52550129238, 52550134305).
 - Mới soát ảnh bản dựng thử, chưa xem và nghe video hoàn chỉnh. Chờ người dùng xem.

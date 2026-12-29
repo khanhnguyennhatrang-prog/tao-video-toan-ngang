@@ -173,3 +173,5 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools whee
 
 **Bài 16 Hàm số** (29/12/2026): xem `BAN GIAO B16 - Hàm số.md`.
 **Phụ đề từng từ, thumbnail, intro/chuyển slide/outro** (29/12/2026): áp dụng cho bài mới, xem SKILL.md của `video-toan-co-giong`. Xem `BAN GIAO - Phụ đề, thumbnail, intro và outro.md`.
+
+**Từ Bài 16:** không dùng ô phụ đề nữa; chữ trên slide chạy theo giọng đọc (`chu_chay = True`). Đã gộp vào `main`.
