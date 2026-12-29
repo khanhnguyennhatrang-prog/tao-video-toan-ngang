@@ -48,6 +48,11 @@ class TenBai(BaiGiang):
 | `hop(x,y,w,h,vien,nen)`, `nhan(chữ,x,y,mau,co)`, `chu(chữ,x,y,co,mau,dam)`, `khung_hinh(o)` | hình nhỏ |
 | `tron`, `bau_duc`, `ven`, `truc` | hình tròn, elip, biểu đồ Ven, trục số |
 
+**Phân số và căn:** viết `⟨tử¦mẫu⟩` và `√⟨biểu thức⟩` (lồng nhau được, đặt được trong `{g:...}`, vẽ bằng
+`bai_hoc/toan_ve.py`, không cần LaTeX). Không viết `a/b`, `½`, `√(...)` trên màn hình; đơn vị `km/h` giữ nguyên.
+Dấu cách không ngắt `\u00a0` giữ công thức khỏi bị xuống dòng. Áp dụng cho `the`, `trac_nghiem` và mọi khối gọi `khoi`.
+Phân số cao hơn chữ thường, nên xem lại ảnh sau khi thêm.
+
 Màu: `XANH NGOC CAM TIM LUC DO MUC XAM VANG`. Tô chữ: `{r:..} {g:..} {b:..} {o:..} {n:..} {t:..}`.
 
 `trac_nghiem` tự thu chữ khi đề dài hai dòng hoặc phương án không vừa một dòng.

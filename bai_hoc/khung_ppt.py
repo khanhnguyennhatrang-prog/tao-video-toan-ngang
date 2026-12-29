@@ -116,7 +116,13 @@ def ve_dong(dong, co, mau, dam):
 
 
 def khoi(s, co, rong, mau=MUC, dam=False, giua=False):
-    """Một đoạn chữ tự xuống dòng, góc trái trên ở (0, 0)."""
+    """Một đoạn chữ tự xuống dòng, góc trái trên ở (0, 0).
+
+    Phân số viết ⟨tử¦mẫu⟩, căn viết √⟨biểu thức⟩ (lồng nhau được, xem toan_ve.py).
+    """
+    if "⟨" in s:
+        from toan_ve import khoi_toan
+        return khoi_toan(s, co, rong, mau, dam, giua)
     nhom, y = VGroup(), 0
     for dong in xuong_dong(s, co, rong, dam):
         if not dong:  # ô trống trong bảng

@@ -34,6 +34,11 @@ Toán 10 (Kết nối tri thức), Bài 7: Giải tam giác và ứng dụng th�
 - Bảng tra khung: sửa hướng dẫn số slide của `xem_thu.py`; thêm bố cục mẫu và các lỗi chữ không được báo.
 - Skill Manim: cách xử lí slide thiếu đề, cách chờ và đọc nhật ký workflow.
 
+## Sửa ngày 29/12
+- Phân số hiển thị tử trên mẫu, căn có gạch ngang (`bai_hoc/toan_ve.py`, cú pháp `⟨tử¦mẫu⟩`, `√⟨…⟩`). Lời đọc không đổi.
+- Hai video được dựng lại và gửi Telegram từ nhánh `claude/sharp-cerf-dr88q1` (xem run mới nhất của `dung_video.yml`). Dùng bản mới, bỏ bản ngày 28/12.
+- Các bài trước (Bài 3–6) vẫn viết phân số kiểu `a/b`.
+
 ## Còn chờ
 - Bạn xem và nghe hai video (Claude không nghe được âm thanh), nhất là cách đọc "S bảy mươi độ E" và số đo độ, phút.
 - Đối chiếu đề 3.10, 3.11 với SGK trang 43.
