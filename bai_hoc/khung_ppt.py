@@ -551,13 +551,15 @@ def the(o, ten, mau, muc, co=22):
 
 
 def bang(x, y, cot, dau, hang, co=20, cao=None, mau=XANH):
-    """Bảng. Trả về (dòng tiêu đề, [các ô của mỗi dòng]); mỗi ô gồm nền và chữ."""
+    """Bảng. Trả về (dòng tiêu đề, [các ô của mỗi dòng]); mỗi ô gồm nền và chữ (canh giữa ô)."""
     def mot_hang(o, yy, la_dau, nen, h_min):
-        cac = [khoi(s, co, w - 20, WHITE if la_dau else MUC, la_dau) for s, w in zip(o, cot)]
+        cac = [khoi(s, co, w - 20, WHITE if la_dau else MUC, la_dau, giua=True) for s, w in zip(o, cot)]
         h = max([k.cao + 8 for k in cac] + [h_min])
         ra, xx = [], x
         for k, w in zip(cac, cot):
-            ra.append((hop(xx, yy, w, h, VIEN, nen, 1, 1.5), dat(k, xx + 10, yy + (h - k.cao) / 2)))
+            chu_ = dat(k, xx + 10, yy)  # giua=True đã canh giữa ngang; canh giữa dọc theo nét chữ thật
+            chu_.shift(UP * (P(0, yy + h / 2)[1] - chu_.get_center()[1]))
+            ra.append((hop(xx, yy, w, h, VIEN, nen, 1, 1.5), chu_))
             xx += w
         return ra, h
 
