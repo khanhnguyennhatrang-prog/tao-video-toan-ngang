@@ -90,7 +90,7 @@ jobs:
       - name: Cai LaTeX (neu bai can)
         if: env.LATEX == 'co'
         run: sudo apt-get install -y texlive-latex-base texlive-latex-extra texlive-fonts-recommended texlive-science dvisvgm cm-super
-      - run: pip install manim==0.22.1 edge-tts requests
+      - run: pip install manim==0.22.1 "edge-tts>=7.2" requests
       - name: Lay lai giong AI da tao
         if: env.TM != '' && startsWith(inputs.giong, 'ai_')
         uses: actions/cache/restore@v4
@@ -130,6 +130,9 @@ jobs:
           manim $Q --disable_caching --media_dir media -o ket_qua "$TEP" "$CANH"
           cp "$(find media/videos -name ket_qua.mp4 | head -1)" "video_${VIDEO}.mp4"
           ls -l "video_${VIDEO}.mp4"
+      - name: Them phu de tung tu (neu bai can)
+        if: env.PHU_DE == 'co'
+        run: python ../github/phu_de.py "video_${VIDEO}.mp4"
       - name: Tron nhac nen (neu bai can)
         if: env.NHAC == 'co'
         run: python ../github/nhac_nen.py "video_${VIDEO}.mp4"
@@ -161,6 +164,9 @@ jobs:
           fi
           CAP=$(printf '%s\n\n%s' "${TIEU_DE:-Video $VIDEO}" "$TAG")
           python ../github/telegram.py gui "$F" "$CAP"
+          if [ -n "$THUMB" ]; then
+            python ../github/telegram.py gui "$THUMB" "Thumbnail YouTube"
+          fi
           if [ -n "$LOI" ]; then
             python ../github/telegram.py gui "$LOI" "$TIN"
           fi

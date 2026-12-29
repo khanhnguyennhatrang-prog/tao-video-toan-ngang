@@ -857,6 +857,8 @@ class BaiGiang(Scene):
     def construct(self):
         moc = json.load(open(f"{self.giong}/moc.json"))
         loi = re.split(r"\n\s*\n", Path(self.loi_doc).read_text(encoding="utf-8").strip())
+        loi = [re.sub(r"\[[^\[\]|]+\|([^\[\]|]+)\]", r"\1", v) for v in loi]  # [chữ hiện|chữ đọc] → chữ đọc
+        phu = []
         assert sum(self.so_doan) == len(loi) and len(self.so_doan) == len(self.slide), "Số đoạn lời đọc không khớp"
         logo = anh_logo(80)
         ten = Text("Thầy Khánh Nguyên", font=FONT, font_size=96, color=XANH).scale(13 / 96)
@@ -894,6 +896,8 @@ class BaiGiang(Scene):
                             key=lambda e: e[:2])
                 t0 = self.time
                 self.add_sound(f"{self.giong}/{i + 1:02d}.wav")
+                phu.append([round(t0, 3), tt.get("tu", [])])
+                Path("phu_de.json").write_text(json.dumps(phu, ensure_ascii=False), encoding="utf-8")
                 kiem_thu_tu(so, ev)
                 if self.hieu_ung:
                     if van.startswith(LA_GIAI):

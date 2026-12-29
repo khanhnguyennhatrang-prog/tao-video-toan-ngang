@@ -16,7 +16,7 @@ Nhiều phiên cùng sửa kho này. Trước khi đọc skill hay viết gì, c
 Cần biết: chủ đề, lớp, độ dài. Chưa rõ lớp thì nêu giả định.
 
 Viết `loi_doc_<chu_de>.md`:
-- Chỉ có lời đọc, không tiêu đề, bảng hay ký hiệu, để chép thẳng vào Vbee.
+- Chỉ có lời đọc, không tiêu đề hay bảng. Công thức viết `[chữ hiện|chữ đọc]` (xem "Phụ đề theo giọng đọc").
 - Số và công thức viết thành chữ ("sáu phẩy một", "h bình phương").
 - Mỗi đoạn là một cảnh, các đoạn cách nhau một dòng trống.
 - Khoảng 900 ký tự cho một phút giọng đọc.
@@ -48,6 +48,23 @@ Cách làm: viết "đề + gợi ý" và "lời giải" thành hai đoạn lờ
 - Trước khi viết cảnh, đọc công thức gốc trong PPTX (`m:f`, `m:sSub`, `m:acc`, `m:rad`); bản chữ của `trich_pptx.py` làm mất các ký hiệu này.
 
 Video có **nhạc nền nhẹ không vi phạm bản quyền**: thêm `"nhac": true` vào mục của bài trong `github/bai.json`; workflow trộn nhạc do `github/nhac_nen.py` tự tổng hợp. Dựng tại chỗ thì chạy `python github/nhac_nen.py video.mp4`.
+
+## Phụ đề theo giọng đọc và thumbnail (người dùng yêu cầu 29/12/2026, áp dụng cho mọi bài mới, không hỏi lại)
+
+**Phụ đề** (`github/phu_de.py`, workflow tự chạy khi mục trong `bai.json` có `"phu_de": true`): chữ hiện từng từ đúng lúc
+đọc, từ đang đọc nền vàng chữ đậm tối, đọc rồi về chữ trắng; khung xanh đậm hơi trong, viền vàng, tối đa 2 dòng.
+Slide tự thu còn 5/6, phụ đề nằm ở dải dưới nên không che gì. Mốc từng từ do edge-tts trả về (`tao_giong_ai.py`),
+không chia đều. Chỉ có với giọng `ai_nam`, `ai_nu`; giọng thu âm hay Vbee thì không có phụ đề, phải báo người dùng.
+- Trong lời đọc, **mọi công thức, kí hiệu** viết `[chữ hiện|chữ đọc]`, ví dụ `[s²|s bình phương]`,
+  `[Q₃ − Q₁|Q ba trừ Q một]`, `[Δ_Q = 64|…]` viết bằng kí tự Unicode (`ΔQ`, `x̄`, `√`, `₁`, `²`), không dùng cú pháp `{f:..}`.
+  Giọng đọc "chữ đọc", phụ đề hiện và tô sáng cả cụm. Cụm trong `the(...)` vẫn viết theo chữ đọc.
+  Số thường cũng nên viết `[9,2|chín phẩy hai]`. Không lồng ngoặc, không xuống dòng trong cụm.
+- Vì vậy lời đọc bài mới không còn "chép thẳng vào Vbee" được.
+
+**Thumbnail** (`github/thumbnail.py`, PNG 1280×720): mỗi bài một tấm, bài hai video dùng chung, **không ghi số phần**.
+Tên bài ngắn (tối đa 3 dòng), lớp, logo, tên "Thầy Khánh Nguyên". Lưu `bai_hoc/thumbnail/<bai>.png`, xem lại ảnh,
+gửi người dùng cùng lời đọc, và thêm `"thumb": "thumbnail/<bai>.png"` vào mục phần 1 trong `bai.json` để workflow
+gửi Telegram. Ảnh chân dung: `--anh`, chỉ dùng khi người dùng đồng ý; kho công khai nên đừng tự đưa ảnh vào kho.
 
 ## Font và canh chữ (video theo PPT; người dùng đã duyệt ngày 29/12/2026, không hỏi lại)
 
@@ -119,7 +136,7 @@ class De(BaiGiang):
     bia, ket, trang_dau = False, False, 2
 ```
 
-6. Thêm bài vào `github/bai.json` (`"nhac": true`), `options` của `dung_video.yml`, tạo thư mục giọng có tệp ghi chú.
+6. Thêm bài vào `github/bai.json` (`"nhac": true`, `"phu_de": true`, phần 1 thêm `"thumb"`), `options` của `dung_video.yml`, tạo thư mục giọng có tệp ghi chú.
 
 Workflow lưu giọng AI theo từng đoạn (chạy lại chỉ tạo đoạn bị sửa), nén video xuống dưới 40 MB. Chỉ bước gửi Telegram lỗi thì chạy lại với `gui_lai` = số run cũ, không dựng lại.
 
