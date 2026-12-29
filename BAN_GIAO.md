@@ -26,6 +26,7 @@ Chi tiết ở skill `.claude/skills/video-toan-co-giong/`. Những điều skil
 ## Quy ước cho mọi video mới
 - Công thức trên màn hình như PPT: phân số hai tầng `{f:tử|mẫu}` (hết chỗ mới gộp), không thêm dấu nhân trước sin, cos; chỉ số dưới `{_:..}`, mũ góc `{^:..}`, căn `{c:..}` đúng như PPT.
 - Ví dụ, bài tập: đọc đủ đề → gợi ý → **dừng 2 giây** → lời giải. Không để lộ lời giải trước đó.
+- Tên góc luôn có mũ trên đầu (Â, B̂; khung PPT viết `{^:A}`).
 - Nhạc nền nhẹ tự tổng hợp: `"nhac": true` trong `github/bai.json`.
 - Bài dài hơn 10 phút (khoảng 9000 ký tự lời đọc) thì đề nghị chia hai video.
 

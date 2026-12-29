@@ -34,6 +34,10 @@ Cách làm: viết "đề + gợi ý" và "lời giải" thành hai đoạn lờ
 
 **Công thức trên màn hình viết như trong PPT:**
 - Phân số viết tử trên, gạch ngang, mẫu dưới (`{f:tử|mẫu}`), kể cả ½. Chỉ gộp một dòng khi hết chỗ.
+- **Tên góc luôn có mũ trên đầu** (Â, B̂, góc BAC đội mũ), người dùng yêu cầu: `{^:A} = 60°`, `sin {^:A}`,
+  `{^:BAC}`; cảnh Manim thuần dùng `MathTex` với `\widehat{A}`. Áp dụng cho mọi chỗ chữ chỉ **góc** (đề, gợi ý,
+  lời giải, trắc nghiệm, thẻ công thức), kể cả khi slide hoặc đề gõ thiếu mũ. Chữ chỉ đỉnh, điểm, cạnh thì không
+  ("tam giác ABC", "tại A", "cạnh a"). Chữ góc tự vẽ trên hình cũng theo quy ước này. Lời đọc giữ "góc A".
 - Dấu nhân: PPT viết liền thì viết liền (`2bc cos A`, `2R sin A`), không tự thêm `·` trước sin, cos.
 - **PPT ghi sao ghi vậy:** chỉ số dưới `{_:IBC}` (S của tam giác IBC), mũ góc `{^:A}`, căn `{c:...}`. Không viết `S(IBC)`, `góc BMC`, `√(...)`.
 - Trước khi viết cảnh, đọc công thức gốc trong PPTX (`m:f`, `m:sSub`, `m:acc`, `m:rad`); bản chữ của `trich_pptx.py` làm mất các ký hiệu này.

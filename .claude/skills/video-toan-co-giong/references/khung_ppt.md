@@ -55,6 +55,8 @@ Vectơ: `⟨AB⟩` vẽ mũi tên trên đầu; `⟨v_a⟩` thêm chỉ số dư
 `trac_nghiem` tự thu chữ khi đề dài hai dòng hoặc phương án không vừa một dòng.
 
 Chỉ số dưới `{_:IBC}`, mũ góc `{^:BMC}`, căn có gạch trên `{c:500 + 200{c:2}}`.
+**Mọi tên góc phải có mũ** (`cos {^:A}`, `{^:B} = 40°`), xem quy ước trong `SKILL.md`. Trước khi chạy workflow,
+tìm trong tệp bài các chỗ còn thiếu: `grep -nE "góc [A-Z]|(sin|cos|tan|cot) [A-Z]|\b[A-Z] = [0-9]+°" <bai>.py`.
 
 Phân số: `{f:tử|mẫu}` (lồng và tô màu được). Khung vẽ hai tầng, thẻ không đủ chỗ mới tự gộp `tử/mẫu` và in
 `GỘP phân số`; gặp dòng đó thì nới thẻ hoặc tách màn hình trước khi chịu gộp.

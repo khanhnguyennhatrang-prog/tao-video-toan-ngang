@@ -39,6 +39,10 @@ Toán 10 (Kết nối tri thức), Bài 7: Giải tam giác và ứng dụng th�
 - Hai video được dựng lại và gửi Telegram (run 52478281775, 52478285541), đã gộp vào `main`. Dùng bản mới, bỏ bản ngày 28/12.
 - Góc trong Bài 7 vẫn viết "A = 60°", chưa có mũ góc như quy ước mới trên `main` (`{^:A}`).
 
+## Quy ước thêm ngày 29/12 (cho video mới)
+- Tên góc luôn có mũ trên đầu (Â, B̂): viết `{^:A}`. Đã ghi vào skill Manim và bảng tra khung.
+- Người dùng chọn **không sửa lại** video Bài 7, nên video này vẫn viết "A = 60°".
+
 ## Còn chờ
 - Bạn xem và nghe hai video (Claude không nghe được âm thanh), nhất là cách đọc "S bảy mươi độ E" và số đo độ, phút.
 - Đối chiếu đề 3.10, 3.11 với SGK trang 43.
