@@ -63,6 +63,10 @@ tìm trong tệp bài các chỗ còn thiếu: `grep -nE "góc [A-Z]|(sin|cos|ta
 Phân số: `{f:tử|mẫu}` (lồng và tô màu được). Khung vẽ hai tầng, thẻ không đủ chỗ mới tự gộp `tử/mẫu` và in
 `GỘP phân số`; gặp dòng đó thì nới thẻ hoặc tách màn hình trước khi chịu gộp.
 
+Hệ phương trình có ngoặc nhọn: `{h:x = 5|y = 0}`. Vectơ i, j viết `⟨ı⟩`, `⟨ȷ⟩`.
+
+Hình vẽ sẵn đáp án: xoá nét đó khỏi bản sao PPTX (nhãn công thức nằm trong `mc:AlternateContent`, python-pptx không thấy), chạy lại `cat_hinh.py` để ra bản `_de` cùng khung cắt.
+
 `trac_nghiem` cần đúng hai câu. Trang chỉ có một câu bốn phương án (cùng bài tập khác): tự vẽ, mẫu `s12` trong `bai_hoc/tich_vo_huong.py`.
 
 Trắc nghiệm: đoạn đề có "Gợi ý" và "A, "; đoạn đáp án mở đầu "Đáp án. Chọn ..." (thiếu "Chọn" thì đáp án
