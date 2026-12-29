@@ -3,6 +3,8 @@
 Toạ độ: ô `o = (x, y, rộng, cao)` tính bằng pt của slide (960 x 540), đúng số `trich_pptx.py` in ra.
 `pt(*o)` đổi sang px 1280 x 720; các hàm ghi "px" nhận số đã đổi.
 
+Font: tiêu đề Open Sans, chữ Liberation Sans (Arial), công thức Caladea (Cambria) tự nhận; chữ trong thẻ canh sát trên. Chi tiết ở SKILL.md.
+
 ## Tệp bài
 
 ```python
@@ -53,6 +55,13 @@ Màu: `XANH NGOC CAM TIM LUC DO MUC XAM VANG`. Tô chữ: `{r:..} {g:..} {b:..} 
 Vectơ: `⟨AB⟩` vẽ mũi tên trên đầu; `⟨v_a⟩` thêm chỉ số dưới (một ký tự).
 
 `trac_nghiem` tự thu chữ khi đề dài hai dòng hoặc phương án không vừa một dòng.
+
+Chỉ số dưới `{_:IBC}`, mũ góc `{^:BMC}`, căn có gạch trên `{c:500 + 200{c:2}}`.
+**Mọi tên góc phải có mũ** (`cos {^:A}`, `{^:B} = 40°`), xem quy ước trong `SKILL.md`. Trước khi chạy workflow,
+tìm trong tệp bài các chỗ còn thiếu: `grep -nE "góc [A-Z]|(sin|cos|tan|cot) [A-Z]|\b[A-Z] = [0-9]+°" <bai>.py`.
+
+Phân số: `{f:tử|mẫu}` (lồng và tô màu được). Khung vẽ hai tầng, thẻ không đủ chỗ mới tự gộp `tử/mẫu` và in
+`GỘP phân số`; gặp dòng đó thì nới thẻ hoặc tách màn hình trước khi chịu gộp.
 
 Trắc nghiệm: đoạn đề có "Gợi ý" và "A, "; đoạn đáp án mở đầu "Đáp án. Chọn ..." (thiếu "Chọn" thì đáp án
 hiện ngay đầu đoạn). Cụm có nhiều cách viết thì ghi "A|B".

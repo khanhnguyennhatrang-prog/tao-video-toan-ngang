@@ -34,6 +34,15 @@ Toán 10 (Kết nối tri thức), Bài 7: Giải tam giác và ứng dụng th�
 - Bảng tra khung: sửa hướng dẫn số slide của `xem_thu.py`; thêm bố cục mẫu và các lỗi chữ không được báo.
 - Skill Manim: cách xử lí slide thiếu đề, cách chờ và đọc nhật ký workflow.
 
+## Sửa ngày 29/12
+- Phân số hiển thị tử trên mẫu, căn có gạch ngang (khi gộp vào `main` đã đổi sang cú pháp chung của khung: `{f:tử|mẫu}`, `{c:…}`; video đã gửi dựng trước khi đổi). Lời đọc không đổi.
+- Hai video được dựng lại và gửi Telegram (run 52478281775, 52478285541), đã gộp vào `main`. Dùng bản mới, bỏ bản ngày 28/12.
+- Góc trong Bài 7 vẫn viết "A = 60°", chưa có mũ góc như quy ước mới trên `main` (`{^:A}`).
+
+## Quy ước thêm ngày 29/12 (cho video mới)
+- Tên góc luôn có mũ trên đầu (Â, B̂): viết `{^:A}`. Đã ghi vào skill Manim và bảng tra khung.
+- Lúc đầu người dùng chọn không sửa video Bài 7, sau đó đổi ý: đã thêm mũ góc vào `gtg.py` và dựng lại cả hai video ngày 29/12 (tiêu đề ghi "bản góc có mũ"). Dùng bản này.
+
 ## Còn chờ
 - Bạn xem và nghe hai video (Claude không nghe được âm thanh), nhất là cách đọc "S bảy mươi độ E" và số đo độ, phút.
 - Đối chiếu đề 3.10, 3.11 với SGK trang 43.

@@ -32,7 +32,31 @@ Gửi file cho người dùng duyệt. Kiểm tra toán xong mới gửi, để 
 
 Cách làm: viết "đề + gợi ý" và "lời giải" thành hai đoạn lời đọc riêng; đoạn đầu dùng `self.doan(n, nghi=2)`. Không để lộ lời giải trên màn hình trước khi hết 2 giây.
 
+**Công thức trên màn hình viết như trong PPT:**
+- Phân số viết tử trên, gạch ngang, mẫu dưới (`{f:tử|mẫu}`), kể cả ½. Chỉ gộp một dòng khi hết chỗ.
+- **Tên góc luôn có mũ trên đầu** (Â, B̂, góc BAC đội mũ), người dùng yêu cầu: `{^:A} = 60°`, `sin {^:A}`,
+  `{^:BAC}`; cảnh Manim thuần dùng `MathTex` với `\widehat{A}`. Áp dụng cho mọi chỗ chữ chỉ **góc** (đề, gợi ý,
+  lời giải, trắc nghiệm, thẻ công thức), kể cả khi slide hoặc đề gõ thiếu mũ. Chữ chỉ đỉnh, điểm, cạnh thì không
+  ("tam giác ABC", "tại A", "cạnh a"). Chữ góc tự vẽ trên hình cũng theo quy ước này. Lời đọc giữ "góc A".
+- Dấu nhân: PPT viết liền thì viết liền (`2bc cos A`, `2R sin A`), không tự thêm `·` trước sin, cos.
+- **PPT ghi sao ghi vậy:** chỉ số dưới `{_:IBC}` (S của tam giác IBC), mũ góc `{^:A}`, căn `{c:...}`. Không viết `S(IBC)`, `góc BMC`, `√(...)`.
+- Trước khi viết cảnh, đọc công thức gốc trong PPTX (`m:f`, `m:sSub`, `m:acc`, `m:rad`); bản chữ của `trich_pptx.py` làm mất các ký hiệu này.
+
 Video có **nhạc nền nhẹ không vi phạm bản quyền**: thêm `"nhac": true` vào mục của bài trong `github/bai.json`; workflow trộn nhạc do `github/nhac_nen.py` tự tổng hợp. Dựng tại chỗ thì chạy `python github/nhac_nen.py video.mp4`.
+
+## Font và canh chữ (video theo PPT; người dùng đã duyệt ngày 29/12/2026, không hỏi lại)
+
+| Chỗ | PowerPoint | Trong video (miễn phí) |
+|---|---|---|
+| Tiêu đề chính, mỗi slide một cái ("Bài tập 4.11 và 4.12", "Sơ đồ tổng kết bài học") | Segoe UI | Open Sans đậm |
+| Mọi chữ còn lại | Arial | Liberation Sans (cùng bề rộng Arial) |
+| Công thức, biến số, tên điểm | Cambria Math | Caladea (cùng bề rộng Cambria), biến và tên điểm in nghiêng |
+
+- Chữ trong thẻ canh **sát dưới nhãn thẻ**, không canh giữa theo chiều dọc.
+- `khung_ppt.py` đã làm sẵn cả ba: cứ viết chữ thường, khung tự nhận ra công thức. Sau khi dựng thử, nhìn xem có chữ thường bị in nghiêng (hoặc biến bị bỏ sót) thì sửa `khoang_nghieng`.
+- Máy dựng cần `fonts-liberation fonts-crosextra-caladea fonts-open-sans` (workflow `dung_video.yml` đã cài). Thiếu font thì Pango lặng lẽ thay font khác.
+- Không chép Segoe UI, Cambria Math vào kho (có bản quyền). Selawik thiếu dấu tiếng Việt, không dùng.
+- Bài cũ (đến Bài 10) làm bằng DejaVu Sans; dựng lại bài cũ thì soát lại mọi slide vì chữ xuống dòng khác.
 
 ## Người dùng gửi PPTX bài giảng (slide có thẻ màu, nhãn hoạt động, bảng, hình)
 
@@ -103,7 +127,7 @@ Khi cài hay dựng, ghi nhật ký ra tệp và chỉ xem phần cuối khi l�
 Phiên Claude trên web (Ubuntu) chưa có manim; `pip install` thẳng bị lỗi, phải cài gói hệ thống trước rồi dùng venv:
 
 ```bash
-(apt-get update -qq && apt-get install -y -qq ffmpeg pkg-config libpango1.0-dev libcairo2-dev python3-dev fonts-dejavu && python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools wheel && /tmp/venv/bin/pip install -q manim==0.22.1) > /tmp/cai.log 2>&1 || tail -20 /tmp/cai.log
+(apt-get update -qq && apt-get install -y -qq ffmpeg pkg-config libpango1.0-dev libcairo2-dev python3-dev fonts-dejavu fonts-liberation fonts-crosextra-caladea fonts-open-sans && python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools wheel && /tmp/venv/bin/pip install -q manim==0.22.1) > /tmp/cai.log 2>&1 || tail -20 /tmp/cai.log
 ```
 
 ```bash
@@ -131,6 +155,10 @@ python3 <thư mục skill>/scripts/ghep_khung.py video.mp4 khung.json luoi.png
 
 Xem: chữ chồng nhau, tràn mép, sai dấu, sai số. Chỉ khi một ô khó đọc mới trích riêng khung đó ở cỡ lớn. Claude không nghe được âm thanh, nên nói rõ điều đó và nhờ người dùng xem một lượt.
 
+Bài theo PPT: trước khi chạy workflow, đối chiếu từng công thức trên khung hình với slide gốc (phân số, chỉ số dưới, mũ góc, căn, dấu nhân). Người dùng muốn giống hệt; lỗi một loại thì rà hết loại đó ở cả hai phần, đừng chỉ sửa chỗ họ chỉ.
+
+Thời gian chạy workflow: lần đầu khoảng 15 phút mỗi video (tạo giọng), dựng lại khi lời đọc không đổi khoảng 5 phút. Đặt `tieu_de` ghi rõ bản sửa để người dùng phân biệt trong Telegram.
+
 Đã sửa ảnh, `khung_ppt.py` hay script cắt hình thì xem lại **mọi slide** dùng tới nó, cả hai phần, trước khi chạy workflow; chỉ xem vài slide từng làm lọt hình bị xén vào video đã gửi.
 
 Chạy workflow từ phiên Claude (được cả trên nhánh chưa gộp); mỗi lần chạy gửi một video vào Telegram:
@@ -144,6 +172,8 @@ không hỏi liên tục. Vừa bấm chạy thì **báo người dùng thời g
 chữ của script được in lại, không phải lỗi; xem `conclusion` và dòng `ls -l` của tệp mp4.
 
 Phiên web có thể không tải được Artifacts (máy chủ `blob.core.windows.net` bị chặn): đừng thử vòng, soát bằng ảnh `xem_thu.py`, xem nhật ký job để biết đã gửi Telegram, và nói rõ chưa xem bản cuối. Nhật ký có "mat ket noi, thu lai" ở bước gửi thì báo người dùng có thể bị gửi trùng.
+
+Nhiều phiên làm song song trên kho này: trước khi gộp vào `main` thì `git fetch`, trộn `main` vào nhánh. Nếu `khung_ppt.py` có thay đổi từ hai phía, dựng `xem_thu.py` mọi bài theo PPT ở cả `main` lẫn bản đã trộn rồi so ảnh; không đẩy đè.
 
 ## 6. Sau mỗi video
 
