@@ -1,6 +1,6 @@
 # Bàn giao (repo tao-video-toan-ngang) để làm tiếp ở cuộc trò chuyện mới
 
-Cập nhật ngày 28/12/2026.
+Cập nhật ngày 29/12/2026.
 
 ## Mở phiên mới
 Mở phiên trên repo này, gửi đề hoặc PPTX và ghi, ví dụ:
@@ -24,6 +24,7 @@ Mở phiên trên repo này, gửi đề hoặc PPTX và ghi, ví dụ:
 Chi tiết ở skill `.claude/skills/video-toan-co-giong/`. Những điều skill chưa ghi nằm dưới đây.
 
 ## Quy ước cho mọi video mới
+- Công thức trên màn hình như PPT: phân số hai tầng `{f:tử|mẫu}` (hết chỗ mới gộp), không thêm dấu nhân trước sin, cos; chỉ số dưới `{_:..}`, mũ góc `{^:..}`, căn `{c:..}` đúng như PPT.
 - Ví dụ, bài tập: đọc đủ đề → gợi ý → **dừng 2 giây** → lời giải. Không để lộ lời giải trước đó.
 - Nhạc nền nhẹ tự tổng hợp: `"nhac": true` trong `github/bai.json`.
 - Bài dài hơn 10 phút (khoảng 9000 ký tự lời đọc) thì đề nghị chia hai video.
@@ -43,8 +44,11 @@ Chi tiết ở skill `.claude/skills/video-toan-co-giong/`. Những điều skil
 - **Câu 20, hợp lực ba lực** (`cau20`, đáp số 124 N, giọng nam, có nhạc nền): đã gửi Telegram ngày 26/12 (run 51943073430). Người dùng chưa phản hồi. Mã đã gộp vào `main`.
 - **Toán 10, Bài 3: Bất phương trình bậc nhất hai ẩn** (`bpt_p1`, `bpt_p2`, cùng tệp `bpt_hai_an.py`, giọng nam, có nhạc nền): đã gửi Telegram ngày 26/12, chưa có phản hồi. Mã đã gộp vào `main`. Có hàm `mp()` vẽ miền nghiệm trên mặt phẳng toạ độ; chia nhiều video dùng `trang_dau`.
 - **Toán 10, Bài 5: Giá trị lượng giác 0°–180°** (`gtlg_p1`, `gtlg_p2`, tệp `gtlg.py`, giọng nam, có nhạc nền và âm thanh hiệu ứng): đã gửi Telegram ngày 26/12 (bản sửa tiếng: run 51975265818, 51975268253), mã đã gộp vào `main`, chưa có phản hồi. Slide 7 gốc ghi sai 20°13′7″, video sửa thành 6″.
-- **Toán 10, Bài 6: Hệ thức lượng trong tam giác** (`htl_p1`, `htl_p2`, tệp `htl.py`, giọng nam, có nhạc nền và âm thanh hiệu ứng): đã gửi Telegram ngày 28/12 (run 52290499698, 52290503108, mỗi run 14–16 phút), chưa có phản hồi. Video phần 1 đã gửi bị xén chữ đỉnh A, B ở hình Luyện tập 1 và 2 (trang 5, 8); đã sửa hình, dựng lại và gửi (run 52294504367, tiêu đề ghi "bản sửa hình"). Mã đã gộp vào `main`. Chi tiết: `Bàn giao b6 - Hệ thức lượng.md`.
+- **Toán 10, Bài 6: Hệ thức lượng trong tam giác** (`htl_p1`, `htl_p2`, tệp `htl.py`, giọng nam, có nhạc nền và âm thanh hiệu ứng): đã gửi Telegram ngày 28/12 (run 52290499698, 52290503108, mỗi run 14–16 phút), chưa có phản hồi. Video phần 1 đã gửi bị xén chữ đỉnh A, B ở hình Luyện tập 1 và 2 (trang 5, 8); đã sửa hình. Ngày 29/12 sửa công thức đúng như PPT và dựng lại cả hai; bản đang dùng tiêu đề "bản chỉ số" (run 52473344438, 52472587292). Mã đã gộp vào `main`. Chi tiết: `Bàn giao b6 - Hệ thức lượng.md`.
 - **Toán 10, Bài 7: Giải tam giác và ứng dụng thực tế** (`gtg_p1`, `gtg_p2`, tệp `gtg.py`, giọng nam, có nhạc nền và âm thanh hiệu ứng): đã gửi Telegram ngày 28/12 (run 52297421437, 52297424743), chưa có phản hồi. Đề bài 3.10, 3.11 viết theo trí nhớ SGK, cần người dùng đối chiếu. Mã đã gộp vào `main`. Chi tiết: `Bàn giao b7 - Giải tam giác và ứng dụng thực tế.md`.
+- **Toán 10, Bài 8: Các khái niệm mở đầu về vectơ** (`vecto_p1`, `vecto_p2`, tệp `vecto.py`, giọng nam, có nhạc nền và âm thanh hiệu ứng): đã gửi Telegram ngày 28/12 (run 52301152897, 52301156639), chưa có phản hồi. Khung có thêm kí hiệu vectơ `⟨AB⟩`. Mã đã gộp vào `main`. Chi tiết: `Bàn giao b8 - Các khái niệm mở đầu về vectơ.md`.
+- **Toán 10, Bài 9: Tổng và hiệu của hai vectơ** (`tong_hieu_p1`, `tong_hieu_p2`): đã gửi Telegram ngày 28/12, chưa có phản hồi. Chi tiết: `Bàn giao b9 - Tổng và hiệu của hai vectơ.md`.
+- **Toán 10, Bài 10: Tích của một vectơ với một số** (`tich_vecto_p1`, `tich_vecto_p2`, tệp `tich_vecto.py`): đã gửi Telegram ngày 28/12 (run 52309029328, 52309032678), phần 1 có thể bị gửi trùng. Chi tiết: `Bàn giao b10 - Tích của một vectơ với một số.md`.
 - **Âm thanh chuyển cảnh, chuyển câu:** đặt `hieu_ung = True` trong lớp bài (`am_hieu_ung.py`, tự tổng hợp).
 - **Toán 10, Bài 4: Hệ bất phương trình bậc nhất hai ẩn** (`he_bpt_p1`, `he_bpt_p2`, chung `he_bpt.py`, giọng nam, có nhạc nền): đã gửi Telegram ngày 26/12 (run 51954972285, 51954974306, mỗi run khoảng 17 phút). Chờ người dùng xem; mã đã gộp vào `main`. Dựng trước khi tắt bộ đệm Manim, nhưng nhật ký không có cảnh nào lấy từ đệm nên không bị mất giọng. Chia hai video thì đặt `bia`/`ket` = False ở lớp `BaiGiang`.
 - `dau_vao/Sample.tex` (đề 22 câu): đã gửi vào bot, chạy khoảng 38 phút. Chưa có nhận xét; chưa rà toán trong đề.
@@ -115,6 +119,8 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools whee
 - Commit và đẩy trước khi kết thúc lượt.
 
 ## Việc đang chờ
+- Bài 10, Bài 9: chờ người dùng xem các video.
+- Bài 8: chờ người dùng xem hai video.
 - Bài 7: chờ người dùng xem hai video và đối chiếu đề 3.10, 3.11 với SGK.
 - Bài 6: chờ người dùng xem hai video.
 - Bài 3: chờ người dùng xem hai video.

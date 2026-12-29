@@ -61,6 +61,8 @@ _HE_SO = {}
 
 def rong_px(s, co, dam=False):
     """Bề rộng (px) của một chuỗi khi vẽ bằng Manim, ước lượng bằng PIL."""
+    s = re.sub(r"⟨([^⟩]*)⟩", lambda m: m[1].replace("_", ""), s)
+    s = s.replace("⟨", "").replace("⟩", "")
     if dam not in _HE_SO:
         mau = "Mệnh đề là câu khẳng định đúng hoặc sai"
         t = Text(mau, font=FONT, font_size=96, weight=BOLD if dam else NORMAL)
@@ -68,21 +70,194 @@ def rong_px(s, co, dam=False):
     return (_FONT_DAM if dam else _FONT_DO).getlength(s) / 100 * co * _HE_SO[dam]
 
 
-def tu_cua(s):
-    """'Mệnh đề {r:sai}.' -> [[(mảnh, màu)], ...] theo từng từ."""
+def tach_nhom(s):
+    """Tách chuỗi theo ngoặc nhọn ngoài cùng: [(là_nhóm, mảnh)]."""
+    ra, sau, mo, dau = [], 0, 0, 0
+    for i, c in enumerate(s):
+        if c == "{" and (mo or re.match(r"[\w^]:", s[i + 1:i + 3])):
+            if not mo:
+                dau = i
+            mo += 1
+        elif c == "}" and mo:
+            mo -= 1
+            if not mo:
+                ra += [(False, s[sau:dau]), (True, s[dau + 1:i])]
+                sau = i + 1
+    return ra + [(False, s[sau:])]
+
+
+def chia_phan_so(s):
+    """'tử|mẫu' -> (tử, mẫu); dấu | nằm trong phân số lồng bên trong thì bỏ qua."""
+    mo = 0
+    for i, c in enumerate(s):
+        mo += (c == "{") - (c == "}")
+        if c == "|" and not mo:
+            return s[:i], s[i + 1:]
+    raise ValueError("Phân số thiếu dấu |: " + s)
+
+
+def tu_cua(s, mau=None):
+    """'Mệnh đề {r:sai}.' -> [[(mảnh, màu)], ...] theo từng từ.
+
+    Phân số {f:tử|mẫu}, chỉ số dưới {_:IBC}, mũ góc {^:A}, căn {c:2} là một mảnh ("f"..), không bị ngắt dòng.
+    """
     tu, hien = [], []
-    for phan in re.split(r"(\{\w:(?:[^{}]|\{[^{}]*\})*\})", s):
-        m = re.fullmatch(r"\{(\w):(.*)\}", phan)
-        mau, chu_ = (TO[m[1]], m[2]) if m else (None, phan)
-        for k, w in enumerate(chu_.split(" ")):
-            if k and hien:
-                tu.append(hien)
-                hien = []
-            if w:
-                hien.append((w, mau))
-    if hien:
-        tu.append(hien)
+
+    def ngat():
+        nonlocal hien
+        if hien:
+            tu.append(hien)
+            hien = []
+
+    for nhom, phan in tach_nhom(s):
+        if not nhom:
+            for k, w in enumerate(phan.split(" ")):
+                if k:
+                    ngat()
+                if w:
+                    hien.append((w, mau))
+        elif phan[0] == "f":
+            tren, duoi = chia_phan_so(phan[2:])
+            hien.append((("f", tu_cua(tren, mau), tu_cua(duoi, mau)), mau))
+        elif phan[0] in "_^c":
+            hien.append(((phan[0], tu_cua(phan[2:], mau)), mau))
+        else:
+            for k, w in enumerate(tu_cua(phan[2:], TO[phan[0]])):
+                if k or phan[2:].startswith(" "):
+                    ngat()
+                hien += w
+            if phan.endswith(" "):
+                ngat()
+    ngat()
     return tu
+
+
+def gop(s):
+    """Viết gộp mọi phân số thành một dòng tử/mẫu, dùng khi không đủ chỗ."""
+    def boc(x):
+        return f"({x})" if re.search(r" |·|^\d+[A-Za-z]", x) else x
+    while True:
+        trong = r"((?:[^{}|]|\{[^{}]*\})*)"
+        moi = re.sub(r"\{f:" + trong + r"\|" + trong + r"\}", lambda m: f"{boc(m[1])}/{boc(m[2])}", s)
+        if moi == s:
+            return s
+        s = moi
+
+
+def co_phan_so(dong):
+    return any(isinstance(a, tuple) for w in dong for a, _ in w)
+
+
+def rong_tu(w, co, dam):
+    """Bề rộng một từ; chữ được tô màu là chữ đậm, rộng hơn chữ thường."""
+    ra = 0
+    for a, c in w:
+        d = dam or bool(c)
+        if isinstance(a, tuple):
+            trong = rong_dong(a[1], co, d)
+            if a[0] == "f":
+                ra += max(trong, rong_dong(a[2], co, d)) + 8
+            else:
+                ra += trong * 0.7 if a[0] == "_" else trong + (0.55 * co + 4 if a[0] == "c" else 0)
+        else:
+            ra += rong_px(a, co, d)
+    return ra
+
+
+def rong_dong(dong, co, dam):
+    return sum(rong_tu(w, co, dam) for w in dong) + rong_px(" ", co, dam) * max(0, len(dong) - 1)
+
+
+def ve_phan_so(dong, co, mau, dam):
+    """Một dòng có phân số, chỉ số dưới, mũ góc hoặc căn. Trả (hình, cao trên, sâu dưới) tính bằng px; gốc ở đầu đường chân chữ."""
+    nhom, x, tren, duoi, cum = VGroup(), 0.0, 0.8 * co, 0.25 * co, []
+    cach = rong_px(" ", co, dam)
+
+    def xa():
+        nonlocal x, cum
+        if not any(cum):
+            cum = []
+            return
+        t = ve_dong([w for w in cum if w] + [[("x", None)]], co, mau, dam)
+        moc = t[-1]  # chữ x thêm vào để lấy đường chân chữ, kể cả khi cụm chỉ có dấu =
+        chan = moc.get_bottom()[1]
+        t.remove(moc)
+        t.shift(np.array([D(x) - t.get_left()[0], -chan, 0]))
+        nhom.add(t)
+        for chu_vec in t.vec:
+            nhom.add(mui_ten(chu_vec, co))
+        x += t.width * 90
+        cum = []
+
+    for k, w in enumerate(dong):
+        if k:
+            if cum:
+                cum.append([])
+            else:
+                x += cach
+        moi = True
+        for a, c in w:
+            if not isinstance(a, tuple):
+                if moi or not cum:
+                    cum.append([])
+                cum[-1].append((a, c))
+                moi = False
+                continue
+            co_cach = bool(cum) and not cum[-1]
+            xa()
+            if co_cach:  # chữ đã bị cắt sát nét, bù thêm khoảng hở của dấu phẩy, dấu bằng
+                x += cach + 0.1 * co
+            if a[0] != "f":
+                hinh_, rong, cao_tren, sau = ve_ky_hieu(a, co, c or mau, dam or bool(c))
+                hinh_.shift(np.array([D(x), 0, 0]))
+                nhom.add(hinh_)
+                tren, duoi = max(tren, cao_tren), max(duoi, sau)
+                x += rong + 0.04 * co
+                moi = True
+                continue
+            t, t_tren, t_duoi = ve_phan_so(a[1], co, c or mau, dam or bool(c))
+            m, m_tren, m_duoi = ve_phan_so(a[2], co, c or mau, dam or bool(c))
+            rong = max(t.width, m.width) * 90 + 8
+            truc_ = 0.32 * co  # vạch phân số ngang giữa dấu + và dấu =
+            y_tu, y_mau = truc_ + 0.14 * co + t_duoi, truc_ - 0.22 * co - m_tren
+            for hinh_, y in ((t, y_tu), (m, y_mau)):
+                hinh_.shift(np.array([D(x + rong / 2) - hinh_.get_center()[0], D(y), 0]))
+            vach = Line(np.array([D(x + 1), D(truc_), 0]), np.array([D(x + rong - 1), D(truc_), 0]),
+                        color=c or mau, stroke_width=max(1.6, co / 12))
+            nhom.add(t, vach, m)
+            tren, duoi = max(tren, y_tu + t_tren), max(duoi, m_duoi - y_mau)
+            x += rong
+            moi = True
+    xa()
+    return nhom, tren, duoi
+
+
+def net(diem, co, mau):
+    """Đường gấp khúc qua các điểm (px, gốc ở đầu đường chân chữ)."""
+    v = VMobject(color=mau, stroke_width=max(1.6, co / 12))
+    return v.set_points_as_corners([np.array([D(x), D(y), 0]) for x, y in diem])
+
+
+def ve_ky_hieu(a, co, mau, dam):
+    """Chỉ số dưới "_", mũ góc "^", căn "c". Trả (hình, rộng, cao trên, sâu dưới) tính bằng px."""
+    loai, dong = a
+    if loai == "_":
+        t, tren, duoi = ve_phan_so(dong, co * 0.7, mau, dam)
+        t.shift(np.array([-t.get_left()[0], -D(0.2 * co), 0]))
+        return t, t.width * 90 + 1, tren, duoi + 0.2 * co
+    t, tren, duoi = ve_phan_so(dong, co, mau, dam)
+    rong, dinh = t.width * 90, t.get_top()[1] * 90
+    if loai == "^":
+        t.shift(np.array([-t.get_left()[0], 0, 0]))
+        nua = min(rong * 0.5, max(0.3 * co, rong * 0.42))
+        mu = net([(rong / 2 - nua, dinh + 0.1 * co), (rong / 2, dinh + 0.27 * co),
+                  (rong / 2 + nua, dinh + 0.1 * co)], co, mau)
+        return VGroup(t, mu), rong, max(tren, dinh + 0.3 * co), duoi
+    goc, dinh = 0.55 * co, max(dinh, 0.72 * co) + 0.16 * co
+    t.shift(np.array([D(goc + 1) - t.get_left()[0], 0, 0]))
+    can = net([(1, 0.33 * co), (0.13 * co, 0.4 * co), (0.29 * co, -0.04 * co), (0.5 * co, dinh),
+               (goc + rong + 3, dinh)], co, mau)
+    return VGroup(can, t), goc + rong + 4, max(tren, dinh + 0.05 * co), duoi
 
 
 def xuong_dong(s, co, rong, dam=False):
@@ -91,8 +266,7 @@ def xuong_dong(s, co, rong, dam=False):
         hien = []
         for w in tu_cua(doan):
             # chữ được tô màu là chữ đậm, rộng hơn chữ thường
-            thu = sum(rong_px(a, co, dam or bool(c)) for x in hien + [w] for a, c in x)
-            if hien and thu + rong_px(" ", co, dam) * len(hien) > rong:
+            if hien and rong_dong(hien + [w], co, dam) > rong:
                 dong.append(hien)
                 hien = [w]
             else:
@@ -111,22 +285,63 @@ def ve_dong(dong, co, mau, dam):
                 khoang = f"[{len(chuoi)}:{len(chuoi) + len(a)}]"
                 t2c[khoang], t2w[khoang] = c, BOLD
             chuoi += a
-    return Text(chuoi, font=FONT, font_size=96, color=mau, weight=BOLD if dam else NORMAL,
-                t2c=t2c, t2w=t2w).scale(co / 96)
+    # ⟨AB⟩: vectơ, vẽ mũi tên phía trên; bỏ dấu ngoặc và dời các khoảng tô màu theo
+    vec, sach, moi, mo, duoi, trong = [], "", [], 0, [], False
+    for ky_tu in chuoi:
+        moi.append(len(sach))
+        if ky_tu == "⟨":
+            mo, trong = len(sach), True
+        elif ky_tu == "⟩":
+            vec.append((mo, len(sach)))
+            trong = False
+        elif ky_tu == "_" and trong:  # ⟨v_a⟩: chữ sau "_" là chỉ số dưới
+            duoi.append(len(sach))
+        else:
+            sach += ky_tu
+    moi.append(len(sach))
+    doi = lambda k: "[%d:%d]" % tuple(moi[int(v)] for v in k[1:-1].split(":"))
+    t2c, t2w = {doi(k): v for k, v in t2c.items()}, {doi(k): v for k, v in t2w.items()}
+    t = Text(sach, font=FONT, font_size=96, color=mau, weight=BOLD if dam else NORMAL,
+             t2c=t2c, t2w=t2w, disable_ligatures=bool(vec)).scale(co / 96)
+    t.vec = []
+    for k in duoi:
+        if len(t) != len(sach):
+            k = len(sach[:k].replace(" ", ""))
+        g = t[k]
+        g.scale(0.75, about_edge=DL).shift(DOWN * D(co * 0.16))
+    for a, b in vec:
+        if len(t) != len(sach):  # Manim bỏ khoảng trắng khỏi danh sách nét chữ
+            a, b = (len(sach[:k].replace(" ", "")) for k in (a, b))
+        t.vec.append(list(t)[a:b])
+    return t
+
+
+def mui_ten(cac, co):
+    """Mũi tên trên đầu một cụm chữ (kí hiệu vectơ)."""
+    trai = min(g.get_left()[0] for g in cac)
+    phai = max(g.get_right()[0] for g in cac) + D(co * 0.06)
+    y = max(g.get_top()[1] for g in cac) + D(co * 0.17)
+    mau, day = cac[0].get_color(), max(1.2, co * 0.09)
+    dau = D(co * 0.2)
+    return VGroup(Line([trai, y, 0], [phai, y, 0], color=mau, stroke_width=day),
+                  VMobject(color=mau, stroke_width=day).set_points_as_corners(
+                      [[phai - dau, y + dau * 0.6, 0], [phai, y, 0], [phai - dau, y - dau * 0.6, 0]]))
 
 
 def khoi(s, co, rong, mau=MUC, dam=False, giua=False):
     """Một đoạn chữ tự xuống dòng, góc trái trên ở (0, 0).
-
-    Phân số viết ⟨tử¦mẫu⟩, căn viết √⟨biểu thức⟩ (lồng nhau được, xem toan_ve.py).
-    """
-    if "⟨" in s:
-        from toan_ve import khoi_toan
-        return khoi_toan(s, co, rong, mau, dam, giua)
+"""
     nhom, y = VGroup(), 0
     for dong in xuong_dong(s, co, rong, dam):
         if not dong:  # ô trống trong bảng
             y += co * 1.5
+            continue
+        if co_phan_so(dong):
+            t, tren, duoi = ve_phan_so(dong, co, mau, dam)
+            x = D(rong / 2) - t.width / 2 if giua else 0
+            t.shift(np.array([x - t.get_left()[0], -D(y + tren + 0.1 * co), 0]))
+            nhom.add(t)
+            y += tren + duoi + 0.35 * co
             continue
         t = ve_dong(dong, co, mau, dam)
         day = np.percentile([g.get_bottom()[1] for g in t], 70)  # đường chân chữ, bỏ dấu nặng
@@ -134,6 +349,8 @@ def khoi(s, co, rong, mau=MUC, dam=False, giua=False):
         x = D(rong / 2) - t.width / 2 if giua else 0
         t.shift(RIGHT * (x - t.get_left()[0]))
         nhom.add(t)
+        for chu_vec in t.vec:
+            nhom.add(mui_ten(chu_vec, co))
         y += co * 1.5
     nhom.cao = y + co * 0.15
     return nhom
@@ -195,12 +412,24 @@ def the(o, ten, mau, muc, co=22):
     """
     x, y, w, h = pt(*o)
     rong = w - 32
-    while True:
-        cac = [khoi(s, co, rong) for _, _, s in muc]
-        tong = sum(k.cao for k in cac) + 4 * (len(cac) - 1)
-        if tong <= h - 46 or co <= 13:
-            break
-        co -= 0.5
+
+    def thu(chuoi, co, nho_nhat):
+        while True:
+            cac = [khoi(c, co, rong) for c in chuoi]
+            tong = sum(k.cao for k in cac) + 4 * (len(cac) - 1)
+            vua = tong <= h - 46 and all(k.width * 90 <= rong + 6 for k in cac)
+            if vua or co <= nho_nhat:
+                return cac, tong, vua
+            co -= 0.5
+
+    chuoi, vua = [s for _, _, s in muc], False
+    if any("{f:" in c for c in chuoi):  # ưu tiên phân số hai tầng, cho chữ nhỏ đi một chút
+        cac, tong, vua = thu(chuoi, co, max(14, co * 0.72))
+        if not vua:
+            print(f"GỘP phân số thẻ {ten}")
+            chuoi = [gop(c) for c in chuoi]
+    if not vua:
+        cac, tong, vua = thu(chuoi, co, 13)
     if tong > h - 44:
         print(f"TRÀN thẻ {ten}: {tong:.0f} > {h - 46:.0f}")
     khung = VGroup(hop(x, y, w, h, mau, NEN[mau]))
@@ -239,6 +468,21 @@ def bang(x, y, cot, dau, hang, co=20, cao=None, mau=XANH):
     if yy > 676:
         print(f"TRÀN bảng: {yy:.0f}")
     return tieu, ds
+
+
+def bang_giai(d, o, dau, hang, so_cot_de, co=19, mau=XANH, cao=40):
+    """Bảng tại (x, y, các cột) tính bằng pt. Đề hiện ở đoạn d, các ô đáp án hiện ở đoạn d + 1.
+
+    hang = [(cụm đề, cụm giải, [chữ các ô])].
+    """
+    x, y, cot = o
+    tieu, ds = bang(*pt(x, y), pt(*cot), dau, [h[2] for h in hang], co, cao, mau)
+    ev = [(d, hang[0][0], tieu)]
+    for (cum_de, cum_giai, _), o_hang in zip(hang, ds):
+        nen = VGroup(*[VGroup(*c) for c in o_hang[:so_cot_de]], *[c[0] for c in o_hang[so_cot_de:]])
+        ev.append((d, cum_de, nen))
+        ev.append((d + 1, cum_giai, VGroup(*[c[1] for c in o_hang[so_cot_de:]])))
+    return ev
 
 
 def khung_hinh(o):
@@ -342,7 +586,7 @@ def hinh_o(d, cum, tep, o):
 def so_do(goc, cot, cum_goc, d=0, co=21):
     """Sơ đồ tổng kết: ô gốc và 3-4 thẻ có mũi tên. cot = [(cụm, tên, màu, [dòng])]."""
     n = len(cot)
-    w_goc = rong_px(goc, 18, True) * 3 / 4 + 45  # pt
+    w_goc = max(rong_px(goc, 18, True) * 3 / 4 + 45, 300)  # pt; ô hẹp quá thì mũi tên ngoài bị hở
     ev = [(d, cum_goc, VGroup(hop(*pt(480 - w_goc / 2, 94, w_goc, 43), "#0F172A", "#0F172A"),
                               chu(goc, 640, 154, 18, WHITE, True)))]
     w = (881 - 12 * (n - 1)) / n
@@ -378,7 +622,7 @@ def buoc(y, cao, muc, d=0, co=19):
 def _phuong_an(s, rong):
     """Chữ một phương án: thu nhỏ cho tới khi nằm trên một dòng."""
     co = 23
-    while (m := khoi(s, co, rong)).cao > co * 2 and co > 14:
+    while (m := khoi(s, co, rong)).cao > co * 2 and co > 14 and "{f:" not in s and "{c:" not in s:
         co -= 1
     return m
 
@@ -394,7 +638,7 @@ def trac_nghiem(cac):
         k, y, mau = 2 * j, [94, 303][j], [XANH, NGOC][j]
         x, yy, w, h = pt(40, y, 881, 82)
         cau = khoi(f"{{b:Câu {j + 1}.}} {de}", 21, w - 30)
-        dai = cau.cao > 21 * 2  # đề dài hai dòng: thu chữ, đẩy gợi ý xuống
+        dai = cau.cao > 21 * 2 and "{f:" not in de and "{c:" not in de  # đề dài hai dòng: thu chữ, đẩy gợi ý xuống
         if dai:
             cau = khoi(f"{{b:Câu {j + 1}.}} {de}", 19, w - 30)
         ev.append((k, cum_de, VGroup(hop(x, yy, w, h, mau, NEN[mau]),
@@ -412,9 +656,13 @@ def trac_nghiem(cac):
         ev.append((k + 1, "Chọn|Đáp án", VGroup(hop(bx, by, bw, bh, LUC, "#6EE7B7", day=4),
             Dot(P(bx + 28, by + bh / 2), radius=D(15), color=LUC), chu("✓", bx + 28, by + bh / 2, 20, WHITE, True),
             dat(_phuong_an(lua[dung], bw - 60), bx + 54, by + 10))))
-        x, yy, w, h = pt(40, y + 141, 881, 50)
-        ev.append((k + 1, cum_giai, VGroup(hop(x, yy, w, h, LUC, NEN[LUC]),
-                                           dat(khoi("{g:Giải.} " + giai, 21, w - 30), x + 16, yy + 17))))
+        x, yy, w, h = pt(40, y + 141, 881, 57 if "{f:" in giai else 50)
+        k_giai = khoi("{g:Giải.} " + giai, 19 if "{f:" in giai else 21, w - 30)
+        cao_ = 17
+        if "{f:" in giai:
+            h = max(h, k_giai.cao + 6)  # phân số lồng nhau cao hơn ô
+            cao_ = (h - k_giai.cao) / 2
+        ev.append((k + 1, cum_giai, VGroup(hop(x, yy, w, h, LUC, NEN[LUC]), dat(k_giai, x + 16, yy + cao_))))
     return ev
 
 
@@ -432,7 +680,7 @@ def nen_trang(ket=False):
 
 
 def trang_bia(chuong, so_bai, ten, nguon, muc_tieu, anh_bia, cum_chuong, cum_bai, cum_mon="môn Toán",
-              bo_sach="Môn Toán 10 – Bộ sách Kết nối tri thức với cuộc sống"):
+              bo_sach="Môn Toán 10 – Bộ sách Kết nối tri thức với cuộc sống", cum_muc_tieu=None):
     """muc_tieu = 4 chuỗi; anh_bia = tên ảnh trong thư mục hình."""
     ev = [(0, "Chào các em", nen_trang()),
           (0, cum_chuong, nhan(chuong, 91, 82, NGOC, 14)),
@@ -444,7 +692,7 @@ def trang_bia(chuong, so_bai, ten, nguon, muc_tieu, anh_bia, cum_chuong, cum_bai
               dat(khoi(nguon, 17, 690, XAM), 91, 466))),
           (0, cum_mon, Group(khung_hinh((590, 65, 324, 295)), hinh(anh_bia, (592, 67, 320, 291))))]
     for i, (s, mau, so) in enumerate(zip(muc_tieu, [XANH, NGOC, CAM, LUC], ["một", "hai", "ba", "bốn"])):
-        ev += the((68 + i * 216.3, 392, 203, 118), f"MỤC TIÊU {i + 1}", mau, [(0, f"Mục tiêu {so}", s)], 20)
+        ev += the((68 + i * 216.3, 392, 203, 118), f"MỤC TIÊU {i + 1}", mau, [(0, cum_muc_tieu[i] if cum_muc_tieu else f"Mục tiêu {so}", s)], 20)
     return ev
 
 

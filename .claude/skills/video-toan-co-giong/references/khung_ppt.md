@@ -38,9 +38,10 @@ class TenBai(BaiGiang):
 | `de_giai(d, o_de, ten, [(cụm, chữ)], o_giai, [(cụm, chữ)], mau, ten_giai, co)` | thẻ đề (đoạn d) + thẻ giải (đoạn d+1) |
 | `buoc(y, cao, [(cụm, chữ)]*3, d=0, co=19)` | ba thẻ BƯỚC có mũi tên |
 | `trac_nghiem([(đề, gợi ý, [4 p.án], đáp án 0-3, giải, cụm đề, cụm giải)]*2)` | trang 2 câu, đoạn 0-3 |
-| `trang_bia(chuong, so_bai, ten, nguon, [4 mục tiêu], anh_bia, cum_chuong, cum_bai)` | trang bìa, 1 đoạn |
+| `trang_bia(chuong, so_bai, ten, nguon, [4 mục tiêu], anh_bia, cum_chuong, cum_bai, cum_muc_tieu=None)` | trang bìa, 1 đoạn; lời đọc không có "Mục tiêu một…" thì truyền 4 cụm vào `cum_muc_tieu` |
 | `trang_ket([(cụm, chữ)])` | trang dặn dò + cảm ơn, 1 đoạn |
 | `hinh_o(đoạn, cụm, tep, o)` | khung trắng + ảnh, trả một sự kiện (thêm bằng `ev.append`) |
+| `bang_giai(d, (x, y, [cột]), đầu, [(cụm đề, cụm giải, [ô])], số_cột_đề, co, mau, cao)` | pt; bảng có đáp án: cột đề hiện ở đoạn d, ô đáp án hiện ở đoạn d + 1 |
 | `so_do(gốc, [(cụm, tên, màu, [dòng])] * 3 hoặc 4, cụm_gốc)` | sơ đồ tổng kết: ô gốc, các thẻ, mũi tên (cộng thêm `khung`) |
 | `hinh(tep, o)` | ảnh `hinh/<tep>.png` vào ô o |
 | `bang(x, y, cột, đầu, hàng, co=20, cao=None, mau)` | px; trả `(tiêu_đề, [[(nền, chữ)...]...])`, không tự co |
@@ -48,14 +49,15 @@ class TenBai(BaiGiang):
 | `hop(x,y,w,h,vien,nen)`, `nhan(chữ,x,y,mau,co)`, `chu(chữ,x,y,co,mau,dam)`, `khung_hinh(o)` | hình nhỏ |
 | `tron`, `bau_duc`, `ven`, `truc` | hình tròn, elip, biểu đồ Ven, trục số |
 
-**Phân số và căn:** viết `⟨tử¦mẫu⟩` và `√⟨biểu thức⟩` (lồng nhau được, đặt được trong `{g:...}`, vẽ bằng
-`bai_hoc/toan_ve.py`, không cần LaTeX). Không viết `a/b`, `½`, `√(...)` trên màn hình; đơn vị `km/h` giữ nguyên.
-Dấu cách không ngắt `\u00a0` giữ công thức khỏi bị xuống dòng. Áp dụng cho `the`, `trac_nghiem` và mọi khối gọi `khoi`.
-Phân số cao hơn chữ thường, nên xem lại ảnh sau khi thêm.
-
 Màu: `XANH NGOC CAM TIM LUC DO MUC XAM VANG`. Tô chữ: `{r:..} {g:..} {b:..} {o:..} {n:..} {t:..}`.
+Vectơ: `⟨AB⟩` vẽ mũi tên trên đầu; `⟨v_a⟩` thêm chỉ số dưới (một ký tự).
 
 `trac_nghiem` tự thu chữ khi đề dài hai dòng hoặc phương án không vừa một dòng.
+
+Chỉ số dưới `{_:IBC}`, mũ góc `{^:BMC}`, căn có gạch trên `{c:500 + 200{c:2}}`.
+
+Phân số: `{f:tử|mẫu}` (lồng và tô màu được). Khung vẽ hai tầng, thẻ không đủ chỗ mới tự gộp `tử/mẫu` và in
+`GỘP phân số`; gặp dòng đó thì nới thẻ hoặc tách màn hình trước khi chịu gộp.
 
 Trắc nghiệm: đoạn đề có "Gợi ý" và "A, "; đoạn đáp án mở đầu "Đáp án. Chọn ..." (thiếu "Chọn" thì đáp án
 hiện ngay đầu đoạn). Cụm có nhiều cách viết thì ghi "A|B".
@@ -87,4 +89,5 @@ thành hai màn hình. Không khớp màn hình nào thì script báo lỗi `Sto
 
 - Tiêu đề quá khoảng 50 ký tự chạm logo góc phải: bỏ bớt "(SGK trang …)".
 - Nhãn thẻ dài tràn khỏi thẻ hẹp (rộng 285 pt chỉ vừa khoảng 22 chữ hoa).
+- `so_do` 4 thẻ: tên thẻ tối đa khoảng 18 chữ ("TRUNG ĐIỂM, TRỌNG TÂM" bị tràn).
 - Dòng `nguon` ở trang bìa dài quá bị rớt xuống dòng.

@@ -35,9 +35,9 @@ Toán 10 (Kết nối tri thức), Bài 7: Giải tam giác và ứng dụng th�
 - Skill Manim: cách xử lí slide thiếu đề, cách chờ và đọc nhật ký workflow.
 
 ## Sửa ngày 29/12
-- Phân số hiển thị tử trên mẫu, căn có gạch ngang (`bai_hoc/toan_ve.py`, cú pháp `⟨tử¦mẫu⟩`, `√⟨…⟩`). Lời đọc không đổi.
+- Phân số hiển thị tử trên mẫu, căn có gạch ngang (khi gộp vào `main` đã đổi sang cú pháp chung của khung: `{f:tử|mẫu}`, `{c:…}`; video đã gửi dựng trước khi đổi). Lời đọc không đổi.
 - Hai video được dựng lại và gửi Telegram (run 52478281775, 52478285541), đã gộp vào `main`. Dùng bản mới, bỏ bản ngày 28/12.
-- Các bài trước (Bài 3–6) vẫn viết phân số kiểu `a/b`.
+- Góc trong Bài 7 vẫn viết "A = 60°", chưa có mũ góc như quy ước mới trên `main` (`{^:A}`).
 
 ## Còn chờ
 - Bạn xem và nghe hai video (Claude không nghe được âm thanh), nhất là cách đọc "S bảy mươi độ E" và số đo độ, phút.
