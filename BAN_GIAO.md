@@ -51,6 +51,7 @@ Chi tiết ở skill `.claude/skills/video-toan-co-giong/`. Những điều skil
 - **Toán 10, Bài 9: Tổng và hiệu của hai vectơ** (`tong_hieu_p1`, `tong_hieu_p2`): đã gửi Telegram ngày 28/12, chưa có phản hồi. Chi tiết: `Bàn giao b9 - Tổng và hiệu của hai vectơ.md`.
 - **Toán 10, Bài 11: Tích vô hướng của hai vectơ** (`tich_vo_huong_p1`, `tich_vo_huong_p2`): đã gửi Telegram ngày 29/12, chưa có phản hồi, đã gộp vào `main`. Chi tiết: `BAN GIAO B11 - Tích vô hướng của hai vectơ.md`.
 - **Toán 10, Bài 10: Tích của một vectơ với một số** (`tich_vecto_p1`, `tich_vecto_p2`, tệp `tich_vecto.py`): đã gửi Telegram ngày 28/12 (run 52309029328, 52309032678), phần 1 có thể bị gửi trùng. Chi tiết: `Bàn giao b10 - Tích của một vectơ với một số.md`.
+- **Toán 10, Bài 14: Các số đặc trưng đo xu thế trung tâm** (`xu_the_p1`, `xu_the_p2`): đã gửi Telegram ngày 29/12, chờ người dùng xem, chưa gộp vào `main`. Chi tiết: `BAN GIAO B14 - Các số đặc trưng đo xu thế trung tâm.md`.
 - **Toán 10, Bài 13: Số gần đúng và sai số** (`sai_so_p1`, `sai_so_p2`): đã gửi Telegram ngày 29/12, chưa có phản hồi, đã gộp vào `main`. Chi tiết: `BAN GIAO B13 - Số gần đúng và sai số.md`.
 - **Âm thanh chuyển cảnh, chuyển câu:** đặt `hieu_ung = True` trong lớp bài (`am_hieu_ung.py`, tự tổng hợp).
 - **Toán 10, Bài 4: Hệ bất phương trình bậc nhất hai ẩn** (`he_bpt_p1`, `he_bpt_p2`, chung `he_bpt.py`, giọng nam, có nhạc nền): đã gửi Telegram ngày 26/12 (run 51954972285, 51954974306, mỗi run khoảng 17 phút). Chờ người dùng xem; mã đã gộp vào `main`. Dựng trước khi tắt bộ đệm Manim, nhưng nhật ký không có cảnh nào lấy từ đệm nên không bị mất giọng. Chia hai video thì đặt `bia`/`ket` = False ở lớp `BaiGiang`.
@@ -122,6 +123,7 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools whee
 - Commit và đẩy trước khi kết thúc lượt.
 
 ## Việc đang chờ
+- Bài 14: chờ người dùng xem hai video.
 - Bài 13: chờ người dùng xem hai video.
 - Bài 12: chờ người dùng xem hai video; không dựng lại (bảng canh giữa áp dụng từ bài sau) (chi tiết ở `BAN GIAO B12 - Vectơ trong mặt phẳng tọa độ.md`).
 - Bài 10, Bài 9: chờ người dùng xem các video.
