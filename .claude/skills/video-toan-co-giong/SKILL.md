@@ -149,7 +149,7 @@ python3 <thư mục skill>/scripts/trich_pptx.py bai.pptx <thư mục tạm>/anh
 3. Cắt hình bằng `scripts/cat_hinh.py`, rồi viết `bai_hoc/<bai>.py` theo `references/khung_ppt.md`, ưu tiên khối ghép sẵn (`trang_bia`, `de_giai`, `buoc`, `trac_nghiem`, `trang_ket`).
    Ảnh cắt xong phải ghép lại xem: khung hình sát chữ làm xén tên đỉnh (cắt lại rộng hơn bằng PIL); nhãn chỉ số dưới hiện thành "v_r" thì vẽ đè.
 4. Khung slide khác (màu, chân trang, vị trí tiêu đề) thì sửa trong `khung_ppt.py`.
-5. Xem thử (trong `bai_hoc`, bằng Python có manim), rồi mở các ảnh `luoi*.png`; sửa xong chỉ dựng lại slide đó (số là thứ tự màn hình, lệch số trang nếu có trang tách đôi):
+5. Xem thử (trong `bai_hoc`, bằng Python có manim), rồi mở các ảnh `luoi*.png`; sửa xong chỉ dựng lại slide đó (số là thứ tự màn hình, lệch số trang nếu có trang tách đôi; `chuyen` trong `bai.json` cũng đếm theo số này):
 
 ```bash
 python <thư mục skill>/scripts/xem_thu.py <bai>.py <Lop> loi_doc_<bai>.md giong_<bai> <thư mục tạm>/thu 14,17
@@ -224,6 +224,7 @@ Thời gian chạy workflow: lần đầu khoảng 15 phút mỗi video (tạo g
 
 Bài 17 (hai phần chạy song song, giọng tạo mới, mỗi phần khoảng 8 500 ký tự đọc) chỉ mất 11–13 phút: số trên là mức chậm. Bài 18 (hai phần song song, giọng mới, mỗi phần 7 000–8 300 ký tự đọc) mất 11 phút. Bài 19 (hai phần song song, giọng mới, 7 600 và 5 800 ký tự đọc) mất 9–10 phút: bài cỡ này báo người dùng 15 phút.
 Bài 20 (hai phần song song, giọng mới, 8 900 và 6 400 ký tự đọc) mất 10–12 phút.
+Bài 21 (hai phần song song, giọng mới, 8 100 và 9 700 ký tự đọc) mất 12–14 phút.
 
 Đã sửa ảnh, `khung_ppt.py` hay script cắt hình thì xem lại **mọi slide** dùng tới nó, cả hai phần, trước khi chạy workflow; chỉ xem vài slide từng làm lọt hình bị xén vào video đã gửi.
 

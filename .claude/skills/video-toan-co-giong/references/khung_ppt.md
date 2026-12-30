@@ -119,7 +119,10 @@ thành hai màn hình. Không khớp màn hình nào thì script báo lỗi `Sto
 - Chữ bị đứng thẳng: tích viết liền `ax`, `bx`, `gt` (nhất là trước `²`), `4ac`. Ghi đè `khoang_nghieng` trong tệp bài (mẫu đầu `bai_hoc/bac_hai.py`); trong regex `²` được tính là chữ cái.
 - Tên hàm `f(x)`, `g(x)`, tham số `m` (và `m` đơn vị như "48 m²" phải đứng thẳng), `x⁴`, `ac` trong "b′² − ac": ghi đè `khoang_nghieng` (mẫu đầu `bai_hoc/tam_thuc.py`).
 - Thẻ thấp (khoảng 80 pt) chứa hai dòng: chữ bị thu nhỏ tí mà không báo `TRÀN`. Gộp thành một chuỗi hoặc nới thẻ.
-- Tên bài ở trang bìa rớt một chữ xuống dòng ("... BẬC / HAI"): nối hai chữ cuối bằng `\u00a0`.
+- Tên bài ở trang bìa rớt một chữ xuống dòng ("... BẬC / HAI"): nối hai chữ cuối bằng `\u00a0`; muốn ngắt đúng như PPT thì chèn `\n` vào tên.
+- Ghi đè `khoang_nghieng` mà hai mẫu khớp chồng lên nhau thì Manim dừng với `Ambiguous style ... 'slant'`:
+  chỉ thêm khoảng chưa đè lên khoảng đã có (mẫu `_them` trong `bai_hoc/vi_tri.py`).
+- Toạ độ điểm và đường gióng trên hình có thể chính là đáp án (Bài 21, HĐ1: "M(1;2)"): làm bản `_de`.
 - Ảnh cắt từ hình vẽ bằng shape có nhãn chồng lên nhau hoặc lên nét ("−1" đè "O"): vẽ lại bằng PIL, lưu script trong thư mục hình (mẫu `bai_hoc/hinh_tam_thuc/ve_lai.py`), chạy lại sau mỗi lần `cat_hinh.py`.
 - Đơn vị "°C", "°F", "độ C" bị in nghiêng như biến; "a" trong "Hình 7.2a" cũng vậy. Vectơ `⟨n_d⟩` được dò thành "nd" (đứng thẳng).
   Ghi đè `khoang_nghieng` (mẫu đầu `bai_hoc/duong_thang.py`).

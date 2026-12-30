@@ -4,7 +4,7 @@
 - Video ngang 720p, giọng `ai_nam`, chữ chạy theo giọng đọc, nhạc nền, intro/chuyển/outro; hai phần: `vi_tri_p1` (trang 1–10), `vi_tri_p2` (trang 11–20).
 - Mã cảnh `bai_hoc/vi_tri.py`, lời đọc `bai_hoc/loi_doc_vi_tri_p1_toan10.md`, `..._p2_...`, hình `bai_hoc/hinh_vi_tri/`, thumbnail `bai_hoc/thumbnail/vi_tri.png`.
 - Người dùng đã duyệt lời đọc và thumbnail.
-- Workflow thành công và gửi Telegram: phần 1 run 52736839860, phần 2 run 52736842798 (khoảng 11–14 phút, chạy song song).
+- Workflow thành công và gửi Telegram: phần 1 run 52736839860, phần 2 run 52736842798 (khoảng 12–14 phút, chạy song song).
 
 ## Khác slide
 - Gợi ý là tự viết.
@@ -14,7 +14,11 @@
 
 ## Còn lại
 - Mới soát ảnh bản dựng thử, chưa xem và nghe video hoàn chỉnh. Chờ người dùng xem.
-- Chưa gộp vào `main` (đang ở nhánh `claude/trusting-maxwell-t6r21s`).
+- Đã gộp vào `main` (30/12/2026).
+
+## Đã bổ sung vào skill `video-toan-co-giong`
+- `SKILL.md`: thời gian chạy workflow ở Bài 21; `chuyen` đếm theo số màn hình của `xem_thu.py`.
+- `references/khung_ppt.md`: phân số có giá trị tuyệt đối; nhãn "α_Δ" trên hình cắt; lỗi `Ambiguous style`; ngắt tên bài ở trang bìa; toạ độ trên hình là đáp án.
 
 ## Ghi chú kỹ thuật
 - Phân số có giá trị tuyệt đối ở tử: `bai_hoc/vi_tri.py` ngăn tử và mẫu bằng `¦` (vì `|` là dấu giá trị tuyệt đối).
