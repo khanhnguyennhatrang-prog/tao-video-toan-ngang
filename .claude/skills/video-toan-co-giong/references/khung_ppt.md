@@ -124,3 +124,4 @@ Hàm `xet_dau((x, y, rộng), "a", "b", "f(x)", "+−+")` trong `bai_hoc/tam_thu
 `bang` cần dòng tiêu đề; lưới số trần (điểm của một lớp) dùng hàm `luoi()` trong `bai_hoc/xu_the.py`.
 - Biến `s` (độ lệch chuẩn) không có sẵn trong danh sách biến: thêm như `n`, `m` (mẫu `bai_hoc/phan_tan.py`).
 - Chữ "Δ_Q" nằm trong hình cắt: vẽ đè bằng PIL. Caladea thiếu chữ Δ (ra ô vuông), dùng DejaVu Serif nghiêng cho Δ.
+- Tập nghiệm có phân số trong chữ tô màu viết `{r:S = {{f:4|3}}}`, đừng ghép rời `{r:{}{f:..}{r:}}` (ra "{}4/3").
