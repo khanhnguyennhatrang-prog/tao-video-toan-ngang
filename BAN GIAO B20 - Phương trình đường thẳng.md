@@ -13,4 +13,8 @@
 
 ## Còn lại
 - Mới soát ảnh bản dựng thử, chưa xem và nghe video hoàn chỉnh. Chờ người dùng xem.
-- Chưa gộp vào `main`.
+- Đã gộp vào `main` (30/12/2026).
+
+## Đã bổ sung vào skill `video-toan-co-giong`
+- `SKILL.md`: đủ font cho thumbnail; cách chia hai phần khi nhiều bài tập; thời gian chạy workflow ở Bài 20.
+- `references/khung_ppt.md`: cách xoá đáp án khỏi hình để làm bản `_de`; lỗi in nghiêng "°C", "7.2a", `n_d`; thẻ bị thu chữ.

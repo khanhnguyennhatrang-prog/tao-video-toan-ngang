@@ -69,6 +69,9 @@ Phân số: `{f:tử|mẫu}` (lồng và tô màu được). Khung vẽ hai tầ
 Hệ phương trình có ngoặc nhọn: `{h:x = 5|y = 0}`. Vectơ i, j viết `⟨ı⟩`, `⟨ȷ⟩`.
 
 Hình vẽ sẵn đáp án: xoá nét đó khỏi bản sao PPTX (nhãn công thức nằm trong `mc:AlternateContent`, python-pptx không thấy), chạy lại `cat_hinh.py` để ra bản `_de` cùng khung cắt.
+Cách làm (Bài 20): liệt kê shape trong nhóm "Hình vẽ" (`shape_id`, vị trí); xoá theo `cNvPr id` trên `slide.shapes._spTree`; nhãn thì
+xoá `AlternateContent` nằm trong `grpSp` có chữ `m:t` cần bỏ. Xuất `cat_hinh.py` ra thư mục tạm, chép sang `h<slide>_de.png`.
+`bai()` trong `bai_hoc/duong_thang.py` nhận `anh=(tệp đề, tệp giải)` và tự đổi hình ở đoạn giải.
 
 `trac_nghiem` cần đúng hai câu. Trang chỉ có một câu bốn phương án (cùng bài tập khác): tự vẽ, mẫu `s12` trong `bai_hoc/tich_vo_huong.py`.
 
@@ -118,6 +121,9 @@ thành hai màn hình. Không khớp màn hình nào thì script báo lỗi `Sto
 - Thẻ thấp (khoảng 80 pt) chứa hai dòng: chữ bị thu nhỏ tí mà không báo `TRÀN`. Gộp thành một chuỗi hoặc nới thẻ.
 - Tên bài ở trang bìa rớt một chữ xuống dòng ("... BẬC / HAI"): nối hai chữ cuối bằng `\u00a0`.
 - Ảnh cắt từ hình vẽ bằng shape có nhãn chồng lên nhau hoặc lên nét ("−1" đè "O"): vẽ lại bằng PIL, lưu script trong thư mục hình (mẫu `bai_hoc/hinh_tam_thuc/ve_lai.py`), chạy lại sau mỗi lần `cat_hinh.py`.
+- Đơn vị "°C", "°F", "độ C" bị in nghiêng như biến; "a" trong "Hình 7.2a" cũng vậy. Vectơ `⟨n_d⟩` được dò thành "nd" (đứng thẳng).
+  Ghi đè `khoang_nghieng` (mẫu đầu `bai_hoc/duong_thang.py`).
+- Thẻ giải bị thu chữ rất nhỏ (nhiều phân số) mà không báo `TRÀN`: thu hẹp hình còn khoảng 250 pt, hạ thẻ đề, gộp hai dòng ngắn.
 - Ảnh cắt đã có sẵn chú thích (chân dung, "Hình 5.3a") thì đừng viết thêm chú thích.
 
 ## Bảng xét dấu

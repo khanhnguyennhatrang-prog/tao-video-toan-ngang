@@ -75,7 +75,8 @@ hiện nguyên khối. Lời đọc càng sát chữ trên slide thì tô sáng 
   `ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")`). Qua proxy hay lỗi và thử lại nên chậm; trên
   GitHub Actions không cần gì thêm.
 
-Thumbnail làm trước khi cài manim: phải cài font trước (`apt-get install -y fonts-open-sans`), nếu không script báo lỗi thiếu font.
+Thumbnail làm trước khi cài manim: phải cài đủ font trước (`apt-get update && apt-get install -y fonts-open-sans fonts-dejavu fonts-liberation fonts-crosextra-caladea`),
+nếu không script báo `cannot open resource` (chỉ cài Open Sans thì chưa đủ).
 
 **Thumbnail** (`github/thumbnail.py`, PNG 1280×720, theo mẫu "Toán Thầy Nguyên" người dùng chọn ngày 29/12/2026, đừng
 đổi bố cục): mỗi bài một tấm, bài hai video dùng chung, **không ghi số phần**.
@@ -142,6 +143,8 @@ python3 <thư mục skill>/scripts/trich_pptx.py bai.pptx <thư mục tạm>/anh
    - Chữ chạy theo giọng nằm ở lớp trên cùng: **không che được thẻ chữ bằng hình hay nền vẽ đè**. Đề và lời giải cần chung một chỗ thì tách hai màn hình cùng số trang (Bài 17: `s14a`, `s14b` trong `bac_hai.py`).
    - Trang gộp ví dụ và luyện tập (mỗi bên đã có sẵn lời giải): tách mỗi bài một màn hình, thẻ đề rộng ở trên, thẻ lời giải ở dưới (hàm `bai()` trong `bai_hoc/quy_ve.py`).
    - Đáp án là tập một phần tử, lời đọc viết "tập nghiệm chỉ gồm số hai", không viết "gồm hai" (nghe thành hai nghiệm).
+   - Bài có khoảng 20 ví dụ, bài tập (Bài 20): tổng 15 000 ký tự đọc, chia phần 1 lý thuyết kèm ví dụ (8 900), phần 2 vận dụng và
+     bài tập (6 400). Đếm ký tự bằng `moc_tu.tach` trước khi gửi duyệt rồi mới chốt chỗ chia, đừng chia theo cảm tính.
    - `bang_giai` hiện đáp án theo từng hàng. Lời đọc đi theo cột (hết `a > 0` rồi tới `a < 0`) thì tự dựng bằng `bang` và cho hiện từng ô (mẫu `s12` trong `bac_hai.py`).
 3. Cắt hình bằng `scripts/cat_hinh.py`, rồi viết `bai_hoc/<bai>.py` theo `references/khung_ppt.md`, ưu tiên khối ghép sẵn (`trang_bia`, `de_giai`, `buoc`, `trac_nghiem`, `trang_ket`).
    Ảnh cắt xong phải ghép lại xem: khung hình sát chữ làm xén tên đỉnh (cắt lại rộng hơn bằng PIL); nhãn chỉ số dưới hiện thành "v_r" thì vẽ đè.
@@ -220,6 +223,7 @@ Bài theo PPT: trước khi chạy workflow, đối chiếu từng công thức 
 Thời gian chạy workflow: lần đầu khoảng 15 phút mỗi video (tạo giọng), dựng lại khi lời đọc không đổi khoảng 5 phút. Đặt `tieu_de` ghi rõ bản sửa để người dùng phân biệt trong Telegram.
 
 Bài 17 (hai phần chạy song song, giọng tạo mới, mỗi phần khoảng 8 500 ký tự đọc) chỉ mất 11–13 phút: số trên là mức chậm. Bài 18 (hai phần song song, giọng mới, mỗi phần 7 000–8 300 ký tự đọc) mất 11 phút. Bài 19 (hai phần song song, giọng mới, 7 600 và 5 800 ký tự đọc) mất 9–10 phút: bài cỡ này báo người dùng 15 phút.
+Bài 20 (hai phần song song, giọng mới, 8 900 và 6 400 ký tự đọc) mất 10–12 phút.
 
 Đã sửa ảnh, `khung_ppt.py` hay script cắt hình thì xem lại **mọi slide** dùng tới nó, cả hai phần, trước khi chạy workflow; chỉ xem vài slide từng làm lọt hình bị xén vào video đã gửi.
 
