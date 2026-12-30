@@ -186,4 +186,4 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools whee
 
 **Bài 21 Vị trí tương đối giữa hai đường thẳng** (30/12/2026): xem `BAN GIAO B21 - Vị trí tương đối giữa hai đường thẳng.md`.
 
-**Bài 22 Đường tròn trong mặt phẳng toạ độ** (30/12/2026): xem `BAN GIAO B22 - Đường tròn trong mặt phẳng toạ độ.md`.
+**Bài 22 Đường tròn trong mặt phẳng toạ độ** (30/12/2026): xem `BAN GIAO B22 - Đường tròn trong mặt phẳng tọa độ.md`.

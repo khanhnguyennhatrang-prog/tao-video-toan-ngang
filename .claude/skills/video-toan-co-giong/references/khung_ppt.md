@@ -71,6 +71,8 @@ Hệ phương trình có ngoặc nhọn: `{h:x = 5|y = 0}`. Vectơ i, j viết `
 Hình vẽ sẵn đáp án: xoá nét đó khỏi bản sao PPTX (nhãn công thức nằm trong `mc:AlternateContent`, python-pptx không thấy), chạy lại `cat_hinh.py` để ra bản `_de` cùng khung cắt.
 Cách làm (Bài 20): liệt kê shape trong nhóm "Hình vẽ" (`shape_id`, vị trí); xoá theo `cNvPr id` trên `slide.shapes._spTree`; nhãn thì
 xoá `AlternateContent` nằm trong `grpSp` có chữ `m:t` cần bỏ. Xuất `cat_hinh.py` ra thư mục tạm, chép sang `h<slide>_de.png`.
+Bài 22: xoá nhiều hình một lượt bằng cách duyệt con trực tiếp của mọi `p:grpSp` trên `_spTree`, bỏ phần tử có
+`cNvPr id` đầu tiên nằm trong danh sách (được cả `sp` lẫn `AlternateContent`), rồi `assert` đã xoá đủ id.
 `bai()` trong `bai_hoc/duong_thang.py` nhận `anh=(tệp đề, tệp giải)` và tự đổi hình ở đoạn giải.
 
 `trac_nghiem` cần đúng hai câu. Trang chỉ có một câu bốn phương án (cùng bài tập khác): tự vẽ, mẫu `s12` trong `bai_hoc/tich_vo_huong.py`.
@@ -142,3 +144,5 @@ Hàm `xet_dau((x, y, rộng), "a", "b", "f(x)", "+−+")` trong `bai_hoc/tam_thu
 - Biến `s` (độ lệch chuẩn) không có sẵn trong danh sách biến: thêm như `n`, `m` (mẫu `bai_hoc/phan_tan.py`).
 - Chữ "Δ_Q" nằm trong hình cắt: vẽ đè bằng PIL. Caladea thiếu chữ Δ (ra ô vuông), dùng DejaVu Serif nghiêng cho Δ.
 - Tập nghiệm có phân số trong chữ tô màu viết `{r:S = {{f:4|3}}}`, đừng ghép rời `{r:{}{f:..}{r:}}` (ra "{}4/3").
+- "πx", "πy" (và "πx²") bị đứng thẳng, sai font: thêm `π[xy]` vào phần ghi đè `khoang_nghieng` (mẫu đầu `bai_hoc/duong_tron.py`).
+- Bảng kín trang mà còn phải đọc gợi ý: thu `cao` của hàng, đặt thẻ gợi ý không nhãn dưới bảng: `the((40, 430, 881, 71), "", ...)` (mẫu `s12`, `s13` trong `bai_hoc/duong_tron.py`).

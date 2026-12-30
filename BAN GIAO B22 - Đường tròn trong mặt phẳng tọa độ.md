@@ -1,4 +1,4 @@
-# Bàn giao B22 - Đường tròn trong mặt phẳng toạ độ
+# Bàn giao B22 - Đường tròn trong mặt phẳng tọa độ
 
 ## Đã làm (30/12/2026)
 - Video ngang 720p, giọng `ai_nam`, chữ chạy theo giọng đọc, nhạc nền, intro/chuyển/outro; hai phần: `duong_tron_p1` (trang 1–8), `duong_tron_p2` (trang 9–17).
@@ -13,4 +13,9 @@
 
 ## Còn lại
 - Mới soát ảnh bản dựng thử, chưa xem và nghe video hoàn chỉnh. Chờ người dùng xem.
-- Chưa gộp vào `main`.
+- Đã gộp vào `main` (30/12/2026) theo yêu cầu người dùng.
+
+## Đã bổ sung vào skill `video-toan-co-giong`
+- `scripts/kiem_cum.py`: kiểm mọi mốc chữ một lượt.
+- `SKILL.md`: dấu giá trị tuyệt đối trong `[hiện|đọc]` viết `∣`; cách đọc x, b, c, R; thời gian workflow Bài 22.
+- `references/khung_ppt.md`: xoá nhiều shape làm hình `_de`; `πx` đứng thẳng; thẻ gợi ý dưới bảng.

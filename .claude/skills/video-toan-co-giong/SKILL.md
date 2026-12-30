@@ -67,7 +67,9 @@ hiện nguyên khối. Lời đọc càng sát chữ trên slide thì tô sáng 
   `[Q₃ − Q₁|Q ba trừ Q một]`, viết bằng kí tự Unicode (`ΔQ`, `x̄`, `√`, `₁`, `²`), không dùng cú pháp `{f:..}`.
   Giọng đọc "chữ đọc", "chữ hiện" dùng để khớp với chữ trên slide. Cụm trong `the(...)` vẫn viết theo chữ đọc.
   Số thường cũng nên viết `[9,2|chín phẩy hai]`. Không lồng ngoặc, không xuống dòng trong cụm; ngoặc vuông trong
-  chữ hiện viết `［ ］`.
+  chữ hiện viết `［ ］`. Dấu `|` (giá trị tuyệt đối) trong chữ hiện làm hỏng cả cụm: viết `∣` (U+2223), và dùng
+  đúng kí tự đó trong `{f:tử|mẫu}` của cảnh.
+- Cách đọc kí hiệu đã dùng (giữ thống nhất): x "ích", c "xê", b "bê", R "rờ", Δ "đen ta", π "pi".
 - Vì vậy lời đọc bài mới không còn "chép thẳng vào Vbee" được. Người dùng cần giọng Vbee thì đưa bản chỉ còn chữ đọc.
 - Thử trong phiên bằng giọng câm: `moc.json` thêm `"tu": [[giây đầu, giây cuối, chữ hiện], ...]` theo `moc_tu.tach`.
 - Thử `tao_giong_ai.py` ngay trong phiên: mạng phải cho `speech.platform.bing.com` (môi trường `tao-video-toan-ngang`),
@@ -151,6 +153,10 @@ python3 <thư mục skill>/scripts/trich_pptx.py bai.pptx <thư mục tạm>/anh
 4. Khung slide khác (màu, chân trang, vị trí tiêu đề) thì sửa trong `khung_ppt.py`.
 5. Xem thử (trong `bai_hoc`, bằng Python có manim), rồi mở các ảnh `luoi*.png`; sửa xong chỉ dựng lại slide đó (số là thứ tự màn hình, lệch số trang nếu có trang tách đôi; `chuyen` trong `bai.json` cũng đếm theo số này):
 
+Trước khi dựng thử, kiểm mọi mốc chữ một lượt (`xem_thu.py` dừng ở cụm thiếu đầu tiên; chạy trong `bai_hoc`):
+`python <thư mục skill>/scripts/kiem_cum.py <bai> <Lop1> <Lop2>`. Hay sai ở chỗ cụm lấy theo chữ trên slide
+("thuộc (C)") mà lời đọc viết khác ("thuộc C").
+
 ```bash
 python <thư mục skill>/scripts/xem_thu.py <bai>.py <Lop> loi_doc_<bai>.md giong_<bai> <thư mục tạm>/thu 14,17
 ```
@@ -225,6 +231,7 @@ Thời gian chạy workflow: lần đầu khoảng 15 phút mỗi video (tạo g
 Bài 17 (hai phần chạy song song, giọng tạo mới, mỗi phần khoảng 8 500 ký tự đọc) chỉ mất 11–13 phút: số trên là mức chậm. Bài 18 (hai phần song song, giọng mới, mỗi phần 7 000–8 300 ký tự đọc) mất 11 phút. Bài 19 (hai phần song song, giọng mới, 7 600 và 5 800 ký tự đọc) mất 9–10 phút: bài cỡ này báo người dùng 15 phút.
 Bài 20 (hai phần song song, giọng mới, 8 900 và 6 400 ký tự đọc) mất 10–12 phút.
 Bài 21 (hai phần song song, giọng mới, 8 100 và 9 700 ký tự đọc) mất 12–14 phút.
+Bài 22 (hai phần song song, giọng mới, 6 500 và 8 300 ký tự đọc) mất khoảng 11 phút.
 
 Đã sửa ảnh, `khung_ppt.py` hay script cắt hình thì xem lại **mọi slide** dùng tới nó, cả hai phần, trước khi chạy workflow; chỉ xem vài slide từng làm lọt hình bị xén vào video đã gửi.
 
