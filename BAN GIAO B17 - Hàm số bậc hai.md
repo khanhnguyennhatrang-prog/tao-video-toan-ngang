@@ -15,4 +15,9 @@
 
 ## Còn lại
 - Mới soát ảnh bản dựng thử, chưa xem và nghe video hoàn chỉnh. Chờ người dùng xem.
-- Chưa gộp vào `main`.
+- Đã gộp vào `main` (30/12/2026).
+
+## Đã bổ sung vào skill `video-toan-co-giong`
+- `scripts/xem_thu.py`: sửa lỗi `No module named 'moc_tu'` khi xem thử bài có chữ chạy theo giọng.
+- `SKILL.md`: chữ chạy luôn nằm trên hình vẽ đè (phải tách màn hình); đáp án bảng đọc theo cột thì tự dựng; cài font trước khi làm thumbnail; thời gian chạy workflow đo được.
+- `references/khung_ppt.md`: `ax`, `bx`, `gt`, `4ac` bị đứng thẳng, cách ghi đè.

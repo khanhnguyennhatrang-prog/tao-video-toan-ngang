@@ -108,6 +108,7 @@ thành hai màn hình. Không khớp màn hình nào thì script báo lỗi `Sto
 - Dòng `nguon` ở trang bìa dài quá bị rớt xuống dòng.
 - Chữ bị in nghiêng nhầm: "V" trong "Chương V" ở chân trang, "A", "B" là tên lớp, "IQ", "VFF". Ngược lại `n`, `m` không có
   sẵn trong danh sách biến. Ghi đè trong tệp bài (mẫu đầu `bai_hoc/xu_the.py`), không sửa khung.
+- Chữ bị đứng thẳng: tích viết liền `ax`, `bx`, `gt` (nhất là trước `²`), `4ac`. Ghi đè `khoang_nghieng` trong tệp bài (mẫu đầu `bai_hoc/bac_hai.py`); trong regex `²` được tính là chữ cái.
 - Ảnh cắt đã có sẵn chú thích (chân dung, "Hình 5.3a") thì đừng viết thêm chú thích.
 
 ## Bảng không có dòng tiêu đề

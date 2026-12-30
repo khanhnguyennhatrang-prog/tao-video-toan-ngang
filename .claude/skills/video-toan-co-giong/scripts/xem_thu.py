@@ -28,8 +28,10 @@ for i in range(1, len(doan) + 1):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "1",
                     str(ra / giong / f"{i:02d}.wav")], check=True)
 (ra / giong / "moc.json").write_text(json.dumps([{"dai": 1.0, "cau": [0]}] * len(doan)))
+# bản chép nằm ngoài kho: chỉ đường tới github/ cho chu_chay.py
+moi = {**os.environ, "SLIDE": chon, "PYTHONPATH": str(Path.cwd().parent / "github")}
 kq = subprocess.run([sys.executable, "-m", "manim", "-ql", "-v", "WARNING", "--progress_bar", "none", tep, lop],
-                    cwd=ra, env={**os.environ, "SLIDE": chon}, capture_output=True, text=True)
+                    cwd=ra, env=moi, capture_output=True, text=True)
 for dong in kq.stdout.splitlines():
     if "TRÀN" in dong or "SAI THỨ TỰ" in dong or "GỘP" in dong:
         print(dong)

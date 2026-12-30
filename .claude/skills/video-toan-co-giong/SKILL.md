@@ -75,6 +75,8 @@ hiện nguyên khối. Lời đọc càng sát chữ trên slide thì tô sáng 
   `ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")`). Qua proxy hay lỗi và thử lại nên chậm; trên
   GitHub Actions không cần gì thêm.
 
+Thumbnail làm trước khi cài manim: phải cài font trước (`apt-get install -y fonts-open-sans`), nếu không script báo lỗi thiếu font.
+
 **Thumbnail** (`github/thumbnail.py`, PNG 1280×720, theo mẫu "Toán Thầy Nguyên" người dùng chọn ngày 29/12/2026, đừng
 đổi bố cục): mỗi bài một tấm, bài hai video dùng chung, **không ghi số phần**.
 `--chuong "CHƯƠNG V • BÀI 15" --ten "DÒNG 1|DÒNG 2" --hinh <hình minh hoạ của bài> --ra bai_hoc/thumbnail/<bai>.png`
@@ -137,6 +139,8 @@ python3 <thư mục skill>/scripts/trich_pptx.py bai.pptx <thư mục tạm>/anh
    - Hàng "Cộng dồn", cột "đã sắp xếp" trong bảng cũng là lời giải: hiện ở đoạn giải (`bang_giai` với `so_cot_de=0` nếu cột đầu là đáp án).
    - Công thức hay nhận xét trên slide chưa đúng về toán: giữ theo slide, nói rõ cho người dùng khi gửi lời đọc.
    - Hình cắt từ ảnh SGK có thể dính mẩu tiêu đề bên cạnh (tô trắng); hình có nhiều khoảng trắng giữa hình và chú thích thì dồn lại bằng PIL. Sửa tay xong đừng chạy lại `cat_hinh.py` đè lên (cắt lại thì xuất ra thư mục tạm).
+   - Chữ chạy theo giọng nằm ở lớp trên cùng: **không che được thẻ chữ bằng hình hay nền vẽ đè**. Đề và lời giải cần chung một chỗ thì tách hai màn hình cùng số trang (Bài 17: `s14a`, `s14b` trong `bac_hai.py`).
+   - `bang_giai` hiện đáp án theo từng hàng. Lời đọc đi theo cột (hết `a > 0` rồi tới `a < 0`) thì tự dựng bằng `bang` và cho hiện từng ô (mẫu `s12` trong `bac_hai.py`).
 3. Cắt hình bằng `scripts/cat_hinh.py`, rồi viết `bai_hoc/<bai>.py` theo `references/khung_ppt.md`, ưu tiên khối ghép sẵn (`trang_bia`, `de_giai`, `buoc`, `trac_nghiem`, `trang_ket`).
    Ảnh cắt xong phải ghép lại xem: khung hình sát chữ làm xén tên đỉnh (cắt lại rộng hơn bằng PIL); nhãn chỉ số dưới hiện thành "v_r" thì vẽ đè.
 4. Khung slide khác (màu, chân trang, vị trí tiêu đề) thì sửa trong `khung_ppt.py`.
@@ -212,6 +216,8 @@ Xem: chữ chồng nhau, tràn mép, sai dấu, sai số. Chỉ khi một ô kh�
 Bài theo PPT: trước khi chạy workflow, đối chiếu từng công thức trên khung hình với slide gốc (phân số, chỉ số dưới, mũ góc, căn, dấu nhân). Người dùng muốn giống hệt; lỗi một loại thì rà hết loại đó ở cả hai phần, đừng chỉ sửa chỗ họ chỉ.
 
 Thời gian chạy workflow: lần đầu khoảng 15 phút mỗi video (tạo giọng), dựng lại khi lời đọc không đổi khoảng 5 phút. Đặt `tieu_de` ghi rõ bản sửa để người dùng phân biệt trong Telegram.
+
+Bài 17 (hai phần chạy song song, giọng tạo mới, mỗi phần khoảng 8 500 ký tự đọc) chỉ mất 11–13 phút: số trên là mức chậm.
 
 Đã sửa ảnh, `khung_ppt.py` hay script cắt hình thì xem lại **mọi slide** dùng tới nó, cả hai phần, trước khi chạy workflow; chỉ xem vài slide từng làm lọt hình bị xén vào video đã gửi.
 
