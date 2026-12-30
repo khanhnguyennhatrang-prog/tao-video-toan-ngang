@@ -16,4 +16,8 @@
 
 ## Còn lại
 - Mới soát ảnh bản dựng thử, chưa xem và nghe video hoàn chỉnh.
-- Chưa gộp vào `main` (chờ người dùng đồng ý). Nhánh: `claude/trusting-pascal-az50hd`.
+- Đã gộp vào `main` (30/12/2026) theo yêu cầu người dùng.
+
+## Đã bổ sung vào skill `video-toan-co-giong`
+- `SKILL.md`: thời gian workflow Bài 24.
+- `references/khung_ppt.md`: dấu nhân quá sát số, chữ in nghiêng nhầm, mốc `("cụm", vị trí)`, công thức bị ngắt dòng, bảng có phân số đè thẻ dưới.

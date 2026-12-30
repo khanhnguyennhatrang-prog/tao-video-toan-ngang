@@ -153,3 +153,7 @@ Hàm `xet_dau((x, y, rộng), "a", "b", "f(x)", "+−+")` trong `bai_hoc/tam_thu
 - Trong thẻ, chỉ số dưới viết `F{_:1}`; lời đọc vẫn viết `[F₁|ép một]`, chữ chạy tự khớp.
 - Hình trục toạ độ có nhãn "y" đè lên số ở đỉnh elip: tô trắng rồi viết lại hai nhãn hai bên trục (mẫu `bai_hoc/hinh_conic/ve_lai.py`).
 - Dấu nhân giữa hai số (`3·2`) vẽ bằng Caladea quá sát, trông như "32": ghi đè `ve_dong` để chèn `\u200a` hai bên `·` (mẫu `_thoang` trong `bai_hoc/dem.py`).
+- Mã ghế, mã tàu, mật khẩu ("SE7", "a7", "k05", "Z2") và chữ sau "câu", "từ", "đến" ("câu b", "từ a đến z") bị in nghiêng như biến: loại các khoảng đó trong `khoang_nghieng` của tệp bài (mẫu `_them` trong `bai_hoc/dem.py`).
+- Mốc `("cụm", vị_trí)` chỉ nhận vị trí là số; viết `("Có", "cụm đứng trước")` thì `kiem_cum.py` dừng với `TypeError: slice indices`. Dùng cụm dài hơn, duy nhất trong đoạn đọc ("Có ba nhân").
+- Công thức bị ngắt giữa hai dòng ("... là 2 / + 3 = 5"): nối bằng dấu cách không ngắt `\u00a0`.
+- `bang`, `bang_giai` có phân số hai tầng cao hơn `cao` đã đặt và đè lên thẻ bên dưới mà không báo `TRÀN` (chỉ báo khi quá mép slide): nhìn ảnh, kéo bảng lên và thu thẻ phía trên (mẫu `s14` trong `bai_hoc/dem.py`).
