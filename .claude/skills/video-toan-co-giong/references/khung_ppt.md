@@ -126,6 +126,9 @@ thành hai màn hình. Không khớp màn hình nào thì script báo lỗi `Sto
 - Thẻ giải bị thu chữ rất nhỏ (nhiều phân số) mà không báo `TRÀN`: thu hẹp hình còn khoảng 250 pt, hạ thẻ đề, gộp hai dòng ngắn.
 - Ảnh cắt đã có sẵn chú thích (chân dung, "Hình 5.3a") thì đừng viết thêm chú thích.
 
+- Giá trị tuyệt đối trong tử phân số đụng dấu `|` ngăn tử và mẫu: ghi đè `chia_phan_so` để ngăn bằng `¦` (mẫu đầu `bai_hoc/vi_tri.py`).
+- Hình cắt có nhãn "α_Δ" (mất chỉ số dưới): vẽ lại bằng PIL (mẫu `bai_hoc/hinh_vi_tri/ve_lai.py`).
+
 ## Bảng xét dấu
 
 Hàm `xet_dau((x, y, rộng), "a", "b", "f(x)", "+−+")` trong `bai_hoc/tam_thuc.py` (toạ độ pt): hai nghiệm, ba dấu, hiện nguyên khối.

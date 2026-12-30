@@ -183,3 +183,5 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools whee
 **Bài 19 Phương trình quy về phương trình bậc hai** (30/12/2026): xem `BAN GIAO B19 - Phương trình quy về phương trình bậc hai.md`.
 
 **Bài 20 Phương trình đường thẳng** (30/12/2026): xem `BAN GIAO B20 - Phương trình đường thẳng.md`.
+
+**Bài 21 Vị trí tương đối giữa hai đường thẳng** (30/12/2026): xem `BAN GIAO B21 - Vị trí tương đối giữa hai đường thẳng.md`.
