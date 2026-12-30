@@ -14,4 +14,8 @@
 
 ## Còn lại
 - Mới soát ảnh bản dựng thử, chưa xem và nghe video hoàn chỉnh. Chờ người dùng xem.
-- Chưa gộp vào `main`.
+- Đã gộp vào `main` (30/12/2026).
+
+## Đã bổ sung vào skill `video-toan-co-giong`
+- `references/khung_ppt.md`: chữ nghiêng cho `f`, `g`, `m`; thẻ thấp làm chữ tí; tên bài rớt chữ; vẽ lại hình chồng nhãn; bảng xét dấu `xet_dau`.
+- `SKILL.md`: thời gian chạy workflow đo được ở Bài 18.

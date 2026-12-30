@@ -109,7 +109,15 @@ thành hai màn hình. Không khớp màn hình nào thì script báo lỗi `Sto
 - Chữ bị in nghiêng nhầm: "V" trong "Chương V" ở chân trang, "A", "B" là tên lớp, "IQ", "VFF". Ngược lại `n`, `m` không có
   sẵn trong danh sách biến. Ghi đè trong tệp bài (mẫu đầu `bai_hoc/xu_the.py`), không sửa khung.
 - Chữ bị đứng thẳng: tích viết liền `ax`, `bx`, `gt` (nhất là trước `²`), `4ac`. Ghi đè `khoang_nghieng` trong tệp bài (mẫu đầu `bai_hoc/bac_hai.py`); trong regex `²` được tính là chữ cái.
+- Tên hàm `f(x)`, `g(x)`, tham số `m` (và `m` đơn vị như "48 m²" phải đứng thẳng), `x⁴`, `ac` trong "b′² − ac": ghi đè `khoang_nghieng` (mẫu đầu `bai_hoc/tam_thuc.py`).
+- Thẻ thấp (khoảng 80 pt) chứa hai dòng: chữ bị thu nhỏ tí mà không báo `TRÀN`. Gộp thành một chuỗi hoặc nới thẻ.
+- Tên bài ở trang bìa rớt một chữ xuống dòng ("... BẬC / HAI"): nối hai chữ cuối bằng `\u00a0`.
+- Ảnh cắt từ hình vẽ bằng shape có nhãn chồng lên nhau hoặc lên nét ("−1" đè "O"): vẽ lại bằng PIL, lưu script trong thư mục hình (mẫu `bai_hoc/hinh_tam_thuc/ve_lai.py`), chạy lại sau mỗi lần `cat_hinh.py`.
 - Ảnh cắt đã có sẵn chú thích (chân dung, "Hình 5.3a") thì đừng viết thêm chú thích.
+
+## Bảng xét dấu
+
+Hàm `xet_dau((x, y, rộng), "a", "b", "f(x)", "+−+")` trong `bai_hoc/tam_thuc.py` (toạ độ pt): hai nghiệm, ba dấu, hiện nguyên khối.
 
 ## Bảng không có dòng tiêu đề
 

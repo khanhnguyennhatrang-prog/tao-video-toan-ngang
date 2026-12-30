@@ -217,7 +217,7 @@ Bài theo PPT: trước khi chạy workflow, đối chiếu từng công thức 
 
 Thời gian chạy workflow: lần đầu khoảng 15 phút mỗi video (tạo giọng), dựng lại khi lời đọc không đổi khoảng 5 phút. Đặt `tieu_de` ghi rõ bản sửa để người dùng phân biệt trong Telegram.
 
-Bài 17 (hai phần chạy song song, giọng tạo mới, mỗi phần khoảng 8 500 ký tự đọc) chỉ mất 11–13 phút: số trên là mức chậm.
+Bài 17 (hai phần chạy song song, giọng tạo mới, mỗi phần khoảng 8 500 ký tự đọc) chỉ mất 11–13 phút: số trên là mức chậm. Bài 18 (hai phần song song, giọng mới, mỗi phần 7 000–8 300 ký tự đọc) mất 11 phút.
 
 Đã sửa ảnh, `khung_ppt.py` hay script cắt hình thì xem lại **mọi slide** dùng tới nó, cả hai phần, trước khi chạy workflow; chỉ xem vài slide từng làm lọt hình bị xén vào video đã gửi.
 
