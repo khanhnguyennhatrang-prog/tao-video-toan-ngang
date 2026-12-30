@@ -177,3 +177,5 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools whee
 **Từ Bài 16:** không dùng ô phụ đề nữa; chữ trên slide chạy theo giọng đọc (`chu_chay = True`). Đã gộp vào `main`.
 
 **Bài 17 Hàm số bậc hai** (30/12/2026): xem `BAN GIAO B17 - Hàm số bậc hai.md`.
+
+**Bài 18 Dấu của tam thức bậc hai** (30/12/2026): xem `BAN GIAO B18 - Dấu của tam thức bậc hai.md`.
