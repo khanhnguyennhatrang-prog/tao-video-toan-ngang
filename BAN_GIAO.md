@@ -189,3 +189,5 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -U pip setuptools whee
 **Bài 22 Đường tròn trong mặt phẳng toạ độ** (30/12/2026): xem `BAN GIAO B22 - Đường tròn trong mặt phẳng tọa độ.md`.
 
 **Bài 23 Ba đường conic** (30/12/2026): xem `BAN GIAO B23 - Ba đường conic.md`.
+
+**Bài 24 Quy tắc cộng và quy tắc nhân** (30/12/2026): xem `BAN GIAO B24 - Quy tắc cộng và quy tắc nhân.md`.

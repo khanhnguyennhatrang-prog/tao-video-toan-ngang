@@ -152,3 +152,4 @@ Hàm `xet_dau((x, y, rộng), "a", "b", "f(x)", "+−+")` trong `bai_hoc/tam_thu
   trong `khoang_nghieng` của tệp bài (mẫu đầu `bai_hoc/conic.py`).
 - Trong thẻ, chỉ số dưới viết `F{_:1}`; lời đọc vẫn viết `[F₁|ép một]`, chữ chạy tự khớp.
 - Hình trục toạ độ có nhãn "y" đè lên số ở đỉnh elip: tô trắng rồi viết lại hai nhãn hai bên trục (mẫu `bai_hoc/hinh_conic/ve_lai.py`).
+- Dấu nhân giữa hai số (`3·2`) vẽ bằng Caladea quá sát, trông như "32": ghi đè `ve_dong` để chèn `\u200a` hai bên `·` (mẫu `_thoang` trong `bai_hoc/dem.py`).
