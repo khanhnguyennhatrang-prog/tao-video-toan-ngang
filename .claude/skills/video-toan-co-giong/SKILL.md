@@ -232,6 +232,7 @@ Bài 17 (hai phần chạy song song, giọng tạo mới, mỗi phần khoảng
 Bài 20 (hai phần song song, giọng mới, 8 900 và 6 400 ký tự đọc) mất 10–12 phút.
 Bài 21 (hai phần song song, giọng mới, 8 100 và 9 700 ký tự đọc) mất 12–14 phút.
 Bài 22 (hai phần song song, giọng mới, 6 500 và 8 300 ký tự đọc) mất khoảng 11 phút.
+Bài 23 (hai phần song song, giọng mới, khoảng 10 000 ký tự đọc mỗi phần) mất 21–24 phút: cỡ này báo 25 phút.
 
 Đã sửa ảnh, `khung_ppt.py` hay script cắt hình thì xem lại **mọi slide** dùng tới nó, cả hai phần, trước khi chạy workflow; chỉ xem vài slide từng làm lọt hình bị xén vào video đã gửi.
 
