@@ -140,6 +140,8 @@ python3 <thư mục skill>/scripts/trich_pptx.py bai.pptx <thư mục tạm>/anh
    - Công thức hay nhận xét trên slide chưa đúng về toán: giữ theo slide, nói rõ cho người dùng khi gửi lời đọc.
    - Hình cắt từ ảnh SGK có thể dính mẩu tiêu đề bên cạnh (tô trắng); hình có nhiều khoảng trắng giữa hình và chú thích thì dồn lại bằng PIL. Sửa tay xong đừng chạy lại `cat_hinh.py` đè lên (cắt lại thì xuất ra thư mục tạm).
    - Chữ chạy theo giọng nằm ở lớp trên cùng: **không che được thẻ chữ bằng hình hay nền vẽ đè**. Đề và lời giải cần chung một chỗ thì tách hai màn hình cùng số trang (Bài 17: `s14a`, `s14b` trong `bac_hai.py`).
+   - Trang gộp ví dụ và luyện tập (mỗi bên đã có sẵn lời giải): tách mỗi bài một màn hình, thẻ đề rộng ở trên, thẻ lời giải ở dưới (hàm `bai()` trong `bai_hoc/quy_ve.py`).
+   - Đáp án là tập một phần tử, lời đọc viết "tập nghiệm chỉ gồm số hai", không viết "gồm hai" (nghe thành hai nghiệm).
    - `bang_giai` hiện đáp án theo từng hàng. Lời đọc đi theo cột (hết `a > 0` rồi tới `a < 0`) thì tự dựng bằng `bang` và cho hiện từng ô (mẫu `s12` trong `bac_hai.py`).
 3. Cắt hình bằng `scripts/cat_hinh.py`, rồi viết `bai_hoc/<bai>.py` theo `references/khung_ppt.md`, ưu tiên khối ghép sẵn (`trang_bia`, `de_giai`, `buoc`, `trac_nghiem`, `trang_ket`).
    Ảnh cắt xong phải ghép lại xem: khung hình sát chữ làm xén tên đỉnh (cắt lại rộng hơn bằng PIL); nhãn chỉ số dưới hiện thành "v_r" thì vẽ đè.
@@ -217,7 +219,7 @@ Bài theo PPT: trước khi chạy workflow, đối chiếu từng công thức 
 
 Thời gian chạy workflow: lần đầu khoảng 15 phút mỗi video (tạo giọng), dựng lại khi lời đọc không đổi khoảng 5 phút. Đặt `tieu_de` ghi rõ bản sửa để người dùng phân biệt trong Telegram.
 
-Bài 17 (hai phần chạy song song, giọng tạo mới, mỗi phần khoảng 8 500 ký tự đọc) chỉ mất 11–13 phút: số trên là mức chậm. Bài 18 (hai phần song song, giọng mới, mỗi phần 7 000–8 300 ký tự đọc) mất 11 phút.
+Bài 17 (hai phần chạy song song, giọng tạo mới, mỗi phần khoảng 8 500 ký tự đọc) chỉ mất 11–13 phút: số trên là mức chậm. Bài 18 (hai phần song song, giọng mới, mỗi phần 7 000–8 300 ký tự đọc) mất 11 phút. Bài 19 (hai phần song song, giọng mới, 7 600 và 5 800 ký tự đọc) mất 9–10 phút: bài cỡ này báo người dùng 15 phút.
 
 Đã sửa ảnh, `khung_ppt.py` hay script cắt hình thì xem lại **mọi slide** dùng tới nó, cả hai phần, trước khi chạy workflow; chỉ xem vài slide từng làm lọt hình bị xén vào video đã gửi.
 

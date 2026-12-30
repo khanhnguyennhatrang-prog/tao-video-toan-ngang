@@ -26,6 +26,7 @@ class TenBai(BaiGiang):
 ```
 
 - `đoạn`: thứ tự đoạn lời trong màn hình (từ 0). `cụm`: chữ có trong đoạn lời, phần tử hiện lúc đọc tới đó.
+- Lời giải có căn: "bình phương" thường xuất hiện sớm ("hai trăm bình phương"), cụm cho bước bình phương phải dài hơn ("Bình phương, thu gọn").
 - Cụm khớp lần xuất hiện **đầu tiên**, không phân biệt hoa thường: "Hệ b" khớp cả "hệ bất". Dùng cụm dài hơn
   ("Hệ b:") hoặc `("cụm", vị_trí_bắt_đầu_tìm)`.
 - Phần tử thêm sau vẽ đè lên phần tử thêm trước.
@@ -101,6 +102,10 @@ thành hai màn hình. Không khớp màn hình nào thì script báo lỗi `Sto
 - Sơ đồ tổng kết kèm "Em có biết?": `so_do` cao cố định nên không còn chỗ, tự ghép bằng `the` + `Arrow` (`s14`).
 
 ## Lỗi không được báo `TRÀN`, phải nhìn ảnh
+
+- Nhãn sát mép hình đồ thị bị cắt mất ký tự cuối (Bài 19: mất ")" của "y = √(...)"): mở ảnh cắt ở cỡ gốc, vẽ bù bằng PIL (mẫu `bai_hoc/hinh_quy_ve/ve_lai.py`).
+- Bảng ba cột có phương trình ở cột giữa: để cột giữa khoảng 340 pt, hẹp hơn thì phân số bị rớt xuống dòng (`s10` trong `bai_hoc/quy_ve.py`).
+- Hệ số `e`, `f` và tích `ex`, `dx` không tự in nghiêng: ghi đè `khoang_nghieng` (mẫu đầu `bai_hoc/quy_ve.py`).
 
 - Tiêu đề quá khoảng 50 ký tự chạm logo góc phải: bỏ bớt "(SGK trang …)".
 - Nhãn thẻ dài tràn khỏi thẻ hẹp (rộng 285 pt chỉ vừa khoảng 22 chữ hoa).

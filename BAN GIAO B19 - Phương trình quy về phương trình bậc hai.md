@@ -14,4 +14,8 @@
 
 ## Còn lại
 - Mới soát ảnh bản dựng thử, chưa xem và nghe video hoàn chỉnh. Chờ người dùng xem.
-- Chưa gộp vào `main`.
+- Đã gộp vào `main` (30/12/2026).
+
+## Đã bổ sung vào skill `video-toan-co-giong`
+- `SKILL.md`: thời gian chạy workflow ở Bài 19; tách trang ví dụ và luyện tập thành từng màn hình; cách đọc tập một phần tử.
+- `references/khung_ppt.md`: nhãn đồ thị bị xén; độ rộng cột bảng; chữ nghiêng `e`, `f`; cụm "bình phương"; ngoặc tập nghiệm trong chữ tô màu.
