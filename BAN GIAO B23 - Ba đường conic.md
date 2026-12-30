@@ -15,4 +15,8 @@
 
 ## Còn lại
 - Mới soát ảnh bản dựng thử, chưa xem và nghe video hoàn chỉnh.
-- Chưa gộp vào `main`: chờ người dùng đồng ý.
+- Đã gộp vào `main` (30/12/2026) theo yêu cầu người dùng.
+
+## Đã bổ sung vào skill `video-toan-co-giong`
+- `SKILL.md`: hình thò ra ngoài "Khung hình", đếm ký tự đọc, sửa `bai.json` theo dòng, thời gian workflow Bài 23.
+- `references/khung_ppt.md`: bảng tổng kết hiện theo ô, "A" đứng thẳng sau "Chọn", chỉ số dưới, nhãn trục đè số.
