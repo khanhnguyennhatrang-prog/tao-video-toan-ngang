@@ -145,6 +145,9 @@ python3 <thư mục skill>/scripts/trich_pptx.py bai.pptx <thư mục tạm>/anh
    - Chữ chạy theo giọng nằm ở lớp trên cùng: **không che được thẻ chữ bằng hình hay nền vẽ đè**. Đề và lời giải cần chung một chỗ thì tách hai màn hình cùng số trang (Bài 17: `s14a`, `s14b` trong `bac_hai.py`).
    - Trang gộp ví dụ và luyện tập (mỗi bên đã có sẵn lời giải): tách mỗi bài một màn hình, thẻ đề rộng ở trên, thẻ lời giải ở dưới (hàm `bai()` trong `bai_hoc/quy_ve.py`).
    - Đáp án là tập một phần tử, lời đọc viết "tập nghiệm chỉ gồm số hai", không viết "gồm hai" (nghe thành hai nghiệm).
+   - Nhãn hình thò ra ngoài ô "Khung hình" (tên đỉnh lục giác ở Bài 23) bị xén, mà viền khung còn cắt ngang chữ: trên bản sao PPTX
+     bỏ nét và nền của ô đó (`shape.line.fill.background()`, `shape.fill.background()`), đổi sang PDF, `pdftoppm -r 300` rồi cắt rộng hơn bằng PIL.
+   - Đếm ký tự đọc: bỏ phần "hiện" bằng regex `\[[^\[\]|]*\|([^\[\]|]*)\]` → `\1`; `moc_tu` nằm ở `github/` (cần `PYTHONPATH=github`).
    - Bài có khoảng 20 ví dụ, bài tập (Bài 20): tổng 15 000 ký tự đọc, chia phần 1 lý thuyết kèm ví dụ (8 900), phần 2 vận dụng và
      bài tập (6 400). Đếm ký tự bằng `moc_tu.tach` trước khi gửi duyệt rồi mới chốt chỗ chia, đừng chia theo cảm tính.
    - `bang_giai` hiện đáp án theo từng hàng. Lời đọc đi theo cột (hết `a > 0` rồi tới `a < 0`) thì tự dựng bằng `bang` và cho hiện từng ô (mẫu `s12` trong `bac_hai.py`).
@@ -174,6 +177,7 @@ class De(BaiGiang):
 ```
 
 6. Thêm bài vào `github/bai.json` (`"nhac": true`, `"phu_de": false`, `"clip": true`, phần 1 thêm `"thumb"`), `options` của `dung_video.yml`, tạo thư mục giọng có tệp ghi chú.
+   `bai.json` mỗi bài một dòng: chèn thêm dòng bằng chữ, đừng `json.load` rồi `json.dump` cả tệp (đổi định dạng hàng trăm dòng).
 
 Workflow lưu giọng AI theo từng đoạn (chạy lại chỉ tạo đoạn bị sửa), nén video xuống dưới 40 MB. Chỉ bước gửi Telegram lỗi thì chạy lại với `gui_lai` = số run cũ, không dựng lại.
 

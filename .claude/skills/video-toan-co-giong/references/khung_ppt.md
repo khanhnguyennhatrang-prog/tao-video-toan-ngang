@@ -146,3 +146,9 @@ Hàm `xet_dau((x, y, rộng), "a", "b", "f(x)", "+−+")` trong `bai_hoc/tam_thu
 - Tập nghiệm có phân số trong chữ tô màu viết `{r:S = {{f:4|3}}}`, đừng ghép rời `{r:{}{f:..}{r:}}` (ra "{}4/3").
 - "πx", "πy" (và "πx²") bị đứng thẳng, sai font: thêm `π[xy]` vào phần ghi đè `khoang_nghieng` (mẫu đầu `bai_hoc/duong_tron.py`).
 - Bảng kín trang mà còn phải đọc gợi ý: thu `cao` của hàng, đặt thẻ gợi ý không nhãn dưới bảng: `the((40, 430, 881, 71), "", ...)` (mẫu `s12`, `s13` trong `bai_hoc/duong_tron.py`).
+- Bảng tổng kết nhiều cột mà lời đọc đi theo hàng: dựng bằng `bang`, mỗi ô một sự kiện `VGroup(*ô)`; cụm lặp lại ("elip",
+  "Tiêu cự") thì truyền `(cụm, vi_tri(đoạn_đọc, mốc_đầu_hàng))` (mẫu `s22` trong `bai_hoc/conic.py`).
+- Thẻ có chữ "Chọn ..." thì điểm "A, " phía sau bị đứng thẳng (khung tưởng là phương án trắc nghiệm): thêm khoảng đó
+  trong `khoang_nghieng` của tệp bài (mẫu đầu `bai_hoc/conic.py`).
+- Trong thẻ, chỉ số dưới viết `F{_:1}`; lời đọc vẫn viết `[F₁|ép một]`, chữ chạy tự khớp.
+- Hình trục toạ độ có nhãn "y" đè lên số ở đỉnh elip: tô trắng rồi viết lại hai nhãn hai bên trục (mẫu `bai_hoc/hinh_conic/ve_lai.py`).
