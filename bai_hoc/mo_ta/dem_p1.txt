@@ -1,0 +1,56 @@
+Quy tắc cộng và quy tắc nhân (Toán 10 Kết nối tri thức): làm sao đếm số cách chọn nhanh, đúng mà không cần liệt kê? Xem Phần 1 để nắm cách làm!
+
+📘 TỔNG QUAN BÀI HỌC
+Đây là Phần 1 của Bài 24, thuộc Chương VIII: Đại số tổ hợp. Bài học bắt đầu từ một câu hỏi quen thuộc: có thể tạo được bao nhiêu mật khẩu khác nhau? Từ các tình huống chọn chuyến đi, chọn vé tàu, chọn món ăn sáng, đếm quân cờ và gắn nhãn ghế, em sẽ hình thành hai quy tắc đếm cơ bản, biết khi nào cộng, khi nào nhân, và dùng sơ đồ hình cây để không bỏ sót trường hợp. Video phù hợp cho học sinh lớp 10 đang học mới hoặc cần ôn lại nền tảng đại số tổ hợp. Phần 2 sẽ tiếp tục kết hợp hai quy tắc và trở lại giải trọn bài toán mật khẩu.
+
+🎯 MỤC TIÊU BÀI HỌC
+• Vận dụng được quy tắc cộng để đếm.
+• Vận dụng được quy tắc nhân để đếm.
+• Vẽ và đọc được sơ đồ hình cây.
+• Phân biệt phương án với công đoạn để chọn đúng quy tắc.
+
+🔑 10 KIẾN THỨC TRỌNG TÂM
+1. Quy tắc cộng: công việc làm theo một trong hai phương án khác nhau, phương án một có n₁ cách, phương án hai có n₂ cách thì có n₁ + n₂ cách.
+2. Điều kiện cộng: các phương án phải rời nhau, không cách nào bị tính ở cả hai phương án.
+3. Dạng tập hợp: nếu A ∩ B = ∅ thì n(A ∪ B) = n(A) + n(B).
+4. Khi A ∩ B ≠ ∅: phần chung bị đếm hai lần, phải trừ đi: n(A ∪ B) = n(A) + n(B) − n(A ∩ B).
+5. Sơ đồ hình cây: mỗi nhánh cuối ứng với một cách chọn; đếm nhánh cuối để không thiếu, không trùng.
+6. Quy tắc nhân: công việc gồm hai công đoạn liên tiếp, công đoạn một có m₁ cách, ứng với mỗi cách đó công đoạn hai có m₂ cách thì có m₁ × m₂ cách.
+7. Mẹo nhận biết: chọn MỘT TRONG các phương án thì cộng; phải làm ĐỦ các công đoạn thì nhân.
+8. Chia hết cho số này hoặc số kia: liệt kê từng nhóm, kiểm tra phần giao rồi mới cộng.
+9. Gắn nhãn, đặt mã: tách thành từng vị trí (chữ, số), đếm số lựa chọn mỗi vị trí rồi nhân.
+10. Thi đấu vòng tròn một lượt n đội: số trận là n × (n − 1) : 2, vì mỗi trận được tính hai lần.
+
+⏱ MỐC THỜI GIAN
+0:00 Giới thiệu và mục tiêu bài học
+0:35 Mở đầu: Có thể tạo được bao nhiêu mật khẩu?
+1:12 Quy tắc cộng: Khám phá
+2:22 Quy tắc cộng và sơ đồ hình cây
+2:57 Ví dụ 1: Chọn món ăn sáng
+3:38 Ví dụ 2: Đếm quân cờ vua
+4:38 Luyện tập 1 (SGK trang 62)
+5:36 Quy tắc nhân: Khám phá
+6:45 Quy tắc nhân
+7:12 Ví dụ 3 và Luyện tập 2
+
+✋ TẠM DỪNG VÀ TỰ LÀM
+Mỗi ví dụ và luyện tập đều có đề và gợi ý trước lời giải. Em hãy tạm dừng video, tự làm ra vở rồi mới xem tiếp. Trước khi tính, hãy tự hỏi: công việc này chia thành phương án hay công đoạn? Các trường hợp có bị trùng nhau không?
+
+🧭 CÁCH HỌC HIỆU QUẢ
+• Bước 1: đọc đề, xác định công việc cần đếm là gì và khi nào thì công việc đó hoàn thành.
+• Bước 2: xem công việc chia thành các phương án rời nhau hay gồm các công đoạn nối tiếp.
+• Bước 3: vẽ nhanh sơ đồ hình cây với trường hợp nhỏ để kiểm tra cách nghĩ.
+• Bước 4: viết phép cộng hoặc phép nhân, kèm một câu giải thích lí do chọn quy tắc.
+
+❓ CÂU HỎI TỰ KIỂM TRA
+• Chọn một chuyến đi trong số tàu hoả hoặc máy bay thì dùng quy tắc nào? Vì sao?
+• Đi qua hai chặng nối tiếp thì đếm số cách bằng phép tính gì?
+• Khi nào cộng hai nhóm lại mà vẫn bị đếm thừa?
+
+📖 NGUỒN
+SGK Toán 10 Tập 2, bộ Kết nối tri thức với cuộc sống, trang 60–65.
+
+👍 Nếu video giúp ích cho em, hãy bấm Thích, chia sẻ cho bạn cùng lớp và nhấn Đăng ký kênh Thầy Khánh Nguyên.
+💬 Em còn vướng câu nào? Hãy bình luận số câu hoặc mốc thời gian bên dưới để cùng trao đổi.
+
+#Toan10 #DaiSoToHop #QuyTacCong #QuyTacNhan #SoDoHinhCay #QuyTacDem #KetNoiTriThuc #ThayKhanhNguyen

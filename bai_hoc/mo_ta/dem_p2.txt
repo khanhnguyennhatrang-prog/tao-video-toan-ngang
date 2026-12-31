@@ -1,0 +1,57 @@
+Quy tắc cộng và quy tắc nhân (Toán 10 Kết nối tri thức): bài đếm nhiều điều kiện, khi nào cộng, khi nào nhân? Phần 2 giúp em giải từng bước!
+
+📘 TỔNG QUAN BÀI HỌC
+Tiếp nối Phần 1, nơi em đã học quy tắc cộng, quy tắc nhân và sơ đồ hình cây, Phần 2 của Bài 24 (Chương VIII: Đại số tổ hợp) tập trung kết hợp hai quy tắc. Em sẽ thiết kế thực đơn, lập số tự nhiên từ các chữ số cho trước, giải trọn bài toán mật khẩu đã nêu ở đầu Phần 1, lập đội cờ đỏ, làm các bài tập SGK 8.1 đến 8.5 và ôn lại bằng sơ đồ tổng kết. Cách làm xuyên suốt: chia trường hợp thì cộng, trong mỗi trường hợp chia công đoạn thì nhân. Video phù hợp cho học sinh lớp 10 muốn luyện cách trình bày lời giải bài toán đếm và chuẩn bị học hoán vị, chỉnh hợp, tổ hợp.
+
+🎯 MỤC TIÊU BÀI HỌC
+• Vận dụng được quy tắc cộng để đếm.
+• Vận dụng được quy tắc nhân để đếm.
+• Vẽ và đọc được sơ đồ hình cây.
+• Kết hợp hai quy tắc trong bài toán thực tế.
+
+🔑 10 KIẾN THỨC TRỌNG TÂM
+1. Kết hợp hai quy tắc: chia trường hợp rời nhau, nhân các công đoạn trong từng trường hợp, rồi cộng kết quả.
+2. Chọn thực đơn: cộng số món trong cùng một loại, nhân số cách giữa các loại.
+3. Vị trí đặc biệt chọn trước: chữ số đầu khác 0, chữ số cuối theo yêu cầu chẵn, lẻ.
+4. Số có ba chữ số (hàng trăm a ≠ 0, hàng chục b, hàng đơn vị c): chữ số khác nhau thì a, b, c đôi một khác nhau.
+5. Số chẵn, số lẻ: xét chữ số tận cùng c trước; nếu c = 0 làm thay đổi số cách chọn a thì tách trường hợp.
+6. Chia hết cho 5: chữ số tận cùng c ∈ {0; 5}.
+7. Mật khẩu có độ dài thay đổi: mỗi độ dài là một trường hợp; trong mỗi trường hợp chọn lần lượt từng kí tự rồi nhân.
+8. Chọn 2 bạn từ lớp n bạn, không kể thứ tự: n(n − 1) : 2 cách.
+9. Thao tác lặp k lần, mỗi lần có m kết quả: có mᵏ khả năng, ví dụ gieo đồng xu nhiều lần.
+10. So sánh hai quy định đặt mật khẩu: đếm riêng từng quy định rồi lấy hiệu.
+
+⏱ MỐC THỜI GIAN
+0:00 Ví dụ 4: Kết hợp quy tắc cộng và quy tắc nhân
+1:14 Luyện tập 3: Lập số từ các chữ số 0, 1, 2, 3
+2:25 Ví dụ 5: Bài toán mật khẩu (đề bài)
+2:53 Ví dụ 5: Lời giải
+3:27 Vận dụng: Thành lập đội cờ đỏ
+4:50 Bài tập 8.1 và 8.2
+5:48 Bài tập 8.3 và 8.5
+7:31 Bài tập 8.4
+8:39 Sơ đồ tổng kết bài học
+9:05 Dặn dò
+
+✋ TẠM DỪNG VÀ TỰ LÀM
+Mỗi ví dụ và bài tập đều có đề và gợi ý trước lời giải. Em hãy tạm dừng video, tự làm ra vở rồi mới xem tiếp. Hãy ghi rõ từng trường hợp, từng công đoạn để tự kiểm tra có đếm thiếu hay đếm trùng không.
+
+🧭 CÁCH HỌC HIỆU QUẢ
+• Ôn nhanh hai quy tắc và sơ đồ hình cây ở Phần 1 trước khi bắt đầu.
+• Bước 1: tìm điều kiện đặc biệt của đề và ưu tiên xử lí vị trí đó trước.
+• Bước 2: chia trường hợp sao cho không trùng, không sót.
+• Bước 3: trong mỗi trường hợp, nhân số cách của từng công đoạn, sau đó cộng các trường hợp.
+• Bước 4: sau video, tự làm lại bài 8.1 đến 8.5 và tự đặt một bài toán đếm từ thực tế lớp học. Bài tiếp theo: Bài 25, Hoán vị, chỉnh hợp và tổ hợp.
+
+❓ CÂU HỎI TỰ KIỂM TRA
+• Vì sao mật khẩu 2 kí tự và 3 kí tự phải tính thành hai trường hợp?
+• Khi lập số, vì sao chữ số hàng trăm cần được chú ý?
+• Đổi vị trí hai bạn được chọn từ cùng một lớp có tạo ra đội mới không?
+
+📖 NGUỒN
+SGK Toán 10 Tập 2, bộ Kết nối tri thức với cuộc sống, trang 60–65.
+
+👍 Nếu video giúp ích cho em, hãy bấm Thích, chia sẻ cho bạn cùng lớp và nhấn Đăng ký kênh Thầy Khánh Nguyên.
+💬 Em còn vướng câu nào? Hãy bình luận số câu hoặc mốc thời gian bên dưới để cùng trao đổi.
+
+#Toan10 #DaiSoToHop #QuyTacCong #QuyTacNhan #GiaiBaiTapSGK #QuyTacDem #KetNoiTriThuc #ThayKhanhNguyen

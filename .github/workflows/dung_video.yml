@@ -60,6 +60,13 @@ jobs:
         run: |
           CAP=$(printf '%s\n\n%s' "${TIEU_DE:-Video $VIDEO}" "$TAG")
           python3 ../github/telegram.py gui "video_${VIDEO}.mp4" "$CAP"
+          if [ -n "$MO_TA" ]; then
+            # run cu chua luu mo ta: ghi lai tu kho (chi duoc khi mo ta khong can moc thoi gian)
+            if [ ! -f "mo_ta_${VIDEO}.txt" ]; then
+              python3 ../github/mo_ta.py "$MO_TA" "mo_ta_${VIDEO}.txt"
+            fi
+            python3 ../github/telegram.py gui "mo_ta_${VIDEO}.txt" "Mo ta YouTube"
+          fi
           if [ -n "$LOI" ]; then
             python3 ../github/telegram.py gui "$LOI" "$TIN"
           fi
@@ -139,6 +146,9 @@ jobs:
       - name: Ghep intro, chuyen slide, outro (neu bai can)
         if: env.CLIP == 'co'
         run: python ../github/ghep_clip.py "video_${VIDEO}.mp4" "$CHUYEN"
+      - name: Ghi mo ta YouTube (neu bai co)
+        if: env.MO_TA != ''
+        run: python ../github/mo_ta.py "$MO_TA" "mo_ta_${VIDEO}.txt"
       - name: Nen lai neu video hon 40 MB (bot Telegram gui toi da 50 MB)
         run: |
           F="video_${VIDEO}.mp4"
@@ -153,7 +163,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: video
-          path: "bai_hoc/video_*.mp4"
+          path: |
+            bai_hoc/video_*.mp4
+            bai_hoc/mo_ta_*.txt
           retention-days: 14
       - name: Gui video va ban doc qua Telegram
         env:
@@ -167,6 +179,9 @@ jobs:
           fi
           CAP=$(printf '%s\n\n%s' "${TIEU_DE:-Video $VIDEO}" "$TAG")
           python ../github/telegram.py gui "$F" "$CAP"
+          if [ -n "$MO_TA" ]; then
+            python ../github/telegram.py gui "mo_ta_${VIDEO}.txt" "Mo ta YouTube"
+          fi
           if [ -n "$THUMB" ]; then
             python ../github/telegram.py gui "$THUMB" "Thumbnail YouTube"
           fi

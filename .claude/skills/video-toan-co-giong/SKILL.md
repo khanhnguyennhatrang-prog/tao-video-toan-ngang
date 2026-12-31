@@ -268,6 +268,19 @@ Nhiều phiên làm song song trên kho này: trước khi gộp vào `main` th�
 
 Luôn gửi file lời đọc cho người dùng.
 
+**Mô tả YouTube đi kèm mọi video** (người dùng yêu cầu 31/12/2026): mỗi video một tệp `bai_hoc/mo_ta/<video>.txt`,
+khai `"mo_ta"` trong `bai.json`; workflow gửi Telegram cùng video. Gửi người dùng duyệt cùng lời đọc.
+Theo mẫu đã duyệt `mo_ta/dem_p1.txt`, `dem_p2.txt`:
+- Văn bản thuần, không Markdown, không LaTeX, không dấu `< >`. Tiêu đề mục là chữ in hoa thường, **không** dùng
+  chữ đậm Unicode (YouTube hiển thị sai dấu tiếng Việt).
+- Câu đầu (dưới 150 ký tự) có từ khoá và vấn đề bài học giải quyết. Các mục: tổng quan, mục tiêu, 10 kiến thức
+  trọng tâm (đánh số 1–10 ở mỗi phần), mốc thời gian, tạm dừng tự làm, cách học, câu hỏi tự kiểm tra, nguồn SGK,
+  lời kêu gọi đăng ký và bình luận, 8–10 hashtag trên một dòng. Hai phần cùng cấu trúc, phần 2 nối tiếp phần 1.
+- **Không** thêm khối liên hệ (đã để trong Upload Defaults của YouTube), link chéo, playlist, tài liệu hay dòng
+  "(Đang cập nhật)".
+- Mốc thời gian viết `{{k}}` (k = số màn hình, khoá trong `moc_slide.json`); `github/mo_ta.py` điền giờ thật sau
+  khi dựng. Mốc đầu `{{<màn hình đầu>}}` thành 0:00; mỗi mốc cách nhau ít nhất 10 giây.
+
 Giọng: bài theo PPT mặc định `ai_nam`, không hỏi lại sau mỗi video (vẫn chờ duyệt lời đọc). Bài khác chưa rõ giọng thì hỏi tự thu âm hay giọng AI. Giọng Vbee tốn credit thì nói rõ và chờ đồng ý.
 
 Nếu kho có `.github/workflows/dung_video.yml`, người dùng tự làm được trên GitHub: chọn `giong` là `thu_am` (tin nhắn thoại gửi bot Telegram) hoặc `ai_nu`, `ai_nam` (edge-tts). Bài mới muốn dựng trên GitHub phải được thêm vào `github/bai.json` và vào `inputs.video.options` của workflow này, rồi chạy workflow để gửi vào Telegram.

@@ -56,6 +56,8 @@ def main():
         loc.append(f"[{i}:a]{cat_a}aresample=44100,aformat=channel_layouts=stereo[a{j}]")
     loc.append("".join(f"[v{j}][a{j}]" for j in range(len(khuc))) + f"concat=n={len(khuc)}:v=1:a=1[v][a]")
 
+    Path("chuyen_cat.json").write_text(json.dumps(cat))  # cho mo_ta.py
+
     ra = video.with_name("ghep_tam.mp4")
     lenh = ["ffmpeg", "-v", "error", "-y"]
     for t in vao:

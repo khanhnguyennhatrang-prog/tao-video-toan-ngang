@@ -15,7 +15,7 @@ if ten not in bang:
     sys.exit(f"Chưa có video '{ten}' trong {BANG.name}. Hiện có: {', '.join(bang)}")
 bai = bang[ten]
 
-thieu = [bai[k] for k in ("tep", "loi") if k in bai and not Path(bai[k]).is_file()]
+thieu = [bai[k] for k in ("tep", "loi", "mo_ta") if k in bai and not Path(bai[k]).is_file()]
 if "giong" in bai and not Path(bai["giong"]).is_dir():
     thieu.append(bai["giong"])
 if thieu:
@@ -33,6 +33,7 @@ bien = {
     "CLIP": "co" if bai.get("clip") else "",
     "CHUYEN": bai.get("chuyen", ""),
     "THUMB": bai.get("thumb", ""),
+    "MO_TA": bai.get("mo_ta", ""),
     "TIN": bai.get("tin", ""),
     "TAG": bai.get("tags", "#toanhoc #thaykhanhnguyen"),
 }
